@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sdk": "angular",
-  "sdkVersion": "0.0.59",
+  "sdkVersion": "0.0.60",
   "operations": {
     "addAccessRequestRecommendationsIgnoredItemV1": {
       "resource": "iai-access-request-recommendations",
