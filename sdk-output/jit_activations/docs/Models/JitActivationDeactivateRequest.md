@@ -22,6 +22,6 @@ import { JitActivationDeactivateRequest } from '@sailpoint/angular-sdk/jit_activ
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **connectionId** | `string` | Entitlement connection identifier for the activation to deactivate. | [default to undefined]
-**requestOrigin** | **(optional)** `string` | Origin of the request. | [default to undefined]
+**requestOrigin** | **(optional)** `string` | Origin of the request. | [default to 'api']
 **metaData** | **(optional)** `JitActivationCallerMetadata` |  | [default to undefined]
 
