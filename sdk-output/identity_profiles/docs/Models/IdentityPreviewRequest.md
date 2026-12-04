@@ -21,6 +21,6 @@ import { IdentityPreviewRequest } from '@sailpoint/angular-sdk/identity_profiles
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**identityId** | **(optional)** `string` | The Identity id | [default to undefined]
+**identityId** | `string` | The Identity id | [default to undefined]
 **identityAttributeConfig** | **(optional)** `IdentityAttributeConfig` |  | [default to undefined]
 

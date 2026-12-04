@@ -14,7 +14,7 @@ export interface IdentityPreviewRequest {
     /**
      * The Identity id
      */
-    identityId?: string;
+    identityId: string;
     identityAttributeConfig?: IdentityAttributeConfig;
 }
 

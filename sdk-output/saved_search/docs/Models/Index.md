@@ -24,13 +24,23 @@ import { Index } from '@sailpoint/angular-sdk/saved_search';
 
 * `Accountactivities` (value: `'accountactivities'`)
 
+* `Activationhistories` (value: `'activationhistories'`)
+
+* `Connections` (value: `'connections'`)
+
 * `Entitlements` (value: `'entitlements'`)
 
 * `Events` (value: `'events'`)
 
 * `Identities` (value: `'identities'`)
 
+* `Machineidentities` (value: `'machineidentities'`)
+
+* `Resources` (value: `'resources'`)
+
 * `Roles` (value: `'roles'`)
+
+* `Workflowexecutions` (value: `'workflowexecutions'`)
 
 * `Workflowsummaries` (value: `'workflowsummaries'`)
 

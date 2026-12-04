@@ -1,0 +1,48 @@
+- path: /accounts/v2/account-request-config
+  method: get
+  xCodeSample:
+    - lang: Angular
+      label: SDK_tools/sdk/angular/account_request_config/methods/account-request-config#get-account-request-config-v2
+      source: |
+        import { Component, inject } from '@angular/core';
+        import { AccountRequestConfigService } from '@sailpoint/angular-sdk/account_request_config';
+
+        @Component({ selector: 'app-example', template: '' })
+        export class ExampleComponent {
+          private readonly api = inject(AccountRequestConfigService);
+
+          getAccountRequestConfigV2(): void {
+            const xSailPointExperimental: string = 'true'; // string
+            this.api.getAccountRequestConfigV2({  }).subscribe({
+              next: (result) => console.log(result),
+              error: (error) => console.error(error),
+            });
+          }
+        }
+- path: /accounts/v2/account-request-config
+  method: patch
+  xCodeSample:
+    - lang: Angular
+      label: SDK_tools/sdk/angular/account_request_config/methods/account-request-config#update-account-request-config-v2
+      source: |
+        import { Component, inject } from '@angular/core';
+        import { AccountRequestConfigService } from '@sailpoint/angular-sdk/account_request_config';
+        import { JsonPatchOperation } from '@sailpoint/angular-sdk/account_request_config';
+
+        @Component({ selector: 'app-example', template: '' })
+        export class ExampleComponent {
+          private readonly api = inject(AccountRequestConfigService);
+
+          updateAccountRequestConfigV2(): void {
+            const jsonPatchOperation: Array<JsonPatchOperation> = {
+              "op" : "replace",
+              "path" : "/description",
+              "value" : "New description"
+            }; // Array<JsonPatchOperation>
+            const xSailPointExperimental: string = 'true'; // string
+            this.api.updateAccountRequestConfigV2({ jsonPatchOperation: jsonPatchOperation }).subscribe({
+              next: (result) => console.log(result),
+              error: (error) => console.error(error),
+            });
+          }
+        }

@@ -36,6 +36,7 @@ import { AccessRequestsService as _AccessRequestsService } from "./access_reques
 import { AccountActivitiesService as _AccountActivitiesService } from "./account_activities/index";
 import { AccountAggregationsService as _AccountAggregationsService } from "./account_aggregations/index";
 import { AccountDeletionRequestsService as _AccountDeletionRequestsService } from "./account_deletion_requests/index";
+import { AccountRequestConfigService as _AccountRequestConfigService } from "./account_request_config/index";
 import { AccountUsagesService as _AccountUsagesService } from "./account_usages/index";
 import { AccountsService as _AccountsService } from "./accounts/index";
 import { ApiUsageService as _ApiUsageService } from "./api_usage/index";
@@ -164,6 +165,7 @@ export { _AccessRequestsService as AccessRequestsService };
 export { _AccountActivitiesService as AccountActivitiesService };
 export { _AccountAggregationsService as AccountAggregationsService };
 export { _AccountDeletionRequestsService as AccountDeletionRequestsService };
+export { _AccountRequestConfigService as AccountRequestConfigService };
 export { _AccountUsagesService as AccountUsagesService };
 export { _AccountsService as AccountsService };
 export { _ApiUsageService as ApiUsageService };
@@ -294,6 +296,7 @@ export const SailPointAngular = {
   AccountActivitiesService: _AccountActivitiesService,
   AccountAggregationsService: _AccountAggregationsService,
   AccountDeletionRequestsService: _AccountDeletionRequestsService,
+  AccountRequestConfigService: _AccountRequestConfigService,
   AccountUsagesService: _AccountUsagesService,
   AccountsService: _AccountsService,
   ApiUsageService: _ApiUsageService,

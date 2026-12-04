@@ -233,7 +233,7 @@ export class IdentityProfilesService extends BaseService {
             }
         }
 
-        let localVarPath = `/identity-profiles/v1/${this.configuration.encodeParam({name: "identityProfileId", value: identityProfileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
+        let localVarPath = `/identity-profiles/v1/${this.configuration.encodeParam({name: "identityProfileId", value: identityProfileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
         return this.httpClient.request<TaskResultSimplified>('delete', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
@@ -487,7 +487,7 @@ export class IdentityProfilesService extends BaseService {
             }
         }
 
-        let localVarPath = `/identity-profiles/v1/${this.configuration.encodeParam({name: "identityProfileId", value: identityProfileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/default-identity-attribute-config`;
+        let localVarPath = `/identity-profiles/v1/${this.configuration.encodeParam({name: "identityProfileId", value: identityProfileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/default-identity-attribute-config`;
         return this.httpClient.request<IdentityAttributeConfig>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
@@ -542,7 +542,7 @@ export class IdentityProfilesService extends BaseService {
             }
         }
 
-        let localVarPath = `/identity-profiles/v1/${this.configuration.encodeParam({name: "identityProfileId", value: identityProfileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
+        let localVarPath = `/identity-profiles/v1/${this.configuration.encodeParam({name: "identityProfileId", value: identityProfileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
         return this.httpClient.request<IdentityProfile>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
@@ -731,7 +731,7 @@ export class IdentityProfilesService extends BaseService {
             }
         }
 
-        let localVarPath = `/identity-profiles/v1/${this.configuration.encodeParam({name: "identityProfileId", value: identityProfileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/process-identities`;
+        let localVarPath = `/identity-profiles/v1/${this.configuration.encodeParam({name: "identityProfileId", value: identityProfileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/process-identities`;
         return this.httpClient.request<object>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
@@ -799,7 +799,7 @@ export class IdentityProfilesService extends BaseService {
             }
         }
 
-        let localVarPath = `/identity-profiles/v1/${this.configuration.encodeParam({name: "identityProfileId", value: identityProfileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
+        let localVarPath = `/identity-profiles/v1/${this.configuration.encodeParam({name: "identityProfileId", value: identityProfileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
         return this.httpClient.request<IdentityProfile>('patch', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,

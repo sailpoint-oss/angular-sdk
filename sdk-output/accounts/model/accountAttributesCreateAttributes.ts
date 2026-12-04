@@ -13,7 +13,7 @@
  * The schema attribute values for the account
  */
 export interface AccountAttributesCreateAttributes { 
-  [key: string]: string | any;
+  [key: string]: any | any;
 
 
     /**

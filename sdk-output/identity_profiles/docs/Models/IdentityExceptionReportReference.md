@@ -21,6 +21,6 @@ import { IdentityExceptionReportReference } from '@sailpoint/angular-sdk/identit
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**taskResultId** | **(optional)** `string` | Task result ID. | [default to undefined]
-**reportName** | **(optional)** `string` | Report name. | [default to undefined]
+**taskResultId** | **(optional)** `string` | Task result ID. | [default to '']
+**reportName** | **(optional)** `string` | Report name. | [default to '']
 

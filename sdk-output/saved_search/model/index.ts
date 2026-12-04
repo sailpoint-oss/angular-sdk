@@ -18,13 +18,23 @@ export enum Index {
 
     Accountactivities = 'accountactivities',
 
+    Activationhistories = 'activationhistories',
+
+    Connections = 'connections',
+
     Entitlements = 'entitlements',
 
     Events = 'events',
 
     Identities = 'identities',
 
+    Machineidentities = 'machineidentities',
+
+    Resources = 'resources',
+
     Roles = 'roles',
+
+    Workflowexecutions = 'workflowexecutions',
 
     Workflowsummaries = 'workflowsummaries',
 
