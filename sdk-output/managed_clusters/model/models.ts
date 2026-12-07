@@ -25,6 +25,7 @@ export * from './managedClusterKeyPair';
 export * from './managedClusterQueue';
 export * from './managedClusterRedis';
 export * from './managedClusterRequest';
+export * from './managedClusterRequestConfigurationValue';
 export * from './managedClusterTypes';
 export * from './managedClusterUpdatePreferences';
 export * from './putClientLogConfigurationV1Request';

@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { ManagedClusterRequestConfigurationValue } from './managedClusterRequestConfigurationValue';
 import { ManagedClusterTypes } from './managedClusterTypes';
 
 
@@ -22,7 +23,7 @@ export interface ManagedClusterRequest {
     /**
      * ManagedProcess configuration map
      */
-    configuration?: { [key: string]: string; };
+    configuration?: { [key: string]: ManagedClusterRequestConfigurationValue; };
     /**
      * ManagedCluster description
      */

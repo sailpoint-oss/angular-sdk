@@ -27,6 +27,7 @@ ManagedClusterKeyPair.md
 ManagedClusterQueue.md
 ManagedClusterRedis.md
 ManagedClusterRequest.md
+ManagedClusterRequestConfigurationValue.md
 ManagedClusterTypes.md
 ManagedClusterUpdatePreferences.md
 ManagedClustersService.md
@@ -71,6 +72,7 @@ model/managedClusterKeyPair.ts
 model/managedClusterQueue.ts
 model/managedClusterRedis.ts
 model/managedClusterRequest.ts
+model/managedClusterRequestConfigurationValue.ts
 model/managedClusterTypes.ts
 model/managedClusterUpdatePreferences.ts
 model/models.ts

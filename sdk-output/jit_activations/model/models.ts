@@ -2,6 +2,7 @@ export * from './activationWorkflowStatus';
 export * from './errorMessageDto';
 export * from './errorResponseDto';
 export * from './frictionSubmittedData';
+export * from './jITActivationCancelResponse';
 export * from './jITActivationFrictionPatchRequest';
 export * from './jITActivationFrictionResponse';
 export * from './jITActivationFrictionState';

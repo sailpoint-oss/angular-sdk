@@ -17,7 +17,7 @@ export interface ServiceDeskIntegrationDto {
     /**
      * Unique identifier for the Service Desk integration
      */
-    id?: string;
+    id?: string | null;
     /**
      * Service Desk integration\'s name. The name must be unique.
      */
@@ -41,12 +41,12 @@ export interface ServiceDeskIntegrationDto {
     ownerRef?: OwnerDto;
     clusterRef?: SourceClusterDto;
     /**
-     * Cluster ID for the Service Desk integration (replaced by clusterRef, retained for backward compatibility).
+     * Deprecated. Use clusterRef instead. Cluster ID for the Service Desk integration.
      * @deprecated
      */
     cluster?: string | null;
     /**
-     * Source IDs for the Service Desk integration (replaced by provisioningConfig.managedSResourceRefs, but retained here for backward compatibility).
+     * Deprecated. Use provisioningConfig.managedResourceRefs instead. Source IDs for the Service Desk integration.
      * @deprecated
      */
     managedSources?: Array<string>;

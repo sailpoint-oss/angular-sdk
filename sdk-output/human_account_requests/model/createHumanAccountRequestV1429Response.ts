@@ -1,5 +1,5 @@
 /**
- * SailPoint Identity Security API - JIT Access
+ * SailPoint Identity Security API - Human Account Requests
  *
  * 
  *
@@ -9,10 +9,10 @@
  */
 
 
-export interface GetJitActivationConfigV1401Response { 
+export interface CreateHumanAccountRequestV1429Response { 
     /**
      * A message describing the error
      */
-    error?: any | null;
+    message?: any | null;
 }
 

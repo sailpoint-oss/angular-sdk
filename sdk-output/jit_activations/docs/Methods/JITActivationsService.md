@@ -14,12 +14,14 @@ tags: ['SDK', 'Software Development Kit', 'JITActivations', 'jit_activations']
 to read and submit activation frictions, and to search activation history.
 
 OAuth scopes: **idn:jit-activation-workflow:*** (activate, extend, deactivate, manage) for workflow APIs.
+Cancel uses **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage**.
 **idn:jit-activation-history:read** (admin history view) and **idn:jit-activation-history-self:read** (self history view).
  
 Every method returns an `Observable`. All request paths are relative to the `baseUrl` you pass to `provideSailPoint()`.
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**cancel-jit-activation-v1**](#cancel-jit-activation-v1) | **POST** `/jit-activations/v1/cancel` | Cancel JIT activation before provisioning
 [**get-jit-activation-frictions-v1**](#get-jit-activation-frictions-v1) | **GET** `/jit-activations/v1/{activationId}/frictions` | Get JIT activation frictions
 [**list-jit-activation-history-for-current-identity-v1**](#list-jit-activation-history-for-current-identity-v1) | **GET** `/jit-activation-history/v1/current-identity` | List JIT activation history (self)
 [**list-jit-activation-history-v1**](#list-jit-activation-history-v1) | **GET** `/jit-activation-history/v1` | List JIT activation history (admin)
@@ -28,6 +30,70 @@ Method | HTTP request | Description
 [**start-deactivate-workflow-v1**](#start-deactivate-workflow-v1) | **POST** `/jit-activations/v1/deactivate` | Deactivate JIT activation workflow
 [**start-extend-workflow-v1**](#start-extend-workflow-v1) | **POST** `/jit-activations/v1/extend` | Extend JIT activation workflow
 
+
+## cancel-jit-activation-v1
+:::warning experimental
+This API is currently in an experimental state. The API is subject to change based on feedback and further testing. You must include the X-SailPoint-Experimental header and set it to `true` to use this endpoint.
+:::
+Cancel JIT activation before provisioning
+Cancels a JIT Privileged (JIT P) activation before provisioning starts.
+
+Either **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage** is sufficient.
+The request body uses the same fields as deactivate. Cancel reads **connectionId** only.
+
+**connectionId** must be present and non-blank.
+
+Cancel is accepted only while the workflow status is **CREATING**, **ACTIVATING**, or
+**AWAITING_FRICTIONS**. Any other current status, including a missing status, returns **400**.
+A missing workflow returns **404**. A workflow that has already completed returns **400**.
+
+The response is HTTP 202 Accepted after the cancel signal is accepted. **status** is **CANCELLED**.
+
+
+[API Spec](https://developer.sailpoint.com/docs/api/cancel-jit-activation-v-1)
+
+### Parameters
+
+The service takes one object that holds every parameter. Its type is `CancelJitActivationV1RequestParams`.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**jitActivationDeactivateRequest** | `JitActivationDeactivateRequest` |  | 
+**xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
+
+### Return type
+
+`Observable<JITActivationCancelResponse>`
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### Example
+
+```typescript
+import { Component, inject } from '@angular/core';
+import { JITActivationsService } from '@sailpoint/angular-sdk/jit_activations';
+import { JitActivationDeactivateRequest } from '@sailpoint/angular-sdk/jit_activations';
+
+@Component({ selector: 'app-example', template: '' })
+export class ExampleComponent {
+  private readonly api = inject(JITActivationsService);
+
+  cancelJitActivationV1(): void {
+    const jitActivationDeactivateRequest: JitActivationDeactivateRequest = ; // 
+    const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
+    this.api.cancelJitActivationV1({ jitActivationDeactivateRequest: jitActivationDeactivateRequest }).subscribe({
+      next: (result) => console.log(result),
+      error: (error) => console.error(error),
+    });
+  }
+}
+```
+
+[[Back to top]](#)
 
 ## get-jit-activation-frictions-v1
 :::warning experimental
@@ -39,9 +105,6 @@ Returns evaluated frictions for a JIT Privileged (JIT P) activation.
 Requires OAuth scope **idn:jit-activation-workflow:activate** or
 **idn:jit-activation-workflow:manage**. The JWT identity id must match the
 activation identity.
-
-Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or
-**PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.
 
 Returns HTTP 404 when the activation does not exist.
 
@@ -100,8 +163,6 @@ Returns JIT activation history records for the authenticated identity only.
 This is the self-service view - results are automatically scoped to the calling identity.
 Requires `idn:jit-activation-history-self:read`.
 
-Returns HTTP 403 when the `PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH` feature flag is disabled.
-
 
 [API Spec](https://developer.sailpoint.com/docs/api/list-jit-activation-history-for-current-identity-v-1)
 
@@ -115,8 +176,8 @@ Name | Type | Description  | Notes
 **limit** | `number` | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to 250]
 **offset** | `number` | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to 0]
 **count** | `boolean` | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count&#x3D;true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to false]
-**sorters** | `string` | Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **activationInitiated, provisionCompleted, status**  Default sort is **-activationInitiated** (newest first). | [optional] [default to undefined]
-**searchAfter** | `string` | Used to begin the search window at the values specified. This parameter consists of the last values of the sorted fields in the current record set.  searchAfter length must match the number of sorters. Used to paginate beyond the offset limit of 10,000.  It is recommended to always include the ID of the object in addition to any other sort fields to ensure no duplicate results while paging.  For example, if sorting by activationInitiated you will also want to include ID: searchAfter&#x3D;2026-07-08T14:33:52.029Z,367fb802-1026-1835-a619-11a56e4c5be3&amp;sorters&#x3D;activationInitiated,id | [optional] [default to undefined]
+**sorters** | `string` | Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **activationInitiated, provisionCompleted, status**  Default sort is **-activationInitiated** (newest first). | [optional] [default to &#39;-activationInitiated&#39;]
+**searchAfter** | `string` | Used to begin the search window at the values specified. This parameter consists of the last values of the sorted fields in the current record set.  searchAfter length must match the number of sorters. Used to paginate beyond the offset limit of 10,000.  It is recommended to always include the ID of the object in addition to any other sort fields to ensure no duplicate results while paging.  For example, if sorting by activationInitiated you will also want to include ID: searchAfter&#x3D;2026-07-08T14:33:52.029Z,367fb802-1026-1835-a619-11a56e4c5be3&amp;sorters&#x3D;activationInitiated,id | [optional] [default to &#39;&#39;]
 **filters** | `string` | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **entitlementId**: *eq, in*  **sourceId**: *eq*  **connectionId**: *eq*  **status**: *eq, in*  **activationInitiated**: *gt, lt, ge, le*  **policyFrictionOutcome**: *eq, in* | [optional] [default to undefined]
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
@@ -167,8 +228,6 @@ Returns JIT activation history records for the tenant.
 This is the admin/operator view - it returns activations across all identities in the tenant.
 Requires `idn:jit-activation-history:read`.
 
-Returns HTTP 403 when the `PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH` feature flag is disabled.
-
 
 [API Spec](https://developer.sailpoint.com/docs/api/list-jit-activation-history-v-1)
 
@@ -182,8 +241,8 @@ Name | Type | Description  | Notes
 **limit** | `number` | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to 250]
 **offset** | `number` | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to 0]
 **count** | `boolean` | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count&#x3D;true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to false]
-**sorters** | `string` | Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **activationInitiated, provisionCompleted, status**  Default sort is **-activationInitiated** (newest first). | [optional] [default to undefined]
-**searchAfter** | `string` | Used to begin the search window at the values specified. This parameter consists of the last values of the sorted fields in the current record set.  searchAfter length must match the number of sorters. Used to paginate beyond the offset limit of 10,000.  It is recommended to always include the ID of the object in addition to any other sort fields to ensure no duplicate results while paging.  For example, if sorting by activationInitiated you will also want to include ID: searchAfter&#x3D;2026-07-08T14:33:52.029Z,367fb802-1026-1835-a619-11a56e4c5be3&amp;sorters&#x3D;activationInitiated,id | [optional] [default to undefined]
+**sorters** | `string` | Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **activationInitiated, provisionCompleted, status**  Default sort is **-activationInitiated** (newest first). | [optional] [default to &#39;-activationInitiated&#39;]
+**searchAfter** | `string` | Used to begin the search window at the values specified. This parameter consists of the last values of the sorted fields in the current record set.  searchAfter length must match the number of sorters. Used to paginate beyond the offset limit of 10,000.  It is recommended to always include the ID of the object in addition to any other sort fields to ensure no duplicate results while paging.  For example, if sorting by activationInitiated you will also want to include ID: searchAfter&#x3D;2026-07-08T14:33:52.029Z,367fb802-1026-1835-a619-11a56e4c5be3&amp;sorters&#x3D;activationInitiated,id | [optional] [default to &#39;&#39;]
 **filters** | `string` | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **identityId**: *eq, in*  **entitlementId**: *eq, in*  **sourceId**: *eq*  **connectionId**: *eq*  **status**: *eq, in*  **activationInitiated**: *gt, lt, ge, le*  **policyFrictionOutcome**: *eq, in* | [optional] [default to undefined]
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
@@ -234,9 +293,6 @@ Submits the current friction step for a JIT Privileged (JIT P) activation.
 Requires OAuth scope **idn:jit-activation-workflow:activate** or
 **idn:jit-activation-workflow:manage**. The JWT identity id must match the
 activation identity.
-
-Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or
-**PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.
 
 Request bodies larger than 16 KB return HTTP 413.
 

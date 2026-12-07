@@ -1,5 +1,5 @@
 /**
- * SailPoint Identity Security API - Account Request Config
+ * SailPoint Identity Security API - JIT Access
  *
  * 
  *
@@ -9,7 +9,7 @@
  */
 
 
-export interface GetAccountRequestConfigV2401Response { 
+export interface GetJitActivationConfigsV1401Response { 
     /**
      * A message describing the error
      */

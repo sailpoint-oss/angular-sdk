@@ -7,8 +7,8 @@ AccountRequestConfigServicedeveloperSite_code_examples.yaml
 ArrayInner.md
 ErrorMessageDto.md
 ErrorResponseDto.md
-GetAccountRequestConfigV2401Response.md
-GetAccountRequestConfigV2429Response.md
+GetAccountRequestConfigV1401Response.md
+GetAccountRequestConfigV1429Response.md
 JsonPatchOperation.md
 JsonPatchOperationValue.md
 LocaleOrigin.md
@@ -28,8 +28,8 @@ model/accountRequestConfigRequestOnBehalfOfConfig.ts
 model/arrayInner.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts
-model/getAccountRequestConfigV2401Response.ts
-model/getAccountRequestConfigV2429Response.ts
+model/getAccountRequestConfigV1401Response.ts
+model/getAccountRequestConfigV1429Response.ts
 model/jsonPatchOperation.ts
 model/jsonPatchOperationValue.ts
 model/localeOrigin.ts

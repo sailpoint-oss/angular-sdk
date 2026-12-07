@@ -26,8 +26,6 @@ import { SubscriptionType } from '@sailpoint/angular-sdk/triggers';
 
 * `Inline` (value: `'INLINE'`)
 
-* `Script` (value: `'SCRIPT'`)
-
 * `Workflow` (value: `'WORKFLOW'`)
 
 

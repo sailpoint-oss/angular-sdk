@@ -19,11 +19,29 @@ import { Observable }                                        from 'rxjs';
 // @ts-ignore
 import { ErrorResponseDto } from '../model/errorResponseDto';
 // @ts-ignore
-import { GetJitActivationConfigV1401Response } from '../model/getJitActivationConfigV1401Response';
+import { GetJitActivationConfigsV1401Response } from '../model/getJitActivationConfigsV1401Response';
 // @ts-ignore
-import { GetJitActivationConfigV1429Response } from '../model/getJitActivationConfigV1429Response';
+import { GetJitActivationConfigsV1429Response } from '../model/getJitActivationConfigsV1429Response';
+// @ts-ignore
+import { JITActivationConfigListInner } from '../model/jITActivationConfigListInner';
+// @ts-ignore
+import { JITActivationConfigNotificationItem } from '../model/jITActivationConfigNotificationItem';
+// @ts-ignore
+import { JITActivationConfigResourcePatchOperation } from '../model/jITActivationConfigResourcePatchOperation';
 // @ts-ignore
 import { JITActivationConfigResponse } from '../model/jITActivationConfigResponse';
+// @ts-ignore
+import { JITActivationConfigTicketItem } from '../model/jITActivationConfigTicketItem';
+// @ts-ignore
+import { JITNotificationConfigCreateRequest } from '../model/jITNotificationConfigCreateRequest';
+// @ts-ignore
+import { JITTicketConfigCreateRequest } from '../model/jITTicketConfigCreateRequest';
+// @ts-ignore
+import { JITTicketConnectionTestResponse } from '../model/jITTicketConnectionTestResponse';
+// @ts-ignore
+import { JITTicketValidateReferenceRequest } from '../model/jITTicketValidateReferenceRequest';
+// @ts-ignore
+import { JITTicketValidateReferenceResponse } from '../model/jITTicketValidateReferenceResponse';
 // @ts-ignore
 import { JitAccessOperationRequest } from '../model/jitAccessOperationRequest';
 
@@ -33,17 +51,97 @@ import { Configuration }                                     from '../configurat
 import { BaseService } from '../api.base.service';
 
 
+export interface CreateJitNotificationActivationConfigV1RequestParams {
+    jITNotificationConfigCreateRequest: JITNotificationConfigCreateRequest;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface CreateJitTicketActivationConfigV1RequestParams {
+    jITTicketConfigCreateRequest: JITTicketConfigCreateRequest;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface DeleteJitNotificationActivationConfigV1RequestParams {
+    /** Notification configuration id. */
+    configId: string;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface DeleteJitTicketActivationConfigV1RequestParams {
+    /** Ticket configuration id. */
+    configId: string;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
 export interface GetJitActivationConfigV1RequestParams {
-    /** Configuration kind to read. Only **policy** (JIT activation policy) is supported today.  */
-    configType: 'policy';
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface GetJitActivationConfigsV1RequestParams {
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface GetJitNotificationActivationConfigByIdV1RequestParams {
+    /** Notification configuration id. */
+    configId: string;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface GetJitNotificationActivationConfigV1RequestParams {
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface GetJitTicketActivationConfigByIdV1RequestParams {
+    /** Ticket configuration id. */
+    configId: string;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface GetJitTicketActivationConfigV1RequestParams {
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }
 
 export interface PatchJitActivationConfigV1RequestParams {
-    /** Configuration kind to update. Only **policy** (JIT activation policy) is supported today.  */
-    configType: 'policy';
     jitAccessOperationRequest: Array<JitAccessOperationRequest>;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface PatchJitNotificationActivationConfigV1RequestParams {
+    /** Notification configuration id. */
+    configId: string;
+    jITActivationConfigResourcePatchOperation: Array<JITActivationConfigResourcePatchOperation>;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface PatchJitTicketActivationConfigV1RequestParams {
+    /** Ticket configuration id. */
+    configId: string;
+    jITActivationConfigResourcePatchOperation: Array<JITActivationConfigResourcePatchOperation>;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface TestJitTicketConnectionV1RequestParams {
+    /** Ticket configuration id. */
+    configId: string;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface TestJitTicketReferenceV1RequestParams {
+    jITTicketValidateReferenceRequest: JITTicketValidateReferenceRequest;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }
@@ -59,19 +157,157 @@ export class JITAccessService extends BaseService {
     }
 
     /**
-     * Get JIT activation policy configuration
-     * Returns the tenant\&#39;s current JIT activation policy configuration, including governed entitlement IDs, activation and extension time limits, default periods, notification settings, and whether the policy applies to future assignments.  The tenant comes from the authenticated request context (not the URL). Use **configType** to select which configuration to read. Returns **404** if that configuration has not been stored yet.  **User level:** POLICY_ADMIN (policy administrator). 
+     * Create JIT notification configuration
+     * Creates a notification configuration for the tenant.  The response is HTTP 200, not 201. **config** contains the saved row.  **User level:** ORG_ADMIN. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getJitActivationConfigV1(requestParameters: GetJitActivationConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITActivationConfigResponse>;
-    public getJitActivationConfigV1(requestParameters: GetJitActivationConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationConfigResponse>>;
-    public getJitActivationConfigV1(requestParameters: GetJitActivationConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationConfigResponse>>;
-    public getJitActivationConfigV1(requestParameters: GetJitActivationConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
-        const configType = requestParameters?.configType;
-        if (configType === null || configType === undefined) {
-            throw new Error('Required parameter configType was null or undefined when calling getJitActivationConfigV1.');
+    public createJitNotificationActivationConfigV1(requestParameters: CreateJitNotificationActivationConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITActivationConfigNotificationItem>;
+    public createJitNotificationActivationConfigV1(requestParameters: CreateJitNotificationActivationConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationConfigNotificationItem>>;
+    public createJitNotificationActivationConfigV1(requestParameters: CreateJitNotificationActivationConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationConfigNotificationItem>>;
+    public createJitNotificationActivationConfigV1(requestParameters: CreateJitNotificationActivationConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const jITNotificationConfigCreateRequest = requestParameters?.jITNotificationConfigCreateRequest;
+        if (jITNotificationConfigCreateRequest === null || jITNotificationConfigCreateRequest === undefined) {
+            throw new Error('Required parameter jITNotificationConfigCreateRequest was null or undefined when calling createJitNotificationActivationConfigV1.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1/notification`;
+        return this.httpClient.request<JITActivationConfigNotificationItem>('post', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                body: jITNotificationConfigCreateRequest,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Create JIT ticket configuration
+     * Creates a ticket configuration for the tenant.  Requires **idn:jit-config:create**.   The response is HTTP 200, not 201. **config** contains the saved row. When the tenant already has a row for the same **ticketType**, that row is updated and returned. A Parameter Storage failure returns **500**.  **User level:** ORG_ADMIN. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createJitTicketActivationConfigV1(requestParameters: CreateJitTicketActivationConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITActivationConfigTicketItem>;
+    public createJitTicketActivationConfigV1(requestParameters: CreateJitTicketActivationConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationConfigTicketItem>>;
+    public createJitTicketActivationConfigV1(requestParameters: CreateJitTicketActivationConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationConfigTicketItem>>;
+    public createJitTicketActivationConfigV1(requestParameters: CreateJitTicketActivationConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const jITTicketConfigCreateRequest = requestParameters?.jITTicketConfigCreateRequest;
+        if (jITTicketConfigCreateRequest === null || jITTicketConfigCreateRequest === undefined) {
+            throw new Error('Required parameter jITTicketConfigCreateRequest was null or undefined when calling createJitTicketActivationConfigV1.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1/ticket`;
+        return this.httpClient.request<JITActivationConfigTicketItem>('post', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                body: jITTicketConfigCreateRequest,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Delete a JIT notification configuration
+     * Deletes one notification configuration.  **configId** must be a UUID. A missing row returns **404** with an empty body. A successful delete returns **204** with an empty body.  Requires **idn:jit-config:update**. There is no separate delete scope.  **User level:** ORG_ADMIN. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public deleteJitNotificationActivationConfigV1(requestParameters: DeleteJitNotificationActivationConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public deleteJitNotificationActivationConfigV1(requestParameters: DeleteJitNotificationActivationConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public deleteJitNotificationActivationConfigV1(requestParameters: DeleteJitNotificationActivationConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
+    public deleteJitNotificationActivationConfigV1(requestParameters: DeleteJitNotificationActivationConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const configId = requestParameters?.configId;
+        if (configId === null || configId === undefined) {
+            throw new Error('Required parameter configId was null or undefined when calling deleteJitNotificationActivationConfigV1.');
         }
         const xSailPointExperimental = requestParameters?.xSailPointExperimental;
 
@@ -103,7 +339,121 @@ export class JITAccessService extends BaseService {
             }
         }
 
-        let localVarPath = `/jit-activation-config/v1/${this.configuration.encodeParam({name: "configType", value: configType, in: "path", style: "simple", explode: false, dataType: "'policy'", dataFormat: undefined})}`;
+        let localVarPath = `/jit-activation-config/v1/notification/${this.configuration.encodeParam({name: "configId", value: configId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
+        return this.httpClient.request<any>('delete', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Delete a JIT ticket configuration
+     * Deletes one ticket configuration.  **configId** must be a UUID. A missing row returns **404** with an empty body. A successful delete returns **204** with an empty body.  Deleting a ticket configuration also deletes its Parameter Storage reference when one is stored. A failure from Parameter Storage returns **500** and leaves the ticket row in place.  Requires **idn:jit-config:update**. There is no separate delete scope.  **User level:** ORG_ADMIN. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public deleteJitTicketActivationConfigV1(requestParameters: DeleteJitTicketActivationConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public deleteJitTicketActivationConfigV1(requestParameters: DeleteJitTicketActivationConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public deleteJitTicketActivationConfigV1(requestParameters: DeleteJitTicketActivationConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
+    public deleteJitTicketActivationConfigV1(requestParameters: DeleteJitTicketActivationConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const configId = requestParameters?.configId;
+        if (configId === null || configId === undefined) {
+            throw new Error('Required parameter configId was null or undefined when calling deleteJitTicketActivationConfigV1.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1/ticket/${this.configuration.encodeParam({name: "configId", value: configId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
+        return this.httpClient.request<any>('delete', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get JIT activation policy configuration
+     * Returns the tenant\&#39;s current JIT activation policy configuration, including governed entitlement IDs, activation and extension time limits, default periods, notification settings, and whether the policy applies to future assignments. The tenant comes from the authenticated request context (not the URL). Returns **404** if the policy has not been stored yet. **User level:** POLICY_ADMIN (policy administrator). 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getJitActivationConfigV1(requestParameters?: GetJitActivationConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITActivationConfigResponse>;
+    public getJitActivationConfigV1(requestParameters?: GetJitActivationConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationConfigResponse>>;
+    public getJitActivationConfigV1(requestParameters?: GetJitActivationConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationConfigResponse>>;
+    public getJitActivationConfigV1(requestParameters?: GetJitActivationConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1/policy`;
         return this.httpClient.request<JITActivationConfigResponse>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
@@ -118,8 +468,291 @@ export class JITAccessService extends BaseService {
     }
 
     /**
+     * Get JIT activation configurations
+     * Returns the tenant\&#39;s policy, ticket, and notification JIT activation configurations.  The tenant comes from the authenticated request context. Requires **idn:jit-config:read**.  A successful response is a JSON array of three entries in order: policy, ticket, and notification. Each entry has top-level **type** and **config**. Policy **config** is one object. Ticket and notification **config** are arrays of stored rows and may be empty. Notification rows are one per stored subtype. When the policy configuration has not been stored, the service returns **404** with an empty body.  **User level:** ORG_ADMIN. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getJitActivationConfigsV1(requestParameters?: GetJitActivationConfigsV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<JITActivationConfigListInner>>;
+    public getJitActivationConfigsV1(requestParameters?: GetJitActivationConfigsV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<JITActivationConfigListInner>>>;
+    public getJitActivationConfigsV1(requestParameters?: GetJitActivationConfigsV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<JITActivationConfigListInner>>>;
+    public getJitActivationConfigsV1(requestParameters?: GetJitActivationConfigsV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1`;
+        return this.httpClient.request<Array<JITActivationConfigListInner>>('get', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get a JIT notification configuration
+     * Returns one notification configuration by id.  **configId** must be a UUID. Requires **idn:jit-config:read**. A missing row returns **404** with an empty body.  **User level:** ORG_ADMIN. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getJitNotificationActivationConfigByIdV1(requestParameters: GetJitNotificationActivationConfigByIdV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITActivationConfigNotificationItem>;
+    public getJitNotificationActivationConfigByIdV1(requestParameters: GetJitNotificationActivationConfigByIdV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationConfigNotificationItem>>;
+    public getJitNotificationActivationConfigByIdV1(requestParameters: GetJitNotificationActivationConfigByIdV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationConfigNotificationItem>>;
+    public getJitNotificationActivationConfigByIdV1(requestParameters: GetJitNotificationActivationConfigByIdV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const configId = requestParameters?.configId;
+        if (configId === null || configId === undefined) {
+            throw new Error('Required parameter configId was null or undefined when calling getJitNotificationActivationConfigByIdV1.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1/notification/${this.configuration.encodeParam({name: "configId", value: configId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
+        return this.httpClient.request<JITActivationConfigNotificationItem>('get', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * List JIT notification configurations
+     * Returns every notification configuration for the tenant, one row per subtype.  Requires **idn:jit-config:read**.   HTTP 200 includes **type** **notification** and a **config** array. The array is empty when the tenant has no notification configuration. This operation does not return 404 for an empty list.  **User level:** ORG_ADMIN. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getJitNotificationActivationConfigV1(requestParameters?: GetJitNotificationActivationConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITActivationConfigNotificationItem>;
+    public getJitNotificationActivationConfigV1(requestParameters?: GetJitNotificationActivationConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationConfigNotificationItem>>;
+    public getJitNotificationActivationConfigV1(requestParameters?: GetJitNotificationActivationConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationConfigNotificationItem>>;
+    public getJitNotificationActivationConfigV1(requestParameters?: GetJitNotificationActivationConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1/notification`;
+        return this.httpClient.request<JITActivationConfigNotificationItem>('get', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get a JIT ticket configuration
+     * Returns one ticket configuration by id.  **configId** must be a UUID. Requires **idn:jit-config:read**.   A missing row returns **404** with an empty body.  **User level:** ORG_ADMIN. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getJitTicketActivationConfigByIdV1(requestParameters: GetJitTicketActivationConfigByIdV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITActivationConfigTicketItem>;
+    public getJitTicketActivationConfigByIdV1(requestParameters: GetJitTicketActivationConfigByIdV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationConfigTicketItem>>;
+    public getJitTicketActivationConfigByIdV1(requestParameters: GetJitTicketActivationConfigByIdV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationConfigTicketItem>>;
+    public getJitTicketActivationConfigByIdV1(requestParameters: GetJitTicketActivationConfigByIdV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const configId = requestParameters?.configId;
+        if (configId === null || configId === undefined) {
+            throw new Error('Required parameter configId was null or undefined when calling getJitTicketActivationConfigByIdV1.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1/ticket/${this.configuration.encodeParam({name: "configId", value: configId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
+        return this.httpClient.request<JITActivationConfigTicketItem>('get', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * List JIT ticket configurations
+     * Returns every ticket configuration for the tenant.  Requires **idn:jit-config:read**.   HTTP 200 includes **type** **ticket** and a **config** array. The array is empty when the tenant has no ticket configuration. This operation does not return 404 for an empty list.  **User level:** ORG_ADMIN. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getJitTicketActivationConfigV1(requestParameters?: GetJitTicketActivationConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITActivationConfigTicketItem>;
+    public getJitTicketActivationConfigV1(requestParameters?: GetJitTicketActivationConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationConfigTicketItem>>;
+    public getJitTicketActivationConfigV1(requestParameters?: GetJitTicketActivationConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationConfigTicketItem>>;
+    public getJitTicketActivationConfigV1(requestParameters?: GetJitTicketActivationConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1/ticket`;
+        return this.httpClient.request<JITActivationConfigTicketItem>('get', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * Update JIT activation policy configuration
-     * Updates the tenant\&#39;s JIT activation policy configuration by applying one or more **replace** operations (same shape as JSON Patch: **op**, **path**, **value**). Use this to change entitlement lists, max/default activation and extension durations, notification recipients or template, and the apply-to-future-assignments flag.  The body must be a non-empty array. Only **replace** is supported; each **path** must be one of the values documented on the request item schema. The tenant is taken from the request context. **configType** selects which configuration to update. Returns **404** if the configuration does not exist, or **400** for an empty body, unknown **configType**, or invalid path/value.  **User level:** POLICY_ADMIN (policy administrator). 
+     * Updates the tenant\&#39;s JIT activation policy configuration by applying one or more **replace** operations (same shape as JSON Patch: **op**, **path**, **value**). Use this to change entitlement lists, max/default activation and extension durations, notification recipients or template, and the apply-to-future-assignments flag. The body must be a non-empty array. Only **replace** is supported; each **path** must be one of the values documented on the request item schema. The tenant is taken from the request context.  Returns **404** if the configuration does not exist, or **400** for an empty body or an invalid path or value. **User level:** POLICY_ADMIN (policy administrator). 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -128,10 +761,6 @@ export class JITAccessService extends BaseService {
     public patchJitActivationConfigV1(requestParameters: PatchJitActivationConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationConfigResponse>>;
     public patchJitActivationConfigV1(requestParameters: PatchJitActivationConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationConfigResponse>>;
     public patchJitActivationConfigV1(requestParameters: PatchJitActivationConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
-        const configType = requestParameters?.configType;
-        if (configType === null || configType === undefined) {
-            throw new Error('Required parameter configType was null or undefined when calling patchJitActivationConfigV1.');
-        }
         const jitAccessOperationRequest = requestParameters?.jitAccessOperationRequest;
         if (jitAccessOperationRequest === null || jitAccessOperationRequest === undefined) {
             throw new Error('Required parameter jitAccessOperationRequest was null or undefined when calling patchJitActivationConfigV1.');
@@ -175,11 +804,285 @@ export class JITAccessService extends BaseService {
             }
         }
 
-        let localVarPath = `/jit-activation-config/v1/${this.configuration.encodeParam({name: "configType", value: configType, in: "path", style: "simple", explode: false, dataType: "'policy'", dataFormat: undefined})}`;
+        let localVarPath = `/jit-activation-config/v1/policy`;
         return this.httpClient.request<JITActivationConfigResponse>('patch', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: jitAccessOperationRequest,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Update a JIT notification configuration
+     * Updates one notification configuration by applying one or more **replace** operations.  **configId** must be a UUID. A missing row returns **404** with an empty body. The response is the updated row.  **User level:** ORG_ADMIN. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public patchJitNotificationActivationConfigV1(requestParameters: PatchJitNotificationActivationConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITActivationConfigNotificationItem>;
+    public patchJitNotificationActivationConfigV1(requestParameters: PatchJitNotificationActivationConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationConfigNotificationItem>>;
+    public patchJitNotificationActivationConfigV1(requestParameters: PatchJitNotificationActivationConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationConfigNotificationItem>>;
+    public patchJitNotificationActivationConfigV1(requestParameters: PatchJitNotificationActivationConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const configId = requestParameters?.configId;
+        if (configId === null || configId === undefined) {
+            throw new Error('Required parameter configId was null or undefined when calling patchJitNotificationActivationConfigV1.');
+        }
+        const jITActivationConfigResourcePatchOperation = requestParameters?.jITActivationConfigResourcePatchOperation;
+        if (jITActivationConfigResourcePatchOperation === null || jITActivationConfigResourcePatchOperation === undefined) {
+            throw new Error('Required parameter jITActivationConfigResourcePatchOperation was null or undefined when calling patchJitNotificationActivationConfigV1.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1/notification/${this.configuration.encodeParam({name: "configId", value: configId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
+        return this.httpClient.request<JITActivationConfigNotificationItem>('patch', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                body: jITActivationConfigResourcePatchOperation,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Update a JIT ticket configuration
+     * Updates one ticket configuration by applying one or more **replace** operations.  **configId** must be a UUID. A missing row returns **404** with an empty body. The response is the updated row.  Requires **idn:jit-config:update**.   **User level:** ORG_ADMIN. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public patchJitTicketActivationConfigV1(requestParameters: PatchJitTicketActivationConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITActivationConfigTicketItem>;
+    public patchJitTicketActivationConfigV1(requestParameters: PatchJitTicketActivationConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationConfigTicketItem>>;
+    public patchJitTicketActivationConfigV1(requestParameters: PatchJitTicketActivationConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationConfigTicketItem>>;
+    public patchJitTicketActivationConfigV1(requestParameters: PatchJitTicketActivationConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const configId = requestParameters?.configId;
+        if (configId === null || configId === undefined) {
+            throw new Error('Required parameter configId was null or undefined when calling patchJitTicketActivationConfigV1.');
+        }
+        const jITActivationConfigResourcePatchOperation = requestParameters?.jITActivationConfigResourcePatchOperation;
+        if (jITActivationConfigResourcePatchOperation === null || jITActivationConfigResourcePatchOperation === undefined) {
+            throw new Error('Required parameter jITActivationConfigResourcePatchOperation was null or undefined when calling patchJitTicketActivationConfigV1.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1/ticket/${this.configuration.encodeParam({name: "configId", value: configId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
+        return this.httpClient.request<JITActivationConfigTicketItem>('patch', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                body: jITActivationConfigResourcePatchOperation,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Test JIT ticket connection
+     * Probes the ServiceNow instance stored on a ticket configuration.  Requires **idn:jit-config:update**.   **configId** must be a UUID. A missing ticket configuration returns **404** with an empty body.  HTTP 200 means the probe succeeded. **success** is true, **statusCode** is the HTTP status returned by ServiceNow, and **errorMessage** is null.  A failed probe returns **502** with the same body. That includes an unsupported integration type, a missing Parameter Storage credential reference, an OAuth token failure, a ServiceNow error, or a transport failure. **success** is false. **statusCode** is the upstream HTTP status when one was received, and null when no HTTP response was received.  **User level:** ORG_ADMIN. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public testJitTicketConnectionV1(requestParameters: TestJitTicketConnectionV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITTicketConnectionTestResponse>;
+    public testJitTicketConnectionV1(requestParameters: TestJitTicketConnectionV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITTicketConnectionTestResponse>>;
+    public testJitTicketConnectionV1(requestParameters: TestJitTicketConnectionV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITTicketConnectionTestResponse>>;
+    public testJitTicketConnectionV1(requestParameters: TestJitTicketConnectionV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const configId = requestParameters?.configId;
+        if (configId === null || configId === undefined) {
+            throw new Error('Required parameter configId was null or undefined when calling testJitTicketConnectionV1.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1/ticket/${this.configuration.encodeParam({name: "configId", value: configId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/test-connection`;
+        return this.httpClient.request<JITTicketConnectionTestResponse>('post', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Test JIT ticket reference
+     * Checks a Parameter Storage parameter or reference before it is saved on a ticket configuration.  Requires **idn:jit-config:update**.   HTTP 200 is returned for both accepted and rejected references. **valid** is false when **spsParameterId** is blank, when **spsReferenceId** is already linked to a ticket config for the tenant, or when Parameter Storage does not return parameter data. **message** is null when **valid** is true.  **User level:** ORG_ADMIN. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public testJitTicketReferenceV1(requestParameters: TestJitTicketReferenceV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITTicketValidateReferenceResponse>;
+    public testJitTicketReferenceV1(requestParameters: TestJitTicketReferenceV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITTicketValidateReferenceResponse>>;
+    public testJitTicketReferenceV1(requestParameters: TestJitTicketReferenceV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITTicketValidateReferenceResponse>>;
+    public testJitTicketReferenceV1(requestParameters: TestJitTicketReferenceV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const jITTicketValidateReferenceRequest = requestParameters?.jITTicketValidateReferenceRequest;
+        if (jITTicketValidateReferenceRequest === null || jITTicketValidateReferenceRequest === undefined) {
+            throw new Error('Required parameter jITTicketValidateReferenceRequest was null or undefined when calling testJitTicketReferenceV1.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activation-config/v1/ticket/validate-reference`;
+        return this.httpClient.request<JITTicketValidateReferenceResponse>('post', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                body: jITTicketValidateReferenceRequest,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,

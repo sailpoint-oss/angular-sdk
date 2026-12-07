@@ -9,7 +9,7 @@
  */
 
 
-export interface GetAccountRequestConfigV2429Response { 
+export interface GetAccountRequestConfigV1429Response { 
     /**
      * A message describing the error
      */

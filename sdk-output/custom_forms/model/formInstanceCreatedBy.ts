@@ -15,13 +15,15 @@ export interface FormInstanceCreatedBy {
      */
     id?: string;
     /**
-     * Type is a form instance created by type enum value WORKFLOW_EXECUTION FormInstanceCreatedByTypeWorkflowExecution SOURCE FormInstanceCreatedByTypeSource
+     * Type is a form instance created by type enum value WORKFLOW_EXECUTION FormInstanceCreatedByTypeWorkflowExecution SOURCE FormInstanceCreatedByTypeSource ACCESS_REQUEST FormInstanceCreatedByTypeAccessRequest CREATE_MACHINE_ACCOUNT FormInstanceCreatedByTypeMachineAccount
      */
     type?: FormInstanceCreatedByTypeEnum;
 }
 export enum FormInstanceCreatedByTypeEnum {
     WorkflowExecution = 'WORKFLOW_EXECUTION',
-    Source = 'SOURCE'
+    Source = 'SOURCE',
+    AccessRequest = 'ACCESS_REQUEST',
+    CreateMachineAccount = 'CREATE_MACHINE_ACCOUNT'
 };
 
 

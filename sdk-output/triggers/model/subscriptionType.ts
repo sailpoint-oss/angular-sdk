@@ -20,8 +20,6 @@ export enum SubscriptionType {
 
     Inline = 'INLINE',
 
-    Script = 'SCRIPT',
-
     Workflow = 'WORKFLOW'
 }
 

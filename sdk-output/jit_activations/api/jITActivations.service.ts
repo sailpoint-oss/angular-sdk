@@ -19,6 +19,8 @@ import { Observable }                                        from 'rxjs';
 // @ts-ignore
 import { ErrorResponseDto } from '../model/errorResponseDto';
 // @ts-ignore
+import { JITActivationCancelResponse } from '../model/jITActivationCancelResponse';
+// @ts-ignore
 import { JITActivationFrictionPatchRequest } from '../model/jITActivationFrictionPatchRequest';
 // @ts-ignore
 import { JITActivationFrictionsResponse } from '../model/jITActivationFrictionsResponse';
@@ -46,6 +48,12 @@ import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables'
 import { Configuration }                                     from '../configuration';
 import { BaseService } from '../api.base.service';
 
+
+export interface CancelJitActivationV1RequestParams {
+    jitActivationDeactivateRequest: JitActivationDeactivateRequest;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
 
 export interface GetJitActivationFrictionsV1RequestParams {
     /** Identifier of the activation. */
@@ -126,8 +134,77 @@ export class JITActivationsService extends BaseService {
     }
 
     /**
+     * Cancel JIT activation before provisioning
+     * Cancels a JIT Privileged (JIT P) activation before provisioning starts.  Either **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage** is sufficient. The request body uses the same fields as deactivate. Cancel reads **connectionId** only.  **connectionId** must be present and non-blank.  Cancel is accepted only while the workflow status is **CREATING**, **ACTIVATING**, or **AWAITING_FRICTIONS**. Any other current status, including a missing status, returns **400**. A missing workflow returns **404**. A workflow that has already completed returns **400**.  The response is HTTP 202 Accepted after the cancel signal is accepted. **status** is **CANCELLED**. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public cancelJitActivationV1(requestParameters: CancelJitActivationV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITActivationCancelResponse>;
+    public cancelJitActivationV1(requestParameters: CancelJitActivationV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationCancelResponse>>;
+    public cancelJitActivationV1(requestParameters: CancelJitActivationV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationCancelResponse>>;
+    public cancelJitActivationV1(requestParameters: CancelJitActivationV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const jitActivationDeactivateRequest = requestParameters?.jitActivationDeactivateRequest;
+        if (jitActivationDeactivateRequest === null || jitActivationDeactivateRequest === undefined) {
+            throw new Error('Required parameter jitActivationDeactivateRequest was null or undefined when calling cancelJitActivationV1.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activations/v1/cancel`;
+        return this.httpClient.request<JITActivationCancelResponse>('post', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                body: jitActivationDeactivateRequest,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * Get JIT activation frictions
-     * Returns evaluated frictions for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or **PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.  Returns HTTP 404 when the activation does not exist. 
+     * Returns evaluated frictions for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Returns HTTP 404 when the activation does not exist. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -186,7 +263,7 @@ export class JITActivationsService extends BaseService {
 
     /**
      * List JIT activation history (self)
-     * Returns JIT activation history records for the authenticated identity only.  This is the self-service view - results are automatically scoped to the calling identity. Requires &#x60;idn:jit-activation-history-self:read&#x60;.  Returns HTTP 403 when the &#x60;PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH&#x60; feature flag is disabled. 
+     * Returns JIT activation history records for the authenticated identity only.  This is the self-service view - results are automatically scoped to the calling identity. Requires &#x60;idn:jit-activation-history-self:read&#x60;. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -262,7 +339,7 @@ export class JITActivationsService extends BaseService {
 
     /**
      * List JIT activation history (admin)
-     * Returns JIT activation history records for the tenant.  This is the admin/operator view - it returns activations across all identities in the tenant. Requires &#x60;idn:jit-activation-history:read&#x60;.  Returns HTTP 403 when the &#x60;PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH&#x60; feature flag is disabled. 
+     * Returns JIT activation history records for the tenant.  This is the admin/operator view - it returns activations across all identities in the tenant. Requires &#x60;idn:jit-activation-history:read&#x60;. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -338,7 +415,7 @@ export class JITActivationsService extends BaseService {
 
     /**
      * Submit JIT activation friction
-     * Submits the current friction step for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or **PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.  Request bodies larger than 16 KB return HTTP 413. 
+     * Submits the current friction step for a JIT Privileged (JIT P) activation.  Requires OAuth scope **idn:jit-activation-workflow:activate** or **idn:jit-activation-workflow:manage**. The JWT identity id must match the activation identity.  Request bodies larger than 16 KB return HTTP 413. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

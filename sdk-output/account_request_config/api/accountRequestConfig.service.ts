@@ -21,9 +21,9 @@ import { AccountRequestConfig } from '../model/accountRequestConfig';
 // @ts-ignore
 import { ErrorResponseDto } from '../model/errorResponseDto';
 // @ts-ignore
-import { GetAccountRequestConfigV2401Response } from '../model/getAccountRequestConfigV2401Response';
+import { GetAccountRequestConfigV1401Response } from '../model/getAccountRequestConfigV1401Response';
 // @ts-ignore
-import { GetAccountRequestConfigV2429Response } from '../model/getAccountRequestConfigV2429Response';
+import { GetAccountRequestConfigV1429Response } from '../model/getAccountRequestConfigV1429Response';
 // @ts-ignore
 import { JsonPatchOperation } from '../model/jsonPatchOperation';
 
@@ -33,12 +33,12 @@ import { Configuration }                                     from '../configurat
 import { BaseService } from '../api.base.service';
 
 
-export interface GetAccountRequestConfigV2RequestParams {
+export interface GetAccountRequestConfigV1RequestParams {
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }
 
-export interface UpdateAccountRequestConfigV2RequestParams {
+export interface UpdateAccountRequestConfigV1RequestParams {
     /** JSON Patch operations, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902). */
     jsonPatchOperation: Array<JsonPatchOperation>;
     /** Use this header to enable this experimental API. */
@@ -62,10 +62,10 @@ export class AccountRequestConfigService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getAccountRequestConfigV2(requestParameters?: GetAccountRequestConfigV2RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<AccountRequestConfig>;
-    public getAccountRequestConfigV2(requestParameters?: GetAccountRequestConfigV2RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<AccountRequestConfig>>;
-    public getAccountRequestConfigV2(requestParameters?: GetAccountRequestConfigV2RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<AccountRequestConfig>>;
-    public getAccountRequestConfigV2(requestParameters?: GetAccountRequestConfigV2RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+    public getAccountRequestConfigV1(requestParameters?: GetAccountRequestConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<AccountRequestConfig>;
+    public getAccountRequestConfigV1(requestParameters?: GetAccountRequestConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<AccountRequestConfig>>;
+    public getAccountRequestConfigV1(requestParameters?: GetAccountRequestConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<AccountRequestConfig>>;
+    public getAccountRequestConfigV1(requestParameters?: GetAccountRequestConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const xSailPointExperimental = requestParameters?.xSailPointExperimental;
 
         let localVarHeaders = this.defaultHeaders;
@@ -96,7 +96,7 @@ export class AccountRequestConfigService extends BaseService {
             }
         }
 
-        let localVarPath = `/accounts/v2/account-request-config`;
+        let localVarPath = `/accounts/v1/account-request-config`;
         return this.httpClient.request<AccountRequestConfig>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
@@ -117,13 +117,13 @@ export class AccountRequestConfigService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public updateAccountRequestConfigV2(requestParameters: UpdateAccountRequestConfigV2RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<AccountRequestConfig>;
-    public updateAccountRequestConfigV2(requestParameters: UpdateAccountRequestConfigV2RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<AccountRequestConfig>>;
-    public updateAccountRequestConfigV2(requestParameters: UpdateAccountRequestConfigV2RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<AccountRequestConfig>>;
-    public updateAccountRequestConfigV2(requestParameters: UpdateAccountRequestConfigV2RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+    public updateAccountRequestConfigV1(requestParameters: UpdateAccountRequestConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<AccountRequestConfig>;
+    public updateAccountRequestConfigV1(requestParameters: UpdateAccountRequestConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<AccountRequestConfig>>;
+    public updateAccountRequestConfigV1(requestParameters: UpdateAccountRequestConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<AccountRequestConfig>>;
+    public updateAccountRequestConfigV1(requestParameters: UpdateAccountRequestConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const jsonPatchOperation = requestParameters?.jsonPatchOperation;
         if (jsonPatchOperation === null || jsonPatchOperation === undefined) {
-            throw new Error('Required parameter jsonPatchOperation was null or undefined when calling updateAccountRequestConfigV2.');
+            throw new Error('Required parameter jsonPatchOperation was null or undefined when calling updateAccountRequestConfigV1.');
         }
         const xSailPointExperimental = requestParameters?.xSailPointExperimental;
 
@@ -146,7 +146,7 @@ export class AccountRequestConfigService extends BaseService {
 
         // to determine the Content-Type header
         const consumes: string[] = [
-            'application/json-patch+json'
+            'application/json'
         ];
         const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
         if (httpContentTypeSelected !== undefined) {
@@ -164,7 +164,7 @@ export class AccountRequestConfigService extends BaseService {
             }
         }
 
-        let localVarPath = `/accounts/v2/account-request-config`;
+        let localVarPath = `/accounts/v1/account-request-config`;
         return this.httpClient.request<AccountRequestConfig>('patch', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,

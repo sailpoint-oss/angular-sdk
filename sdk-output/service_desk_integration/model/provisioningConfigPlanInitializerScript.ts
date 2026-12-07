@@ -16,6 +16,6 @@ export interface ProvisioningConfigPlanInitializerScript {
     /**
      * This is a Rule that allows provisioning instruction changes.
      */
-    source?: string;
+    source?: string | null;
 }
 
