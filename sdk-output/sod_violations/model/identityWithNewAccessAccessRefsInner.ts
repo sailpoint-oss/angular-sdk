@@ -25,7 +25,8 @@ export interface IdentityWithNewAccessAccessRefsInner {
 export enum IdentityWithNewAccessAccessRefsInnerTypeEnum {
     Entitlement = 'ENTITLEMENT',
     AccessProfile = 'ACCESS_PROFILE',
-    Role = 'ROLE'
+    Role = 'ROLE',
+    Dimension = 'DIMENSION'
 };
 
 

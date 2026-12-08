@@ -7,9 +7,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { MultiHostIntegrationsManagementWorkgroup } from './multiHostIntegrationsManagementWorkgroup';
-import { MultiHostIntegrationsCluster } from './multiHostIntegrationsCluster';
-import { MultiHostIntegrationsOwner } from './multiHostIntegrationsOwner';
+import { MultiHostIntegrationsCreateCluster } from './multiHostIntegrationsCreateCluster';
+import { MultiHostIntegrationsCreateOwner } from './multiHostIntegrationsCreateOwner';
+import { MultiHostIntegrationsCreateManagementWorkgroup } from './multiHostIntegrationsCreateManagementWorkgroup';
 
 
 export interface MultiHostIntegrationsCreate { 
@@ -21,8 +21,8 @@ export interface MultiHostIntegrationsCreate {
      * Multi-Host Integration\'s human-readable description.
      */
     description: string;
-    owner: MultiHostIntegrationsOwner;
-    cluster?: MultiHostIntegrationsCluster | null;
+    owner: MultiHostIntegrationsCreateOwner;
+    cluster?: MultiHostIntegrationsCreateCluster | null;
     /**
      * Connector script name.
      */
@@ -31,7 +31,7 @@ export interface MultiHostIntegrationsCreate {
      * Multi-Host Integration specific configuration. User can add any number of additional attributes. e.g. maxSourcesPerAggGroup, maxAllowedSources etc.
      */
     connectorAttributes?: { [key: string]: any; };
-    managementWorkgroup?: MultiHostIntegrationsManagementWorkgroup | null;
+    managementWorkgroup?: MultiHostIntegrationsCreateManagementWorkgroup | null;
     /**
      * Date-time when the source was created
      */

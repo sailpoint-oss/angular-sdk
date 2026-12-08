@@ -7,9 +7,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { SodPolicyConflictingAccessCriteria } from './sodPolicyConflictingAccessCriteria';
 import { ViolationOwnerAssignmentConfig } from './violationOwnerAssignmentConfig';
 import { SodPolicySecondaryOwnerRefsInner } from './sodPolicySecondaryOwnerRefsInner';
+import { ConflictingAccessCriteria } from './conflictingAccessCriteria';
 import { SodPolicyOwnerRef } from './sodPolicyOwnerRef';
 import { SodPolicyAllowedControlsInner } from './sodPolicyAllowedControlsInner';
 
@@ -80,7 +80,7 @@ export interface SodPolicy {
      * Policy\'s modifier ID
      */
     readonly modifierId?: string | null;
-    violationOwnerAssignmentConfig?: ViolationOwnerAssignmentConfig;
+    violationOwnerAssignmentConfig?: ViolationOwnerAssignmentConfig | null;
     /**
      * defines whether a policy has been scheduled or not
      */
@@ -89,7 +89,7 @@ export interface SodPolicy {
      * whether a policy is query based or conflicting access based
      */
     type?: SodPolicyTypeEnum;
-    conflictingAccessCriteria?: SodPolicyConflictingAccessCriteria;
+    conflictingAccessCriteria?: ConflictingAccessCriteria | null;
 }
 export enum SodPolicyLevelEnum {
     Critical = 'CRITICAL',

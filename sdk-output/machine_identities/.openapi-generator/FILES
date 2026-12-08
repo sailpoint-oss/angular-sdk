@@ -45,6 +45,7 @@ MachineIdentityDailyCounts.md
 MachineIdentityDailyCountsDay.md
 MachineIdentityDiscoveredCounts.md
 MachineIdentityDtoOwners.md
+MachineIdentityDtoOwnersPrimaryIdentity.md
 MachineIdentityEntitlementSource.md
 MachineIdentityOwnersV2.md
 MachineIdentityOwnersV2Primary.md
@@ -127,6 +128,7 @@ model/machineIdentityDailyCounts.ts
 model/machineIdentityDailyCountsDay.ts
 model/machineIdentityDiscoveredCounts.ts
 model/machineIdentityDtoOwners.ts
+model/machineIdentityDtoOwnersPrimaryIdentity.ts
 model/machineIdentityEntitlementSource.ts
 model/machineIdentityOwnersV2.ts
 model/machineIdentityOwnersV2Primary.ts

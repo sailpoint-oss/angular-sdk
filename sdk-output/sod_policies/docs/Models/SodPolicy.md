@@ -41,5 +41,5 @@ Name | Type | Description | Notes
 **violationOwnerAssignmentConfig** | **(optional)** `ViolationOwnerAssignmentConfig` |  | [default to undefined]
 **scheduled** | **(optional)** `boolean` | defines whether a policy has been scheduled or not | [default to false]
 **type** | **(optional)** `string` | whether a policy is query based or conflicting access based | [default to TypeEnum_General]
-**conflictingAccessCriteria** | **(optional)** `SodPolicyConflictingAccessCriteria` |  | [default to undefined]
+**conflictingAccessCriteria** | **(optional)** `ConflictingAccessCriteria` |  | [default to undefined]
 

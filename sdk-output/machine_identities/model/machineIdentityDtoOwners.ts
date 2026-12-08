@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { MachineIdentityDtoOwnersPrimaryIdentity } from './machineIdentityDtoOwnersPrimaryIdentity';
 import { BaseReferenceDto } from './baseReferenceDto';
 
 
@@ -14,13 +15,10 @@ import { BaseReferenceDto } from './baseReferenceDto';
  * The owner configuration associated to the machine identity
  */
 export interface MachineIdentityDtoOwners { 
-    /**
-     * Defines the identity which is selected as the primary owner
-     */
-    primaryIdentity: object;
+    primaryIdentity?: MachineIdentityDtoOwnersPrimaryIdentity | null;
     /**
      * Defines the identities which are selected as secondary owners
      */
-    secondaryIdentities: Array<BaseReferenceDto>;
+    secondaryIdentities?: Array<BaseReferenceDto> | null;
 }
 

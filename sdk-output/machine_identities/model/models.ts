@@ -41,6 +41,7 @@ export * from './machineIdentityDailyCounts';
 export * from './machineIdentityDailyCountsDay';
 export * from './machineIdentityDiscoveredCounts';
 export * from './machineIdentityDtoOwners';
+export * from './machineIdentityDtoOwnersPrimaryIdentity';
 export * from './machineIdentityEntitlementSource';
 export * from './machineIdentityOwnersV2';
 export * from './machineIdentityOwnersV2Primary';

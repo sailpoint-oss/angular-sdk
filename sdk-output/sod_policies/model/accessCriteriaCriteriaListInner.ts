@@ -24,7 +24,9 @@ export interface AccessCriteriaCriteriaListInner {
     name?: string;
 }
 export enum AccessCriteriaCriteriaListInnerTypeEnum {
-    Entitlement = 'ENTITLEMENT'
+    Entitlement = 'ENTITLEMENT',
+    Role = 'ROLE',
+    AccessProfile = 'ACCESS_PROFILE'
 };
 
 

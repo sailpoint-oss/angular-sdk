@@ -44,7 +44,7 @@ export interface MachineIdentityRequest {
      * The subtype value associated to the machine identity
      */
     subtype: string;
-    owners?: MachineIdentityDtoOwners;
+    owners?: MachineIdentityDtoOwners | null;
     /**
      * The source id associated to the machine identity
      */

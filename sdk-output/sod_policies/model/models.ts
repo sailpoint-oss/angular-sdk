@@ -20,7 +20,6 @@ export * from './selector';
 export * from './selectorType';
 export * from './sodPolicy';
 export * from './sodPolicyAllowedControlsInner';
-export * from './sodPolicyConflictingAccessCriteria';
 export * from './sodPolicyOwnerRef';
 export * from './sodPolicySchedule';
 export * from './sodPolicySecondaryOwnerRefsInner';
