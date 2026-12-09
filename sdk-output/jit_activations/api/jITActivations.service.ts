@@ -21,6 +21,8 @@ import { ErrorResponseDto } from '../model/errorResponseDto';
 // @ts-ignore
 import { JITActivationCancelResponse } from '../model/jITActivationCancelResponse';
 // @ts-ignore
+import { JITActivationEffectiveDurationResponse } from '../model/jITActivationEffectiveDurationResponse';
+// @ts-ignore
 import { JITActivationFrictionPatchRequest } from '../model/jITActivationFrictionPatchRequest';
 // @ts-ignore
 import { JITActivationFrictionsResponse } from '../model/jITActivationFrictionsResponse';
@@ -51,6 +53,13 @@ import { BaseService } from '../api.base.service';
 
 export interface CancelJitActivationV1RequestParams {
     jitActivationDeactivateRequest: JitActivationDeactivateRequest;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface GetJitActivationEffectiveDurationForConnectionV1RequestParams {
+    /** Identifier of the JIT entitlement connection. */
+    connectionId: string;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }
@@ -192,6 +201,65 @@ export class JITActivationsService extends BaseService {
             {
                 context: localVarHttpContext,
                 body: jitActivationDeactivateRequest,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get effective activation durations
+     * Returns the effective activation and extension duration limits for a JIT entitlement connection. Use these values to show the allowed durations before you start or extend an activation.  Limits are resolved for the identity and entitlement of the connection. Matching JIT duration policies are evaluated and the most restrictive values are returned. When no duration policy matches, the tenant global JIT duration settings are returned.  You can only read durations for connections you are allowed to activate.  Returns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.  Returns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not authorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT activation policy configuration has not been stored. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getJitActivationEffectiveDurationForConnectionV1(requestParameters: GetJitActivationEffectiveDurationForConnectionV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<JITActivationEffectiveDurationResponse>;
+    public getJitActivationEffectiveDurationForConnectionV1(requestParameters: GetJitActivationEffectiveDurationForConnectionV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<JITActivationEffectiveDurationResponse>>;
+    public getJitActivationEffectiveDurationForConnectionV1(requestParameters: GetJitActivationEffectiveDurationForConnectionV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<JITActivationEffectiveDurationResponse>>;
+    public getJitActivationEffectiveDurationForConnectionV1(requestParameters: GetJitActivationEffectiveDurationForConnectionV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const connectionId = requestParameters?.connectionId;
+        if (connectionId === null || connectionId === undefined) {
+            throw new Error('Required parameter connectionId was null or undefined when calling getJitActivationEffectiveDurationForConnectionV1.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/jit-activations/v1/effective-duration/connection/${this.configuration.encodeParam({name: "connectionId", value: connectionId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
+        return this.httpClient.request<JITActivationEffectiveDurationResponse>('get', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,

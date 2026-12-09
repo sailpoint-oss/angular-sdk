@@ -5,6 +5,7 @@ ErrorMessageDto.md
 ErrorResponseDto.md
 FrictionSubmittedData.md
 JITActivationCancelResponse.md
+JITActivationEffectiveDurationResponse.md
 JITActivationFrictionPatchRequest.md
 JITActivationFrictionResponse.md
 JITActivationFrictionState.md
@@ -46,6 +47,7 @@ model/errorMessageDto.ts
 model/errorResponseDto.ts
 model/frictionSubmittedData.ts
 model/jITActivationCancelResponse.ts
+model/jITActivationEffectiveDurationResponse.ts
 model/jITActivationFrictionPatchRequest.ts
 model/jITActivationFrictionResponse.ts
 model/jITActivationFrictionState.ts

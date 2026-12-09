@@ -11,7 +11,7 @@ tags: ['SDK', 'Software Development Kit', 'JITActivations', 'jit_activations']
 
 # JITActivationsService
   Use this API to start and manage Just-In-Time (JIT) Privileged activation workflows for entitlement connections,
-to read and submit activation frictions, and to search activation history.
+to read effective activation durations, to read and submit activation frictions, and to search activation history.
 
 OAuth scopes: **idn:jit-activation-workflow:*** (activate, extend, deactivate, manage) for workflow APIs.
 Cancel uses **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage**.
@@ -22,6 +22,7 @@ Every method returns an `Observable`. All request paths are relative to the `bas
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**cancel-jit-activation-v1**](#cancel-jit-activation-v1) | **POST** `/jit-activations/v1/cancel` | Cancel JIT activation before provisioning
+[**get-jit-activation-effective-duration-for-connection-v1**](#get-jit-activation-effective-duration-for-connection-v1) | **GET** `/jit-activations/v1/effective-duration/connection/{connectionId}` | Get effective activation durations
 [**get-jit-activation-frictions-v1**](#get-jit-activation-frictions-v1) | **GET** `/jit-activations/v1/{activationId}/frictions` | Get JIT activation frictions
 [**list-jit-activation-history-for-current-identity-v1**](#list-jit-activation-history-for-current-identity-v1) | **GET** `/jit-activation-history/v1/current-identity` | List JIT activation history (self)
 [**list-jit-activation-history-v1**](#list-jit-activation-history-v1) | **GET** `/jit-activation-history/v1` | List JIT activation history (admin)
@@ -86,6 +87,71 @@ export class ExampleComponent {
     const jitActivationDeactivateRequest: JitActivationDeactivateRequest = ; // 
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
     this.api.cancelJitActivationV1({ jitActivationDeactivateRequest: jitActivationDeactivateRequest }).subscribe({
+      next: (result) => console.log(result),
+      error: (error) => console.error(error),
+    });
+  }
+}
+```
+
+[[Back to top]](#)
+
+## get-jit-activation-effective-duration-for-connection-v1
+:::warning experimental
+This API is currently in an experimental state. The API is subject to change based on feedback and further testing. You must include the X-SailPoint-Experimental header and set it to `true` to use this endpoint.
+:::
+Get effective activation durations
+Returns the effective activation and extension duration limits for a JIT entitlement connection.
+Use these values to show the allowed durations before you start or extend an activation.
+
+Limits are resolved for the identity and entitlement of the connection. Matching JIT duration policies
+are evaluated and the most restrictive values are returned. When no duration policy matches, the tenant
+global JIT duration settings are returned.
+
+You can only read durations for connections you are allowed to activate.
+
+Returns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.
+
+Returns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not
+authorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT
+activation policy configuration has not been stored.
+
+
+[API Spec](https://developer.sailpoint.com/docs/api/get-jit-activation-effective-duration-for-connection-v-1)
+
+### Parameters
+
+The service takes one object that holds every parameter. Its type is `GetJitActivationEffectiveDurationForConnectionV1RequestParams`.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**connectionId** | `string` | Identifier of the JIT entitlement connection. |  [default to undefined]
+**xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
+
+### Return type
+
+`Observable<JITActivationEffectiveDurationResponse>`
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### Example
+
+```typescript
+import { Component, inject } from '@angular/core';
+import { JITActivationsService } from '@sailpoint/angular-sdk/jit_activations';
+
+@Component({ selector: 'app-example', template: '' })
+export class ExampleComponent {
+  private readonly api = inject(JITActivationsService);
+
+  getJitActivationEffectiveDurationForConnectionV1(): void {
+    const connectionId: string = ; // Identifier of the JIT entitlement connection.
+    const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
+    this.api.getJitActivationEffectiveDurationForConnectionV1({ connectionId: connectionId }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
     });

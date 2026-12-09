@@ -31,6 +31,6 @@ export interface ProvisioningConfig {
     /**
      * When saving pending requests is enabled, this defines the number of hours the request is allowed to live before it is considered expired and no longer affects plan compilation.
      */
-    provisioningRequestExpiration?: number;
+    provisioningRequestExpiration?: number | null;
 }
 

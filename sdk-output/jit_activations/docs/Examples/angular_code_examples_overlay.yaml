@@ -33,6 +33,28 @@
             });
           }
         }
+- path: /jit-activations/v1/effective-duration/connection/{connectionId}
+  method: get
+  xCodeSample:
+    - lang: Angular
+      label: SDK_tools/sdk/angular/jit_activations/methods/jit-activations#get-jit-activation-effective-duration-for-connection-v1
+      source: |
+        import { Component, inject } from '@angular/core';
+        import { JITActivationsService } from '@sailpoint/angular-sdk/jit_activations';
+
+        @Component({ selector: 'app-example', template: '' })
+        export class ExampleComponent {
+          private readonly api = inject(JITActivationsService);
+
+          getJitActivationEffectiveDurationForConnectionV1(): void {
+            const connectionId: string = '8c190e6787aa4ed9a90bd9d5344523fb'; // string
+            const xSailPointExperimental: string = 'true'; // string
+            this.api.getJitActivationEffectiveDurationForConnectionV1({ connectionId: connectionId }).subscribe({
+              next: (result) => console.log(result),
+              error: (error) => console.error(error),
+            });
+          }
+        }
 - path: /jit-activations/v1/{activationId}/frictions
   method: get
   xCodeSample:

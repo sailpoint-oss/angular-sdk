@@ -32,5 +32,3 @@ export interface AccessRequest {
     requestedForWithRequestedItems?: Array<RequestedForDtoRef> | null;
 }
 
-
-

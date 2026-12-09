@@ -72,7 +72,7 @@ export interface CloseAccessRequestV1RequestParams {
 }
 
 export interface CreateAccessRequestV1RequestParams {
-    accessRequest: AccessRequest;
+    accessRequest: AccessRequest | null;
 }
 
 export interface GetEntitlementDetailsForIdentityV1RequestParams {
