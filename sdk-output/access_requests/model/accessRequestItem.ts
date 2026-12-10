@@ -21,7 +21,7 @@ export interface AccessRequestItem {
     /**
      * Comment provided by requester. * Comment is required when the request is of type Revoke Access. 
      */
-    comment?: string;
+    comment?: string | null;
     /**
      * Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on associated APIs such as /account-activities and /access-request-status.
      */
@@ -46,6 +46,10 @@ export interface AccessRequestItem {
      * Optional ID of a completed form instance for this line item. For human GRANT_ACCESS requests, include when the requested role, access profile, or entitlement has an associated `formDefinitionId` in its request configuration. An empty `formInstanceId` on a GRANT_ACCESS item is rejected with HTTP 400. Not used for REVOKE_ACCESS.
      */
     formInstanceId?: string | null;
+    /**
+     * True when the Microsoft Teams integration has already evaluated this item for separation-of-duties violations. Identity Security Cloud ignores the field. It is accepted so Cloudflare API Shield does not reject the Teams request body.
+     */
+    isSODViolated?: boolean;
 }
 export enum AccessRequestItemTypeEnum {
     AccessProfile = 'ACCESS_PROFILE',
