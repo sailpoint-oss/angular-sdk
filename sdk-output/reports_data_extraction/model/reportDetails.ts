@@ -15,9 +15,9 @@ import { ReportDetailsArguments } from './reportDetailsArguments';
  */
 export interface ReportDetails { 
     /**
-     * Use this property to define what report should be processed in the RDE service.
+     * Use this property to define what report should be processed in the RDE service. The enum includes every ReportType constant and the task definition name that constant maps to. RDE accepts either form. API Shield rejects any value that is not listed here.
      */
-    reportType?: ReportDetailsReportTypeEnum;
+    reportType: ReportDetailsReportTypeEnum;
     arguments?: ReportDetailsArguments;
 }
 export enum ReportDetailsReportTypeEnum {
@@ -25,9 +25,24 @@ export enum ReportDetailsReportTypeEnum {
     IdentitiesDetails = 'IDENTITIES_DETAILS',
     Identities = 'IDENTITIES',
     IdentityProfileIdentityError = 'IDENTITY_PROFILE_IDENTITY_ERROR',
+    IdentitiesWithoutManagers = 'IDENTITIES_WITHOUT_MANAGERS',
     OrphanIdentities = 'ORPHAN_IDENTITIES',
+    OverpermissionedIdentitiesReport = 'OVERPERMISSIONED_IDENTITIES_REPORT',
     SearchExport = 'SEARCH_EXPORT',
-    UncorrelatedAccounts = 'UNCORRELATED_ACCOUNTS'
+    UncorrelatedAccounts = 'UNCORRELATED_ACCOUNTS',
+    UncorrelatedAccountsReport = 'UNCORRELATED_ACCOUNTS_REPORT',
+    WorkItems = 'WORK_ITEMS',
+    AccountsReport = 'Accounts Report',
+    IdentitiesDetailsReport = 'Identities Details Report',
+    IdentitiesReport = 'Identities Report',
+    IdentityProfileIdentityErrorReport = 'Identity Profile Identity Error Report',
+    SearchExport2 = 'Search Export',
+    WorkItemsReport = 'Work Items Report',
+    IdentitiesWithoutManagers2 = 'identities-without-managers',
+    OrphanIdentitiesReport = 'orphan-identities-report',
+    OverpermissionedIdentities = 'overpermissioned-identities',
+    UncorrelatedAccounts2 = 'uncorrelated-accounts',
+    UncorrelatedAccountsReport2 = 'uncorrelated-accounts-report'
 };
 
 

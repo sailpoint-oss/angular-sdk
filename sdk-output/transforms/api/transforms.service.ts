@@ -80,7 +80,7 @@ export class TransformsService extends BaseService {
 
     /**
      * Create transform
-     * Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.
+     * Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.  **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -324,7 +324,7 @@ export class TransformsService extends BaseService {
 
     /**
      * Update a transform
-     * Replaces the transform specified by the given ID with the transform provided in the request body. Only the \&quot;attributes\&quot; field is mutable. Attempting to change other properties (ex. \&quot;name\&quot; and \&quot;type\&quot;) will result in an error.
+     * Replaces the transform specified by the given ID with the transform provided in the request body. Only the \&quot;attributes\&quot; field is mutable. Attempting to change other properties (ex. \&quot;name\&quot; and \&quot;type\&quot;) will result in an error.  **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

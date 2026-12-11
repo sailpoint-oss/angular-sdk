@@ -87,7 +87,7 @@ export class ConnectorRuleManagementService extends BaseService {
 
     /**
      * Create connector rule
-     * Create a connector rule from the available types.
+     * Create a connector rule from the available types.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -152,7 +152,7 @@ export class ConnectorRuleManagementService extends BaseService {
 
     /**
      * Delete connector rule
-     * Delete the connector rule for the given ID.
+     * Delete the connector rule for the given ID.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -325,7 +325,7 @@ export class ConnectorRuleManagementService extends BaseService {
 
     /**
      * Update connector rule
-     * Update an existing connector rule with the one provided in the request body. These fields are immutable: &#x60;id&#x60;, &#x60;name&#x60;, &#x60;type&#x60;
+     * Update an existing connector rule with the one provided in the request body. These fields are immutable: &#x60;id&#x60;, &#x60;name&#x60;, &#x60;type&#x60;  **This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

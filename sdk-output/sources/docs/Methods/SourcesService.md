@@ -2493,6 +2493,8 @@ export class ExampleComponent {
 Upload connector file to source
 This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
 
+**This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
+
 [API Spec](https://developer.sailpoint.com/docs/api/import-connector-file-v-1)
 
 ### Parameters

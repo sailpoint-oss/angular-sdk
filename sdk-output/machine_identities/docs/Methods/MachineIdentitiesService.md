@@ -771,7 +771,8 @@ export class ExampleComponent {
 This API is currently in an experimental state. The API is subject to change based on feedback and further testing. You must include the X-SailPoint-Experimental header and set it to `true` to use this endpoint.
 :::
 Get daily non-human entity counts
-This API returns daily counts of machine identities, machine accounts, capabilities, and credentials for the tenant.
+This API returns daily counts of machine identities, machine accounts, capabilities, credentials, and browser profiles
+for the tenant.
 The window ends on the day before the current UTC date and covers the number of days set by `days`. The response
 contains one entry per day. Days with no recorded counts have an empty `metrics` array.
 
@@ -786,7 +787,7 @@ The service takes one object that holds every parameter. Its type is `GetMachine
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **days** | `number` | Number of days in the window. Values outside 1 to 90 return &#x60;400&#x60;. | [optional] [default to 30]
-**entityType** | `'machine_identity' | 'machine_account' | 'capability' | 'credential'` | Return counts for this entity type only. Other values return &#x60;400&#x60;. | [optional] [default to undefined]
+**entityType** | `'machine_identity' | 'machine_account' | 'capability' | 'credential' | 'browser_profile'` | Return counts for this entity type only. Other values return &#x60;400&#x60;. | [optional] [default to undefined]
 **subType** | `string` | Return counts for this subtype only. The value must exactly match a recorded subtype. | [optional] [default to undefined]
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 

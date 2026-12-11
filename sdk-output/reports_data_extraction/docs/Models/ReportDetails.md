@@ -21,6 +21,6 @@ import { ReportDetails } from '@sailpoint/angular-sdk/reports_data_extraction';
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**reportType** | **(optional)** `string` | Use this property to define what report should be processed in the RDE service. | [default to undefined]
+**reportType** | `string` | Use this property to define what report should be processed in the RDE service. The enum includes every ReportType constant and the task definition name that constant maps to. RDE accepts either form. API Shield rejects any value that is not listed here. | [default to undefined]
 **arguments** | **(optional)** `ReportDetailsArguments` |  | [default to undefined]
 

@@ -417,7 +417,7 @@
 
           getMachineIdentityDailyCountsV1(): void {
             const days: number = 30; // number
-            const entityType: string = 'machine_identity'; // 'machine_identity' | 'machine_account' | 'capability' | 'credential'
+            const entityType: string = 'machine_identity'; // 'machine_identity' | 'machine_account' | 'capability' | 'credential' | 'browser_profile'
             const subType: string = 'AI Agent'; // string
             const xSailPointExperimental: string = 'true'; // string
             this.api.getMachineIdentityDailyCountsV1({  }).subscribe({

@@ -51,9 +51,13 @@ export enum ReportResultsReportTypeEnum {
     IdentitiesDetails = 'IDENTITIES_DETAILS',
     Identities = 'IDENTITIES',
     IdentityProfileIdentityError = 'IDENTITY_PROFILE_IDENTITY_ERROR',
+    IdentitiesWithoutManagers = 'IDENTITIES_WITHOUT_MANAGERS',
     OrphanIdentities = 'ORPHAN_IDENTITIES',
+    OverpermissionedIdentitiesReport = 'OVERPERMISSIONED_IDENTITIES_REPORT',
     SearchExport = 'SEARCH_EXPORT',
-    UncorrelatedAccounts = 'UNCORRELATED_ACCOUNTS'
+    UncorrelatedAccounts = 'UNCORRELATED_ACCOUNTS',
+    UncorrelatedAccountsReport = 'UNCORRELATED_ACCOUNTS_REPORT',
+    WorkItems = 'WORK_ITEMS'
 };
 export enum ReportResultsStatusEnum {
     Success = 'SUCCESS',

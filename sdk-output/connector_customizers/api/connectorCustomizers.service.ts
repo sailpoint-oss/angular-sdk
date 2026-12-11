@@ -152,7 +152,7 @@ export class ConnectorCustomizersService extends BaseService {
 
     /**
      * Creates a connector customizer version
-     * Creates a new version for the customizer.
+     * Creates a new version for the customizer.  **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

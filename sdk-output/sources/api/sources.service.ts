@@ -3562,7 +3562,7 @@ export class SourcesService extends BaseService {
 
     /**
      * Upload connector file to source
-     * This uploads a supplemental source connector file (like jdbc driver jars) to a source\&#39;s S3 bucket. This also sends ETS and Audit events.
+     * This uploads a supplemental source connector file (like jdbc driver jars) to a source\&#39;s S3 bucket. This also sends ETS and Audit events.  **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

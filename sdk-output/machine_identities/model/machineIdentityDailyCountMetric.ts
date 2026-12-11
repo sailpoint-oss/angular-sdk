@@ -38,7 +38,8 @@ export enum MachineIdentityDailyCountMetricEntityTypeEnum {
     MachineIdentity = 'machine_identity',
     MachineAccount = 'machine_account',
     Capability = 'capability',
-    Credential = 'credential'
+    Credential = 'credential',
+    BrowserProfile = 'browser_profile'
 };
 
 

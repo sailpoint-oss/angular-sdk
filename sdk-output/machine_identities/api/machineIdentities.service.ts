@@ -159,7 +159,7 @@ export interface GetMachineIdentityDailyCountsV1RequestParams {
     /** Number of days in the window. Values outside 1 to 90 return &#x60;400&#x60;. */
     days?: number;
     /** Return counts for this entity type only. Other values return &#x60;400&#x60;. */
-    entityType?: 'machine_identity' | 'machine_account' | 'capability' | 'credential';
+    entityType?: 'machine_identity' | 'machine_account' | 'capability' | 'credential' | 'browser_profile';
     /** Return counts for this subtype only. The value must exactly match a recorded subtype. */
     subType?: string;
     /** Use this header to enable this experimental API. */
@@ -1176,7 +1176,7 @@ export class MachineIdentitiesService extends BaseService {
 
     /**
      * Get daily non-human entity counts
-     * This API returns daily counts of machine identities, machine accounts, capabilities, and credentials for the tenant. The window ends on the day before the current UTC date and covers the number of days set by &#x60;days&#x60;. The response contains one entry per day. Days with no recorded counts have an empty &#x60;metrics&#x60; array. 
+     * This API returns daily counts of machine identities, machine accounts, capabilities, credentials, and browser profiles for the tenant. The window ends on the day before the current UTC date and covers the number of days set by &#x60;days&#x60;. The response contains one entry per day. Days with no recorded counts have an empty &#x60;metrics&#x60; array. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
