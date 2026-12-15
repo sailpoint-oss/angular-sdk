@@ -10,7 +10,7 @@
 
 
 /**
- * Type of the criteria in the filter.
+ * Type of the criteria in the filter. For the Access Model Metadata types (`ENTITLEMENT_METADATA`, `ACCESS_PROFILE_METADATA`, `ROLE_METADATA`, `ACCESS_METADATA`), `criteriaProperty` is the attribute display name and `criteriaValue` is the value display name.
  */
 export enum CriteriaType {
 
@@ -36,6 +36,14 @@ export enum CriteriaType {
 
     App = 'APP',
 
-    Access = 'ACCESS'
+    Access = 'ACCESS',
+
+    EntitlementMetadata = 'ENTITLEMENT_METADATA',
+
+    AccessProfileMetadata = 'ACCESS_PROFILE_METADATA',
+
+    RoleMetadata = 'ROLE_METADATA',
+
+    AccessMetadata = 'ACCESS_METADATA'
 }
 

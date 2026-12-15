@@ -44,4 +44,12 @@ import { CriteriaType } from '@sailpoint/angular-sdk/gov_certification';
 
 * `Access` (value: `'ACCESS'`)
 
+* `EntitlementMetadata` (value: `'ENTITLEMENT_METADATA'`)
+
+* `AccessProfileMetadata` (value: `'ACCESS_PROFILE_METADATA'`)
+
+* `RoleMetadata` (value: `'ROLE_METADATA'`)
+
+* `AccessMetadata` (value: `'ACCESS_METADATA'`)
+
 
