@@ -38,11 +38,11 @@ export interface NonEmployeeSourceWithNECount {
     /**
      * When the request was last modified.
      */
-    modified?: string;
+    modified?: string | null;
     /**
      * When the request was created.
      */
-    created?: string;
+    created?: string | null;
     /**
      * Number of non-employee records associated with this source. This value is \'NULL\' by default. To get the non-employee count, you must set the `non-employee-count` flag in your request to \'true\'.
      */

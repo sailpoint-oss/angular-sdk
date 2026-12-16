@@ -13,7 +13,10 @@ ListMachineAccountsV1429Response.md
 LocaleOrigin.md
 MachineAccount.md
 MachineAccountAllOfCompliance.md
+MachineAccountAllOfOwners.md
+MachineAccountAllOfResource.md
 MachineAccountAllOfRisk.md
+MachineAccountAllOfSubtype.md
 MachineAccountBulkRequest.md
 MachineAccountBulkResult.md
 MachineAccountBulkUpdateRequest.md
@@ -28,10 +31,7 @@ MachineAccountRequestAsyncResult.md
 MachineAccountV2.md
 MachineAccountV2AllOfCompliance.md
 MachineAccountV2AllOfMachineIdentities.md
-MachineAccountV2AllOfOwners.md
-MachineAccountV2AllOfResource.md
 MachineAccountV2AllOfRisk.md
-MachineAccountV2AllOfSubtype.md
 MachineAccountsAsyncResult.md
 MachineAccountsService.md
 MachineAccountsServicedeveloperSite_code_examples.yaml
@@ -60,7 +60,10 @@ model/listMachineAccountsV1429Response.ts
 model/localeOrigin.ts
 model/machineAccount.ts
 model/machineAccountAllOfCompliance.ts
+model/machineAccountAllOfOwners.ts
+model/machineAccountAllOfResource.ts
 model/machineAccountAllOfRisk.ts
+model/machineAccountAllOfSubtype.ts
 model/machineAccountBulkRequest.ts
 model/machineAccountBulkResult.ts
 model/machineAccountBulkUpdateRequest.ts
@@ -75,10 +78,7 @@ model/machineAccountRequestAsyncResult.ts
 model/machineAccountV2.ts
 model/machineAccountV2AllOfCompliance.ts
 model/machineAccountV2AllOfMachineIdentities.ts
-model/machineAccountV2AllOfOwners.ts
-model/machineAccountV2AllOfResource.ts
 model/machineAccountV2AllOfRisk.ts
-model/machineAccountV2AllOfSubtype.ts
 model/machineAccountsAsyncResult.ts
 model/machineAccountsSummary.ts
 model/models.ts

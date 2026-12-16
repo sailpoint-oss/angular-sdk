@@ -18,9 +18,9 @@ export interface Rolepropagationconfigresponse {
      */
     enabled?: boolean;
     /**
-     * The time when Role Change Propagation Process was last enabled on the tenant
+     * The time when Role Change Propagation Process was last enabled on the tenant. It is null when the process has never been enabled.
      */
-    enabledDate?: string;
+    enabledDate?: string | null;
     /**
      * The time when Role Change Propagation Configuration was first created for the tenant
      */

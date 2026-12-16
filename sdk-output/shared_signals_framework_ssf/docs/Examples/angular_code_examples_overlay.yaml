@@ -49,7 +49,7 @@
             });
           }
         }
-- path: /ssf/v1/jwks
+- path: /ssf/jwks
   method: get
   xCodeSample:
     - lang: Angular
@@ -69,7 +69,7 @@
             });
           }
         }
-- path: /.well-known/v1/ssf-configuration
+- path: /.well-known/ssf-configuration
   method: get
   xCodeSample:
     - lang: Angular

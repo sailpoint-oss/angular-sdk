@@ -26,4 +26,8 @@ import { NonEmployeeSchemaAttributeType } from '@sailpoint/angular-sdk/non_emplo
 
 * `Identity` (value: `'IDENTITY'`)
 
+* `Email` (value: `'EMAIL'`)
+
+* `Phone` (value: `'PHONE'`)
+
 

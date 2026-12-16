@@ -19,8 +19,8 @@ export interface AccessProfileReference {
      */
     name?: string;
     /**
-     * Information about the Access Profile
+     * Information about the Access Profile. It is null when the Access Profile has no description.
      */
-    description?: string;
+    description?: string | null;
 }
 

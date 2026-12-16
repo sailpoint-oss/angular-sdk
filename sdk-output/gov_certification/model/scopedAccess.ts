@@ -23,7 +23,7 @@ export interface ScopedAccess {
     /**
      * Description of the access item.
      */
-    description?: string;
+    description?: string | null;
     /**
      * Name of the source that provides this access.
      */

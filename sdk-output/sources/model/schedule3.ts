@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { Schedule3Config } from './schedule3Config';
 
 
 export interface Schedule3 { 
@@ -18,10 +19,15 @@ export interface Schedule3 {
      * The cron expression of the schedule.
      */
     cronExpression: string;
+    config?: Schedule3Config | null;
 }
 export enum Schedule3TypeEnum {
     AccountAggregation = 'ACCOUNT_AGGREGATION',
-    GroupAggregation = 'GROUP_AGGREGATION'
+    GroupAggregation = 'GROUP_AGGREGATION',
+    AppDiscovery = 'APP_DISCOVERY',
+    AiAgentAggregation = 'AI_AGENT_AGGREGATION',
+    ApplicationDiscovery = 'APPLICATION_DISCOVERY',
+    MachineIdentityAggregation = 'MACHINE_IDENTITY_AGGREGATION'
 };
 
 

@@ -32,4 +32,5 @@ Name | Type | Description | Notes
 **membership** | **(optional)** `MembershipType` |  | [default to undefined]
 **enabled** | **(optional)** `boolean` | This boolean indicates whether the segment is currently active. Inactive segments have no effect. | [default to false]
 **published** | **(optional)** `boolean` | This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified to until published | [default to false]
+**hasCounterpart** | **(optional)** `boolean` | Indicates whether the segment also exists in the other state: for a published segment, whether an unpublished draft exists, and for an unpublished segment, whether a published copy exists. Can be `null`, for example in the response of a create request. | [default to false]
 

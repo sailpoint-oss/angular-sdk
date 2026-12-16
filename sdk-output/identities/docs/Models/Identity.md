@@ -33,5 +33,7 @@ Name | Type | Description | Notes
 **isManager** | **(optional)** `boolean` | Whether this identity is a manager of another identity | [default to false]
 **lastRefresh** | **(optional)** `string` | The last time the identity was refreshed by the system | [default to undefined]
 **attributes** | **(optional)** `object` | A map with the identity attributes for the identity | [default to undefined]
-**lifecycleState** | **(optional)** `IdentityLifecycleState` |  | [default to undefined]
+**lifecycleState** | **(optional)** `LifecycleStateDto` | Lifecycle state details that include lifecycle state name and whether this lifecycle state has been set manually. Null when the identity has no lifecycle state. | [default to undefined]
+**isProtected** | **(optional)** `boolean` | Whether the identity is protected from accidental deletion or modification. | [default to false]
+**processingDetails** | **(optional)** `ProcessingDetails` | Details of the last processing failure of the identity: when it failed, in which stage, how many retries were made and the error message. Null when the identity has no processing error. | [default to undefined]
 

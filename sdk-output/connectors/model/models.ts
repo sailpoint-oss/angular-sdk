@@ -1,5 +1,7 @@
 export * from './arrayInner';
 export * from './connectorDetail';
+export * from './connectorDetailDatasetsInner';
+export * from './connectorDetailPrivilegeCriteriaInner';
 export * from './errorMessageDto';
 export * from './errorResponseDto';
 export * from './fieldDetailsDto';

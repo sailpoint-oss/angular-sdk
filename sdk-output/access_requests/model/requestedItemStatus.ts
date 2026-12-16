@@ -10,19 +10,21 @@
 import { RequestedAccountRef } from './requestedAccountRef';
 import { AccessRequestType } from './accessRequestType';
 import { AccessItemRequester } from './accessItemRequester';
+import { ProvisioningDetails } from './provisioningDetails';
+import { CancelledRequestDetails } from './cancelledRequestDetails';
+import { CommentDto } from './commentDto';
 import { ErrorMessageDto } from './errorMessageDto';
 import { RequestedItemStatusRequestedFor } from './requestedItemStatusRequestedFor';
-import { RequestedItemStatusSodViolationContext } from './requestedItemStatusSodViolationContext';
+import { RequestedItemStatusAccessRequestPolicyCheckDetails } from './requestedItemStatusAccessRequestPolicyCheckDetails';
 import { EntitlementStateSnapshotJitDetail } from './entitlementStateSnapshotJitDetail';
 import { AccessRequestPhases } from './accessRequestPhases';
-import { RequestedItemStatusPreApprovalTriggerDetails } from './requestedItemStatusPreApprovalTriggerDetails';
 import { RequestedItemStatusForm } from './requestedItemStatusForm';
-import { RequestedItemStatusProvisioningDetails } from './requestedItemStatusProvisioningDetails';
-import { RequestedItemStatusRequesterComment } from './requestedItemStatusRequesterComment';
+import { SodViolationContextCheckCompleted } from './sodViolationContextCheckCompleted';
+import { AccessRequestContext } from './accessRequestContext';
 import { ManualWorkItemDetails } from './manualWorkItemDetails';
-import { RequestedItemStatusCancelledRequestDetails } from './requestedItemStatusCancelledRequestDetails';
 import { RequestedItemStatusRequestState } from './requestedItemStatusRequestState';
 import { ApprovalStatusDto } from './approvalStatusDto';
+import { PreApprovalTriggerDetails } from './preApprovalTriggerDetails';
 
 
 export interface RequestedItemStatus { 
@@ -38,7 +40,7 @@ export interface RequestedItemStatus {
      * Type of requested object.
      */
     type?: RequestedItemStatusTypeEnum | null;
-    cancelledRequestDetails?: RequestedItemStatusCancelledRequestDetails;
+    cancelledRequestDetails?: CancelledRequestDetails | null;
     /**
      * List of list of localized error messages, if any, encountered during the approval/provisioning process.
      */
@@ -75,10 +77,10 @@ export interface RequestedItemStatus {
      * Type of identity the access was requested for. Legacy requests without a stored identity type are returned as `HUMAN`. 
      */
     identityType?: RequestedItemStatusIdentityTypeEnum;
-    requesterComment?: RequestedItemStatusRequesterComment;
-    sodViolationContext?: RequestedItemStatusSodViolationContext;
-    provisioningDetails?: RequestedItemStatusProvisioningDetails;
-    preApprovalTriggerDetails?: RequestedItemStatusPreApprovalTriggerDetails;
+    requesterComment?: CommentDto | null;
+    sodViolationContext?: SodViolationContextCheckCompleted | null;
+    provisioningDetails?: ProvisioningDetails | null;
+    preApprovalTriggerDetails?: PreApprovalTriggerDetails | null;
     /**
      * A list of Phases that the Access Request has gone through in order, to help determine the status of the request.
      */
@@ -120,6 +122,20 @@ export interface RequestedItemStatus {
      */
     jitDetails?: Array<EntitlementStateSnapshotJitDetail> | null;
     form?: RequestedItemStatusForm;
+    /**
+     * ID of the separation of duties (SoD) violation record of this request item, if any.
+     */
+    sodViolationId?: string | null;
+    /**
+     * Separation of duties (SoD) policies that this request item violates, if any.
+     */
+    sodPoliciesViolated?: Array<{ [key: string]: any; }> | null;
+    accessRequestPolicyCheckDetails?: RequestedItemStatusAccessRequestPolicyCheckDetails | null;
+    accessRequestContext?: AccessRequestContext | null;
+    /**
+     * Indicates whether the requested access item is privileged, if known.
+     */
+    privileged?: string | null;
 }
 export enum RequestedItemStatusTypeEnum {
     AccessProfile = 'ACCESS_PROFILE',

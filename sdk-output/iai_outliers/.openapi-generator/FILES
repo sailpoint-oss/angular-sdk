@@ -7,6 +7,7 @@ GetIdentityOutlierSnapshotsV1429Response.md
 IAIOutliersService.md
 IAIOutliersServicedeveloperSite_code_examples.yaml
 LatestOutlierSummary.md
+ListOutliersContributingFeatureAccessItemsV1404Response.md
 LocaleOrigin.md
 Outlier.md
 OutlierContributingFeature.md
@@ -33,6 +34,7 @@ model/errorResponseDto.ts
 model/getIdentityOutlierSnapshotsV1401Response.ts
 model/getIdentityOutlierSnapshotsV1429Response.ts
 model/latestOutlierSummary.ts
+model/listOutliersContributingFeatureAccessItemsV1404Response.ts
 model/localeOrigin.ts
 model/models.ts
 model/outlier.ts

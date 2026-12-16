@@ -17,6 +17,10 @@ export interface CommonAccessItemAccess {
     id?: string;
     type?: CommonAccessType;
     /**
+     * How this access item was identified as common access.
+     */
+    commonAccessType?: CommonAccessItemAccessCommonAccessTypeEnum | null;
+    /**
      * Common access name
      */
     name?: string;
@@ -33,6 +37,14 @@ export interface CommonAccessItemAccess {
      */
     ownerId?: string;
 }
+export enum CommonAccessItemAccessCommonAccessTypeEnum {
+    UserLabeled = 'USER_LABELED',
+    RoleDiscovery = 'ROLE_DISCOVERY',
+    ExistingNonOutlier = 'EXISTING_NON_OUTLIER',
+    ExistingOutlier = 'EXISTING_OUTLIER',
+    FunctionalOutlier = 'FUNCTIONAL_OUTLIER',
+    Unset = 'UNSET'
+};
 
 
 

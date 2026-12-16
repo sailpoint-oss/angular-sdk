@@ -7,7 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { RoleMetadataBulkUpdateByFilterRequestValuesInner } from './roleMetadataBulkUpdateByFilterRequestValuesInner';
+import { RoleMetadataBulkUpdateByIdRequestValuesInner } from './roleMetadataBulkUpdateByIdRequestValuesInner';
 
 
 /**
@@ -29,7 +29,7 @@ export interface RoleMetadataBulkUpdateByFilterRequest {
     /**
      * The metadata to be updated, including attribute key and value.
      */
-    values: Array<RoleMetadataBulkUpdateByFilterRequestValuesInner>;
+    values: Array<RoleMetadataBulkUpdateByIdRequestValuesInner>;
 }
 export enum RoleMetadataBulkUpdateByFilterRequestOperationEnum {
     Add = 'ADD',

@@ -15,7 +15,9 @@
           createTransformV1(): void {
             const transform: Transform = {
               "name" : "Timestamp To Date",
-              "attributes" : "{}",
+              "attributes" : {
+                "key" : ""
+              },
               "type" : "dateFormat"
             }; // Transform
             this.api.createTransformV1({ transform: transform }).subscribe({
@@ -109,7 +111,9 @@
             const id: string = '2cd78adghjkja34jh2b1hkjhasuecd'; // string
             const transform: Transform = {
               "name" : "Timestamp To Date",
-              "attributes" : "{}",
+              "attributes" : {
+                "key" : ""
+              },
               "type" : "dateFormat"
             }; // Transform
             this.api.updateTransformV1({ id: id }).subscribe({

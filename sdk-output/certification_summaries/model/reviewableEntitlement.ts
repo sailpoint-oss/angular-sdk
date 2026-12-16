@@ -16,7 +16,7 @@ export interface ReviewableEntitlement {
     /**
      * The id for the entitlement
      */
-    id?: string;
+    id?: string | null;
     /**
      * The name of the entitlement
      */
@@ -41,7 +41,7 @@ export interface ReviewableEntitlement {
     /**
      * The schema object type on the source used to represent the entitlement and its attributes
      */
-    sourceSchemaObjectType?: string;
+    sourceSchemaObjectType?: string | null;
     /**
      * The name of the source for which this entitlement belongs
      */
@@ -49,11 +49,11 @@ export interface ReviewableEntitlement {
     /**
      * The type of the source for which the entitlement belongs
      */
-    sourceType?: string;
+    sourceType?: string | null;
     /**
      * The ID of the source for which the entitlement belongs
      */
-    sourceId?: string;
+    sourceId?: string | null;
     /**
      * Indicates if the entitlement has permissions
      */

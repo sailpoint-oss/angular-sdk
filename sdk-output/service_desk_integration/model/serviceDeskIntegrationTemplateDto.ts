@@ -12,21 +12,21 @@ import { ProvisioningConfig } from './provisioningConfig';
 
 export interface ServiceDeskIntegrationTemplateDto { 
     /**
-     * System-generated unique ID of the Object
+     * System-generated unique ID of the Object. Templates have no ID, so this is null for a template.
      */
-    readonly id?: string;
+    readonly id?: string | null;
     /**
      * Name of the Object
      */
     name: string | null;
     /**
-     * Creation date of the Object
+     * Creation date of the Object. This is null for a template.
      */
-    readonly created?: string;
+    readonly created?: string | null;
     /**
-     * Last modification date of the Object
+     * Last modification date of the Object. This is null for a template.
      */
-    readonly modified?: string;
+    readonly modified?: string | null;
     /**
      * The \'type\' property specifies the type of the Service Desk integration template.
      */

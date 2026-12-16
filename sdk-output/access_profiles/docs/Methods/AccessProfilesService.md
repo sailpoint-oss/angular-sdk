@@ -54,7 +54,7 @@ Method | HTTP request | Description
 [**delete-access-profile-v1**](#delete-access-profile-v1) | **DELETE** `/access-profiles/v1/{id}` | Delete the specified access profile
 [**delete-access-profile-v2**](#delete-access-profile-v2) | **DELETE** `/access-profiles/v2/{id}` | Delete the specified access profile
 [**delete-access-profiles-in-bulk-v1**](#delete-access-profiles-in-bulk-v1) | **POST** `/access-profiles/v1/bulk-delete` | Delete access profile(s)
-[**delete-access-profiles-in-bulk-v2**](#delete-access-profiles-in-bulk-v2) | **POST** `/access-profiles/v2/bulk-delete` | Delete access profile(s)
+[**delete-access-profiles-in-bulk-v2**](#delete-access-profiles-in-bulk-v2) | **POST** `/access-profiles/v2/access-profile-bulk-delete` | Delete access profile(s)
 [**delete-metadata-from-access-profile-by-key-and-value-v1**](#delete-metadata-from-access-profile-by-key-and-value-v1) | **DELETE** `/access-profiles/v1/{id}/access-model-metadata/{attributeKey}/values/{attributeValue}` | Remove metadata from access profile
 [**get-access-profile-entitlements-v1**](#get-access-profile-entitlements-v1) | **GET** `/access-profiles/v1/{id}/entitlements` | List access profile\&#39;s entitlements
 [**get-access-profile-entitlements-v2**](#get-access-profile-entitlements-v2) | **GET** `/access-profiles/v2/{id}/entitlements` | List access profile\&#39;s entitlements

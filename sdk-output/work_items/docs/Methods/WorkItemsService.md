@@ -106,6 +106,7 @@ The service takes one object that holds every parameter. Its type is `ApproveApp
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **id** | `string` | The ID of the work item |  [default to undefined]
+**approvalItemsPayload** | `ApprovalItemsPayload` |  | 
 
 ### Return type
 
@@ -113,7 +114,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### Example
@@ -121,6 +122,7 @@ Name | Type | Description  | Notes
 ```typescript
 import { Component, inject } from '@angular/core';
 import { WorkItemsService } from '@sailpoint/angular-sdk/work_items';
+import { ApprovalItemsPayload } from '@sailpoint/angular-sdk/work_items';
 
 @Component({ selector: 'app-example', template: '' })
 export class ExampleComponent {
@@ -128,7 +130,8 @@ export class ExampleComponent {
 
   approveApprovalItemsInBulkV1(): void {
     const id: string = ; // The ID of the work item
-    this.api.approveApprovalItemsInBulkV1({ id: id }).subscribe({
+    const approvalItemsPayload: ApprovalItemsPayload = ; // 
+    this.api.approveApprovalItemsInBulkV1({ id: id, approvalItemsPayload: approvalItemsPayload }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
     });
@@ -585,6 +588,7 @@ The service takes one object that holds every parameter. Its type is `RejectAppr
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **id** | `string` | The ID of the work item |  [default to undefined]
+**approvalItemsPayload** | `ApprovalItemsPayload` |  | 
 
 ### Return type
 
@@ -592,7 +596,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### Example
@@ -600,6 +604,7 @@ Name | Type | Description  | Notes
 ```typescript
 import { Component, inject } from '@angular/core';
 import { WorkItemsService } from '@sailpoint/angular-sdk/work_items';
+import { ApprovalItemsPayload } from '@sailpoint/angular-sdk/work_items';
 
 @Component({ selector: 'app-example', template: '' })
 export class ExampleComponent {
@@ -607,7 +612,8 @@ export class ExampleComponent {
 
   rejectApprovalItemsInBulkV1(): void {
     const id: string = ; // The ID of the work item
-    this.api.rejectApprovalItemsInBulkV1({ id: id }).subscribe({
+    const approvalItemsPayload: ApprovalItemsPayload = ; // 
+    this.api.rejectApprovalItemsInBulkV1({ id: id, approvalItemsPayload: approvalItemsPayload }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
     });

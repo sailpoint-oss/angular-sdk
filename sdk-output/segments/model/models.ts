@@ -7,6 +7,5 @@ export * from './listSegmentsV1429Response';
 export * from './localeOrigin';
 export * from './ownerReferenceSegments';
 export * from './segment';
-export * from './segmentVisibilityCriteria';
 export * from './value';
 export * from './visibilityCriteria';

@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { ParameterStorageParameterOwner } from './parameterStorageParameterOwner';
 
 
 /**
@@ -57,5 +58,14 @@ export interface ParameterStorageParameter {
      * The ID of the user who last modified the private fields. Empty when identity is not known.
      */
     privateFieldsLastModifiedBy?: string;
+    /**
+     * Whether the parameter is enabled and can be used by consumers.
+     */
+    enabled?: boolean;
+    /**
+     * Whether one or more consumers (for example, sources) reference the parameter.
+     */
+    hasReferences?: boolean;
+    owner?: ParameterStorageParameterOwner;
 }
 

@@ -21,6 +21,6 @@ import { GetTenantContextV1200ResponseInner } from '@sailpoint/angular-sdk/tenan
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**key** | **(optional)** `string` |  | [default to undefined]
-**value** | **(optional)** `string` |  | [default to undefined]
+**key** | **(optional)** `string` | The name of the context key. | [default to undefined]
+**value** | **(optional)** `string` | The value of the context key. | [default to undefined]
 

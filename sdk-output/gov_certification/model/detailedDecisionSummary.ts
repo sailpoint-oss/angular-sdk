@@ -13,6 +13,6 @@ import { DecisionStatistics } from './decisionStatistics';
 export interface DetailedDecisionSummary { 
     entitlementDecisions?: DecisionStatistics;
     accessProfileDecisions?: DecisionStatistics;
-    roleDecisions?: DecisionStatistics;
+    roleDecisions?: DecisionStatistics | null;
 }
 

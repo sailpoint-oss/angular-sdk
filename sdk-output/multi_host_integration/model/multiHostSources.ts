@@ -8,6 +8,7 @@
  * Do not edit the class manually.
  */
 import { MultiHostSourcesBeforeProvisioningRule } from './multiHostSourcesBeforeProvisioningRule';
+import { MultiHostSourcesSchemasInner } from './multiHostSourcesSchemasInner';
 import { MultiHostIntegrationsManagementWorkgroup } from './multiHostIntegrationsManagementWorkgroup';
 import { MultiHostIntegrationsPasswordPoliciesInner } from './multiHostIntegrationsPasswordPoliciesInner';
 import { MultiHostIntegrationsCluster } from './multiHostIntegrationsCluster';
@@ -16,7 +17,6 @@ import { MultiHostIntegrationsManagerCorrelationRule } from './multiHostIntegrat
 import { MultiHostIntegrationsAccountCorrelationConfig } from './multiHostIntegrationsAccountCorrelationConfig';
 import { MultiHostIntegrationsOwner } from './multiHostIntegrationsOwner';
 import { ManagerCorrelationMapping } from './managerCorrelationMapping';
-import { MultiHostIntegrationsSchemasInner } from './multiHostIntegrationsSchemasInner';
 
 
 export interface MultiHostSources { 
@@ -36,13 +36,13 @@ export interface MultiHostSources {
     cluster?: MultiHostIntegrationsCluster | null;
     accountCorrelationConfig?: MultiHostIntegrationsAccountCorrelationConfig | null;
     accountCorrelationRule?: MultiHostIntegrationsAccountCorrelationRule | null;
-    managerCorrelationMapping?: ManagerCorrelationMapping;
+    managerCorrelationMapping?: ManagerCorrelationMapping | null;
     managerCorrelationRule?: MultiHostIntegrationsManagerCorrelationRule | null;
     beforeProvisioningRule?: MultiHostSourcesBeforeProvisioningRule | null;
     /**
      * List of references to schema objects.
      */
-    schemas?: Array<MultiHostIntegrationsSchemasInner>;
+    schemas?: Array<MultiHostSourcesSchemasInner>;
     /**
      * List of references to the associated PasswordPolicy objects.
      */

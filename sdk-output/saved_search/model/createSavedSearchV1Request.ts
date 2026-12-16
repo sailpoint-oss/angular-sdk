@@ -7,9 +7,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { Savedsearchfilter } from './savedsearchfilter';
 import { Column } from './column';
 import { Index } from './index';
-import { SavedSearchDetailFilters } from './savedSearchDetailFilters';
 
 
 export interface CreateSavedSearchV1Request { 
@@ -53,6 +53,9 @@ export interface CreateSavedSearchV1Request {
      * The fields to be used to sort the search results. 
      */
     sort?: Array<string> | null;
-    filters?: SavedSearchDetailFilters | null;
+    /**
+     * The filters to be applied for each filtered field name. The key is the field name.
+     */
+    filters?: { [key: string]: Savedsearchfilter; } | null;
 }
 

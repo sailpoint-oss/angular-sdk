@@ -2,6 +2,7 @@ export * from './accessModelMetadata';
 export * from './accessModelMetadataValuesInner';
 export * from './account';
 export * from './accountAllOfIdentity';
+export * from './accountAllOfOwnerGroup';
 export * from './accountAllOfOwnerIdentity';
 export * from './accountAllOfRecommendation';
 export * from './accountAllOfSourceOwner';

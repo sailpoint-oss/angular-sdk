@@ -24,11 +24,11 @@ export interface CertificationStatusSummary {
     /**
      * The maximum number of days past due the most overdue certification is
      */
-    maximumDaysOverdue?: number;
+    maximumDaysOverdue?: number | null;
     /**
      * The closest number of days to completion
      */
-    minimumDaysLeftToComplete?: number;
+    minimumDaysLeftToComplete?: number | null;
     /**
      * The number of of decisions that have been made
      */

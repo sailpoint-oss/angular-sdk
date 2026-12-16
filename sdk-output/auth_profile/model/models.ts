@@ -1,5 +1,6 @@
 export * from './arrayInner';
 export * from './authProfile';
+export * from './authProfileAuthConfigsInner';
 export * from './authProfileSummary';
 export * from './errorMessageDto';
 export * from './errorResponseDto';

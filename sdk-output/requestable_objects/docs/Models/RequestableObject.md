@@ -29,6 +29,6 @@ Name | Type | Description | Notes
 **type** | **(optional)** `RequestableObjectType` |  | [default to undefined]
 **requestStatus** | **(optional)** `RequestableObjectRequestStatus` |  | [default to undefined]
 **identityRequestId** | **(optional)** `string` | If *requestStatus* is *PENDING*, indicates the id of the associated account activity. | [default to undefined]
-**ownerRef** | **(optional)** `IdentityReferenceWithNameAndEmail` |  | [default to undefined]
+**ownerRef** | **(optional)** `RequestableObjectOwner` |  | [default to undefined]
 **requestCommentsRequired** | **(optional)** `boolean` | Whether the requester must provide comments when requesting the object. | [default to undefined]
 

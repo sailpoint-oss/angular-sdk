@@ -7,9 +7,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { FormDetails } from './formDetails';
 import { WorkItemTypeManualWorkItems } from './workItemTypeManualWorkItems';
 import { ApprovalItemDetails } from './approvalItemDetails';
-import { WorkItemsForm } from './workItemsForm';
 import { RemediationItemDetails } from './remediationItemDetails';
 import { WorkItemStateManualWorkItems } from './workItemStateManualWorkItems';
 
@@ -69,7 +69,7 @@ export interface WorkItems {
      * The number of items in the work item
      */
     numItems?: number | null;
-    form?: WorkItemsForm;
+    form?: FormDetails | null;
     /**
      * An array of errors that ocurred during the work item
      */

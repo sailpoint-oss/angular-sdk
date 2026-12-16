@@ -11,6 +11,9 @@ import { RecommendationResponse } from './recommendationResponse';
 
 
 export interface RecommendationResponseDto { 
-    response?: Array<RecommendationResponse>;
+    /**
+     * The recommendations, one for each item of the request.
+     */
+    responses?: Array<RecommendationResponse>;
 }
 

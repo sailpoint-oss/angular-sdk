@@ -18,6 +18,10 @@ export interface SearchScheduleRecipientsInner {
      * The ID of the referenced object
      */
     id: string;
+    /**
+     * The name of the identity. The API adds it to responses; it is ignored in requests. It is null when the API cannot find the identity, for example in the response to a create request.
+     */
+    readonly name?: string | null;
 }
 export enum SearchScheduleRecipientsInnerTypeEnum {
     Identity = 'IDENTITY'

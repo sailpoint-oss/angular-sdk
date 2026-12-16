@@ -22,6 +22,10 @@ export interface MultiHostIntegrationsSchemasInner {
      * Schema\'s human-readable display name.
      */
     name?: string;
+    /**
+     * Extra configuration of the schema, for example the group member attribute of a group schema. This is an empty object when the schema has no extra configuration.
+     */
+    readonly configuration?: { [key: string]: any; };
 }
 export enum MultiHostIntegrationsSchemasInnerTypeEnum {
     ConnectorSchema = 'CONNECTOR_SCHEMA'

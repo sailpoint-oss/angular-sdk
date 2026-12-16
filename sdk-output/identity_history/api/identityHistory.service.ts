@@ -92,7 +92,7 @@ export interface GetHistoricalIdentityEventsV1RequestParams {
     id: string;
     /** The optional instant until which access events are returned */
     from?: string;
-    /** An optional list of event types to return.  If null or empty, all events are returned */
+    /** An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged. */
     eventTypes?: Array<string>;
     /** An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned */
     accessItemTypes?: Array<string>;
@@ -285,7 +285,7 @@ export class IdentityHistoryService extends BaseService {
             }
         }
 
-        let localVarPath = `/historical-identities/v1/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/compare/`;
+        let localVarPath = `/historical-identities/v1/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/compare/${this.configuration.encodeParam({name: "accessType", value: accessType, in: "path", style: "simple", explode: false, dataType: "'accessProfile' | 'account' | 'app' | 'entitlement' | 'role'", dataFormat: undefined})}`;
         return this.httpClient.request<Array<AccessItemDiff>>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
@@ -307,9 +307,9 @@ export class IdentityHistoryService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public compareIdentitySnapshotsV1(requestParameters: CompareIdentitySnapshotsV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<IdentityCompareResponse>>;
-    public compareIdentitySnapshotsV1(requestParameters: CompareIdentitySnapshotsV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<IdentityCompareResponse>>>;
-    public compareIdentitySnapshotsV1(requestParameters: CompareIdentitySnapshotsV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<IdentityCompareResponse>>>;
+    public compareIdentitySnapshotsV1(requestParameters: CompareIdentitySnapshotsV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<IdentityCompareResponse>;
+    public compareIdentitySnapshotsV1(requestParameters: CompareIdentitySnapshotsV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<IdentityCompareResponse>>;
+    public compareIdentitySnapshotsV1(requestParameters: CompareIdentitySnapshotsV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<IdentityCompareResponse>>;
     public compareIdentitySnapshotsV1(requestParameters: CompareIdentitySnapshotsV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const id = requestParameters?.id;
         if (id === null || id === undefined) {
@@ -370,7 +370,7 @@ export class IdentityHistoryService extends BaseService {
         }
 
         let localVarPath = `/historical-identities/v1/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/compare`;
-        return this.httpClient.request<Array<IdentityCompareResponse>>('get', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<IdentityCompareResponse>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 params: localVarQueryParameters,

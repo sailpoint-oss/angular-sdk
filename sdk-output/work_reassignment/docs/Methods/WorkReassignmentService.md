@@ -160,11 +160,13 @@ Name | Type | Description  | Notes
 **identityId** | `string` | unique identity id |  [default to undefined]
 **configType** | `ConfigTypeEnum` | Reassignment work type |  [default to undefined]
 **exclusionFilters** | `Array<string>` | Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - &#x60;SELF_REVIEW_DELEGATION&#x60;: This will exclude delegations of self-review reassignments | [optional] [default to undefined]
+**requestedBy** | `string` | ID of the identity that requested the work item (for example, the requester of an access request). Required together with &#x60;requestedFor&#x60; unless &#x60;exclusionFilters&#x60; contains &#x60;SELF_REVIEW_DELEGATION&#x60;; otherwise the API returns 400. | [optional] [default to undefined]
+**requestedFor** | `string` | ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with &#x60;requestedBy&#x60; unless &#x60;exclusionFilters&#x60; contains &#x60;SELF_REVIEW_DELEGATION&#x60;; otherwise the API returns 400. | [optional] [default to undefined]
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
 ### Return type
 
-`Observable<Array<EvaluateResponse>>`
+`Observable<EvaluateResponse>`
 
 ### HTTP request headers
 
@@ -185,6 +187,8 @@ export class ExampleComponent {
     const identityId: string = ; // unique identity id
     const configType: ConfigTypeEnum = ; // Reassignment work type
     const exclusionFilters: Array<string> = ; // Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - &#x60;SELF_REVIEW_DELEGATION&#x60;: This will exclude delegations of self-review reassignments (optional)
+    const requestedBy: string = ; // ID of the identity that requested the work item (for example, the requester of an access request). Required together with &#x60;requestedFor&#x60; unless &#x60;exclusionFilters&#x60; contains &#x60;SELF_REVIEW_DELEGATION&#x60;; otherwise the API returns 400. (optional)
+    const requestedFor: string = ; // ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with &#x60;requestedBy&#x60; unless &#x60;exclusionFilters&#x60; contains &#x60;SELF_REVIEW_DELEGATION&#x60;; otherwise the API returns 400. (optional)
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
     this.api.getEvaluateReassignmentConfigurationV1({ identityId: identityId, configType: configType }).subscribe({
       next: (result) => console.log(result),

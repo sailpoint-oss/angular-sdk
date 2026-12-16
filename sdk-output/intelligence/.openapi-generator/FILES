@@ -40,6 +40,10 @@ Intelmachineuserentitlement.md
 Intelnhicapabilities.md
 Intelnhicapabilitybucket.md
 Intelnhicapabilitywire.md
+Intelnhichangehistory.md
+Intelnhichangehistoryeventwire.md
+IntelnhichangehistoryeventwireActor.md
+IntelnhichangehistoryeventwireAttributes.md
 Intelnhirisk.md
 Intelnhirisksignals.md
 Intelnhirisksignalwire.md
@@ -105,6 +109,10 @@ model/intelmachineuserentitlement.ts
 model/intelnhicapabilities.ts
 model/intelnhicapabilitybucket.ts
 model/intelnhicapabilitywire.ts
+model/intelnhichangehistory.ts
+model/intelnhichangehistoryeventwire.ts
+model/intelnhichangehistoryeventwireActor.ts
+model/intelnhichangehistoryeventwireAttributes.ts
 model/intelnhirisk.ts
 model/intelnhirisksignals.ts
 model/intelnhirisksignalwire.ts

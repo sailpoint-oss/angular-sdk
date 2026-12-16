@@ -331,7 +331,7 @@
             });
           }
         }
-- path: /revocable-objects/v1
+- path: /revocable-objects/v1/identityId/{identityId}/entitlementId/{entitlementId}
   method: get
   xCodeSample:
     - lang: Angular
@@ -664,6 +664,8 @@
 
           setAccessRequestConfigV1(): void {
             const accessRequestConfig: AccessRequestConfig = {
+              "govGroupVisibilityEnabled" : true,
+              "fallbackAccessDurationInDays" : 30,
               "requestOnBehalfOfConfig" : {
                 "allowRequestOnBehalfOfEmployeeByManager" : true,
                 "allowRequestOnBehalfOfForMachineIdentity" : true,
@@ -683,33 +685,11 @@
               },
               "autoApprovalEnabled" : true,
               "entitlementRequestConfig" : {
-                "accessRequestConfig" : {
-                  "denialCommentRequired" : false,
-                  "approvalSchemes" : [ {
-                    "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                    "approverType" : "GOVERNANCE_GROUP"
-                  }, {
-                    "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                    "approverType" : "GOVERNANCE_GROUP"
-                  } ],
-                  "reauthorizationRequired" : false,
-                  "formDefinitionId" : "78258e80-e9e2-4e1a-a11f-ce0b7c62f25d",
-                  "requestCommentRequired" : true,
-                  "requireEndDate" : true,
-                  "maxPermittedAccessDuration" : {
-                    "value" : 5,
-                    "timeUnit" : "DAYS"
-                  }
-                },
-                "revocationRequestConfig" : {
-                  "approvalSchemes" : [ {
-                    "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                    "approverType" : "GOVERNANCE_GROUP"
-                  }, {
-                    "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                    "approverType" : "GOVERNANCE_GROUP"
-                  } ]
-                }
+                "requestCommentsRequired" : false,
+                "deniedCommentsRequired" : false,
+                "revokeRequestApprovalSchemes" : "sourceOwner",
+                "allowEntitlementRequest" : true,
+                "grantRequestApprovalSchemes" : "sourceOwner"
               },
               "reauthorizationEnabled" : true,
               "approvalsMustBeExternal" : true

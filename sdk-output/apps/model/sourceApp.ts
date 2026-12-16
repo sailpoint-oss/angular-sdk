@@ -53,9 +53,6 @@ export interface SourceApp {
      */
     appCenterEnabled?: boolean;
     accountSource?: SourceAppAccountSource | null;
-    /**
-     * The owner of source app
-     */
     owner?: BaseReferenceDto | null;
 }
 

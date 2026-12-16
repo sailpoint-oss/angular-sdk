@@ -23,22 +23,26 @@ export interface MachineAccountSubtypeConfigDtoMachineAccountCreate {
      */
     approvalRequired?: boolean;
     /**
-     * Id of the form linked to subtype.
+     * Id of the form linked to subtype. Null when no form is linked.
      */
-    formId?: string;
+    formId?: string | null;
     /**
-     * Id of the system created entitlement entitlement upon enabling account creation for this subtype.
+     * Id of the system created entitlement upon enabling account creation for this subtype. Null until account creation is enabled.
      */
-    entitlementId?: string;
+    entitlementId?: string | null;
     /**
      * This is required before enabling the account creation to true. Default value will be null.
      */
-    passwordSetting?: MachineAccountSubtypeConfigDtoMachineAccountCreatePasswordSettingEnum;
+    passwordSetting?: MachineAccountSubtypeConfigDtoMachineAccountCreatePasswordSettingEnum | null;
     /**
-     * Name of the account attribute from the source\'s schema or new custom attribute to use when password settings is enabled.
+     * Name of the account attribute from the source\'s schema or new custom attribute to use when password settings is enabled. Null when no password attribute is set.
      */
-    passwordAttribute?: string;
+    passwordAttribute?: string | null;
     approvalConfig?: MachineSubtypeApprovalConfig;
+    /**
+     * Not used by this API and always null. Read and change the machine account create provisioning policy of the subtype with the subtype provisioning policy API (`/source-subtypes/v2/{id}/provisioning-policy`).
+     */
+    readonly policy?: object | null;
 }
 export enum MachineAccountSubtypeConfigDtoMachineAccountCreatePasswordSettingEnum {
     DoNotSetPassword = 'DO_NOT_SET_PASSWORD',

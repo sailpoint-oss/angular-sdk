@@ -68,6 +68,7 @@
             const body: CreateFormDefinitionRequest = {
               "owner" : {
                 "name" : "Grant Smith",
+                "fullName" : "Grant Smith",
                 "id" : "2c9180867624cbd7017642d8c8c81f67",
                 "type" : "IDENTITY"
               },
@@ -364,14 +365,14 @@
       source: |
         import { Component, inject } from '@angular/core';
         import { CustomFormsService } from '@sailpoint/angular-sdk/custom_forms';
-        import { ImportFormDefinitionsV1RequestInner } from '@sailpoint/angular-sdk/custom_forms';
+        import { ExportFormDefinitionsByTenantV1200ResponseInner } from '@sailpoint/angular-sdk/custom_forms';
 
         @Component({ selector: 'app-example', template: '' })
         export class ExampleComponent {
           private readonly api = inject(CustomFormsService);
 
           importFormDefinitionsV1(): void {
-            const body: Array<ImportFormDefinitionsV1RequestInner> = [{"version":1,"self":{"name":"All fields not required","id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","type":"FORM_DEFINITION"},"object":{"id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","name":"All fields not required","description":"description","owner":{"type":"IDENTITY","id":"3447d8ec2602455ab6f1e8408a0f0150"},"usedBy":[{"type":"WORKFLOW","id":"5008594c-dacc-4295-8fee-41df60477304"},{"type":"WORKFLOW","id":"97e75a75-c179-4fbc-a2da-b5fa4aaa8743"}],"formInput":[{"type":"STRING","label":"input1","description":"A single dynamic scalar value (i.e. number, string, date, etc) that can be passed into the form for use in conditional logic"}],"formElements":[{"id":"3069272797630701","elementType":"SECTION","config":{"label":"First Section","formElements":[{"id":"3069272797630700","elementType":"TEXT","key":"firstName","config":{"label":"First Name"}},{"id":"3498415402897539","elementType":"TEXT","key":"lastName","config":{"label":"Last Name"}}]}}],"formConditions":[{"ruleOperator":"AND","rules":[{"sourceType":"INPUT","source":"Department","operator":"EQ","valueType":"STRING","value":"Sales"}],"effects":[{"effectType":"HIDE","config":{"element":"2614088730489570"}}]}],"created":"2022-10-04T19:27:04.456Z","modified":"2022-11-16T20:45:02.172Z"}}]; // Array<ImportFormDefinitionsV1RequestInner>
+            const body: Array<ExportFormDefinitionsByTenantV1200ResponseInner> = [{"version":1,"self":{"name":"All fields not required","id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","type":"FORM_DEFINITION"},"object":{"id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","name":"All fields not required","description":"description","owner":{"type":"IDENTITY","id":"3447d8ec2602455ab6f1e8408a0f0150"},"usedBy":[{"type":"WORKFLOW","id":"5008594c-dacc-4295-8fee-41df60477304"},{"type":"WORKFLOW","id":"97e75a75-c179-4fbc-a2da-b5fa4aaa8743"}],"formInput":[{"type":"STRING","label":"input1","description":"A single dynamic scalar value (i.e. number, string, date, etc) that can be passed into the form for use in conditional logic"}],"formElements":[{"id":"3069272797630701","elementType":"SECTION","config":{"label":"First Section","formElements":[{"id":"3069272797630700","elementType":"TEXT","key":"firstName","config":{"label":"First Name"}},{"id":"3498415402897539","elementType":"TEXT","key":"lastName","config":{"label":"Last Name"}}]}}],"formConditions":[{"ruleOperator":"AND","rules":[{"sourceType":"INPUT","source":"Department","operator":"EQ","valueType":"STRING","value":"Sales"}],"effects":[{"effectType":"HIDE","config":{"element":"2614088730489570"}}]}],"created":"2022-10-04T19:27:04.456Z","modified":"2022-11-16T20:45:02.172Z"}}]; // Array<ExportFormDefinitionsByTenantV1200ResponseInner>
             this.api.importFormDefinitionsV1({  }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
@@ -386,6 +387,7 @@
       source: |
         import { Component, inject } from '@angular/core';
         import { CustomFormsService } from '@sailpoint/angular-sdk/custom_forms';
+        import { Operation2 } from '@sailpoint/angular-sdk/custom_forms';
 
         @Component({ selector: 'app-example', template: '' })
         export class ExampleComponent {
@@ -393,7 +395,7 @@
 
           patchFormDefinitionV1(): void {
             const formDefinitionID: string = '00000000-0000-0000-0000-000000000000'; // string
-            const body: Array<{ [key: string]: object; }> = [{"op":"replace","path":"/description","value":"test-description"}]; // Array<{ [key: string]: object; }>
+            const body: Array<Operation2> = [{"op":"replace","path":"/description","value":"test-description"}]; // Array<Operation2>
             this.api.patchFormDefinitionV1({ formDefinitionID: formDefinitionID }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
@@ -408,6 +410,7 @@
       source: |
         import { Component, inject } from '@angular/core';
         import { CustomFormsService } from '@sailpoint/angular-sdk/custom_forms';
+        import { Operation2 } from '@sailpoint/angular-sdk/custom_forms';
 
         @Component({ selector: 'app-example', template: '' })
         export class ExampleComponent {
@@ -415,7 +418,7 @@
 
           patchFormInstanceV1(): void {
             const formInstanceID: string = '00000000-0000-0000-0000-000000000000'; // string
-            const body: Array<{ [key: string]: object; }> = [{"op":"replace","path":"/state","value":"SUBMITTED"},{"op":"replace","path":"/formData","value":{"a-key-1":"a-value-1","a-key-2":true,"a-key-3":1}}]; // Array<{ [key: string]: object; }>
+            const body: Array<Operation2> = [{"op":"replace","path":"/state","value":"SUBMITTED"},{"op":"replace","path":"/formData","value":{"a-key-1":"a-value-1","a-key-2":true,"a-key-3":1}}]; // Array<Operation2>
             this.api.patchFormInstanceV1({ formInstanceID: formInstanceID }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),

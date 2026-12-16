@@ -38,4 +38,8 @@ Name | Type | Description | Notes
 **translationProperties** | **(optional)**  | A map containing translation attributes by loacale key | [default to undefined]
 **connectorMetadata** | **(optional)**  | A map containing metadata pertinent to the UI to be used | [default to undefined]
 **status** | **(optional)** `string` | The connector status | [default to undefined]
+**machineClassificationCriteria** | **(optional)** `any` | Criteria from the connector that classify accounts of the source as machine accounts. This is a tree of conditions (operation, attribute, value and children). This is null when the connector has no machine classification criteria. | [default to undefined]
+**featureDependentSchemaAttributes** | **(optional)** `any` | Schema attributes that the connector adds when some features are enabled, as configured in the connector. This is null when the connector has none. | [default to undefined]
+**expressSetupConfig** | **(optional)** `any` | Express setup configuration of the connector. This is null when the connector has no express setup. | [default to undefined]
+**accountCorrelationConfig** | **(optional)** `string` | Default account correlation configuration of the connector. This is null when the connector has no default account correlation configuration. | [default to undefined]
 

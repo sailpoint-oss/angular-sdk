@@ -52,8 +52,6 @@ Method | HTTP request | Description
 Create a deploy
 This API performs a deploy based on an existing daft.
 
-**This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/create-deploy-v-1)
 
 ### Parameters
@@ -256,8 +254,6 @@ Configuration files can be managed and deployed via Configuration Hub by uploadi
 
 Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
 
-**This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/create-uploaded-configuration-v-1)
 
 ### Parameters
@@ -408,6 +404,9 @@ This deletes an existing object mapping.
 Source org should be "default" when deleting an object mapping that is not associated to any particular org.
 The request will need the following security scope:
 - sp:config-object-mapping:manage
+
+If no object mapping with the given ID exists, the API returns 400 with detail code
+"400.1.409 Reference conflict" (not 404). The API returns 404 when no connection to the source org exists.
 
 [API Spec](https://developer.sailpoint.com/docs/api/delete-object-mapping-v-1)
 
@@ -978,7 +977,7 @@ The service takes one object that holds every parameter. Its type is `UpdateSche
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **id** | `string` | The ID of the scheduled action. |  [default to undefined]
-**jsonPatch** | `JsonPatch` | The JSON Patch document containing the changes to apply to the scheduled action. | 
+**jsonPatchOperation** | `Array<JsonPatchOperation>` | The JSON Patch document containing the changes to apply to the scheduled action. | 
 
 ### Return type
 
@@ -986,7 +985,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json-patch+json
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### Example
@@ -994,7 +993,7 @@ Name | Type | Description  | Notes
 ```typescript
 import { Component, inject } from '@angular/core';
 import { ConfigurationHubService } from '@sailpoint/angular-sdk/configuration_hub';
-import { JsonPatch } from '@sailpoint/angular-sdk/configuration_hub';
+import { JsonPatchOperation } from '@sailpoint/angular-sdk/configuration_hub';
 
 @Component({ selector: 'app-example', template: '' })
 export class ExampleComponent {
@@ -1002,8 +1001,8 @@ export class ExampleComponent {
 
   updateScheduledActionV1(): void {
     const id: string = ; // The ID of the scheduled action.
-    const jsonPatch: JsonPatch = ; // The JSON Patch document containing the changes to apply to the scheduled action.
-    this.api.updateScheduledActionV1({ id: id, jsonPatch: jsonPatch }).subscribe({
+    const jsonPatchOperation: Array<JsonPatchOperation> = ; // The JSON Patch document containing the changes to apply to the scheduled action.
+    this.api.updateScheduledActionV1({ id: id, jsonPatchOperation: jsonPatchOperation }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
     });

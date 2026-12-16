@@ -2,6 +2,8 @@
 .openapi-generator-ignore
 ArrayInner.md
 ConnectorDetail.md
+ConnectorDetailDatasetsInner.md
+ConnectorDetailPrivilegeCriteriaInner.md
 ConnectorsService.md
 ConnectorsServicedeveloperSite_code_examples.yaml
 ErrorMessageDto.md
@@ -33,6 +35,8 @@ git_push.sh
 index.ts
 model/arrayInner.ts
 model/connectorDetail.ts
+model/connectorDetailDatasetsInner.ts
+model/connectorDetailPrivilegeCriteriaInner.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts
 model/fieldDetailsDto.ts

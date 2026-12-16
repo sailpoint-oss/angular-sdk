@@ -8,6 +8,9 @@
  * Do not edit the class manually.
  */
 import { MachineAccountAllOfCompliance } from './machineAccountAllOfCompliance';
+import { MachineAccountAllOfSubtype } from './machineAccountAllOfSubtype';
+import { MachineAccountAllOfOwners } from './machineAccountAllOfOwners';
+import { MachineAccountAllOfResource } from './machineAccountAllOfResource';
 import { MachineAccountAllOfRisk } from './machineAccountAllOfRisk';
 
 
@@ -53,13 +56,11 @@ export interface MachineAccount {
      */
     ownerIdentity?: any | null;
     /**
-     * The connection type of the source this account is from
+     * The connection type of the source this account is from.
      */
-    accessType?: string;
-    /**
-     * The sub-type
-     */
-    subtype?: string | null;
+    accessType?: string | null;
+    owners?: MachineAccountAllOfOwners | null;
+    subtype?: MachineAccountAllOfSubtype | null;
     /**
      * Environment
      */
@@ -109,6 +110,20 @@ export interface MachineAccount {
      * When the machine account was last used, from Entro. Null when not enriched. Read-only; written only by aggregation.
      */
     readonly lastUsedAt?: string | null;
+    resource?: MachineAccountAllOfResource | null;
+    /**
+     * ID of the dataset the machine account was aggregated from. Null for accounts that were not aggregated from a dataset.
+     */
+    datasetId?: string | null;
+    /**
+     * The classification of the machine account.
+     */
+    type?: MachineAccountTypeEnum | null;
+    /**
+     * Deprecated. Use `type`, which always has the same value.
+     * @deprecated
+     */
+    accountType?: MachineAccountAccountTypeEnum | null;
 }
 export enum MachineAccountClassificationMethodEnum {
     Source = 'SOURCE',
@@ -121,6 +136,22 @@ export enum MachineAccountPermissionLevelEnum {
     Elevated = 'ELEVATED',
     Basic = 'BASIC',
     Unknown = 'UNKNOWN'
+};
+export enum MachineAccountTypeEnum {
+    Machine = 'MACHINE',
+    MachineDataset = 'MACHINE_DATASET',
+    Candidate = 'CANDIDATE',
+    CandidateBySource = 'CANDIDATE_BY_SOURCE',
+    Discovered = 'DISCOVERED',
+    Agent = 'AGENT'
+};
+export enum MachineAccountAccountTypeEnum {
+    Machine = 'MACHINE',
+    MachineDataset = 'MACHINE_DATASET',
+    Candidate = 'CANDIDATE',
+    CandidateBySource = 'CANDIDATE_BY_SOURCE',
+    Discovered = 'DISCOVERED',
+    Agent = 'AGENT'
 };
 
 

@@ -6,6 +6,7 @@ ErrorResponseDto.md
 FeatureValueDto.md
 GetRecommendationsV1401Response.md
 GetRecommendationsV1429Response.md
+IAIErrorResponseDto.md
 IAIRecommendationsService.md
 IAIRecommendationsServicedeveloperSite_code_examples.yaml
 LocaleOrigin.md
@@ -34,6 +35,7 @@ model/errorResponseDto.ts
 model/featureValueDto.ts
 model/getRecommendationsV1401Response.ts
 model/getRecommendationsV1429Response.ts
+model/iAIErrorResponseDto.ts
 model/localeOrigin.ts
 model/models.ts
 model/recommendationConfigDto.ts

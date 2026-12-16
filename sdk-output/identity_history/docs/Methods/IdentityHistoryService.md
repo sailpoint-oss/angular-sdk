@@ -15,7 +15,7 @@ Every method returns an `Observable`. All request paths are relative to the `bas
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**compare-identity-snapshots-access-type-v1**](#compare-identity-snapshots-access-type-v1) | **GET** `/historical-identities/v1/{id}/compare/` | Gets a list of differences of specific accesstype for the given identity between 2 snapshots
+[**compare-identity-snapshots-access-type-v1**](#compare-identity-snapshots-access-type-v1) | **GET** `/historical-identities/v1/{id}/compare/{accessType}` | Gets a list of differences of specific accesstype for the given identity between 2 snapshots
 [**compare-identity-snapshots-v1**](#compare-identity-snapshots-v1) | **GET** `/historical-identities/v1/{id}/compare` | Gets a difference of count for each access item types for the given identity between 2 snapshots
 [**get-historical-identity-events-v1**](#get-historical-identity-events-v1) | **GET** `/historical-identities/v1/{id}/events` | List identity event history
 [**get-historical-identity-v1**](#get-historical-identity-v1) | **GET** `/historical-identities/v1/{id}` | Get latest snapshot of identity
@@ -120,7 +120,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<Array<IdentityCompareResponse>>`
+`Observable<IdentityCompareResponse>`
 
 ### HTTP request headers
 
@@ -174,7 +174,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **id** | `string` | The identity id |  [default to undefined]
 **from** | `string` | The optional instant until which access events are returned | [optional] [default to undefined]
-**eventTypes** | `Array<string>` | An optional list of event types to return.  If null or empty, all events are returned | [optional] [default to undefined]
+**eventTypes** | `Array<string>` | An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged. | [optional] [default to undefined]
 **accessItemTypes** | `Array<string>` | An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned | [optional] [default to undefined]
 **limit** | `number` | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to 250]
 **offset** | `number` | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to 0]
@@ -203,7 +203,7 @@ export class ExampleComponent {
   getHistoricalIdentityEventsV1(): void {
     const id: string = ; // The identity id
     const from: string = ; // The optional instant until which access events are returned (optional)
-    const eventTypes: Array<string> = ; // An optional list of event types to return.  If null or empty, all events are returned (optional)
+    const eventTypes: Array<string> = ; // An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged. (optional)
     const accessItemTypes: Array<string> = ; // An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned (optional)
     const limit: number = ; // Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional)
     const offset: number = ; // Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional)

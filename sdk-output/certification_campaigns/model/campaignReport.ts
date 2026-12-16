@@ -24,7 +24,7 @@ export interface CampaignReport {
      */
     name?: string;
     /**
-     * Status of a SOD policy violation report.
+     * Status of the report. NOT_GENERATED means that the report has not been run yet for this campaign.
      */
     status?: CampaignReportStatusEnum;
     reportType: ReportType;
@@ -42,7 +42,8 @@ export enum CampaignReportStatusEnum {
     Error = 'ERROR',
     Terminated = 'TERMINATED',
     TempError = 'TEMP_ERROR',
-    Pending = 'PENDING'
+    Pending = 'PENDING',
+    NotGenerated = 'NOT_GENERATED'
 };
 
 

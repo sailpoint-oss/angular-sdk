@@ -970,9 +970,9 @@ export class MultiHostIntegrationService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public updateMultiHostSourcesV1(requestParameters: UpdateMultiHostSourcesV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
-    public updateMultiHostSourcesV1(requestParameters: UpdateMultiHostSourcesV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
-    public updateMultiHostSourcesV1(requestParameters: UpdateMultiHostSourcesV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
+    public updateMultiHostSourcesV1(requestParameters: UpdateMultiHostSourcesV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<MultiHostIntegrations>;
+    public updateMultiHostSourcesV1(requestParameters: UpdateMultiHostSourcesV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<MultiHostIntegrations>>;
+    public updateMultiHostSourcesV1(requestParameters: UpdateMultiHostSourcesV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<MultiHostIntegrations>>;
     public updateMultiHostSourcesV1(requestParameters: UpdateMultiHostSourcesV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const multihostId = requestParameters?.multihostId;
         if (multihostId === null || multihostId === undefined) {
@@ -1018,7 +1018,7 @@ export class MultiHostIntegrationService extends BaseService {
         }
 
         let localVarPath = `/multihosts/v1/${this.configuration.encodeParam({name: "multihostId", value: multihostId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
-        return this.httpClient.request<any>('patch', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<MultiHostIntegrations>('patch', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: updateMultiHostSourcesV1RequestInner,

@@ -7,7 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { PublicIdentity } from './publicIdentity';
+import { OwnerReference } from './ownerReference';
 import { RightSetDTO } from './rightSetDTO';
 
 
@@ -55,7 +55,7 @@ export interface UserLevelSummaryDTO {
      * The translated remove message for the UserLevel.
      */
     translatedRemove?: string | null;
-    owner?: PublicIdentity;
+    owner?: OwnerReference | null;
     /**
      * The status of the UserLevel.
      */
@@ -69,9 +69,13 @@ export interface UserLevelSummaryDTO {
      */
     modified?: string;
     /**
-     * The count of associated identities for the UserLevel.
+     * The number of identities that have the UserLevel.
      */
-    associatedIdentitiesCount?: number | null;
+    identityCount?: number | null;
+    /**
+     * The translated description of the UserLevel.
+     */
+    translatedDescription?: string | null;
 }
 export enum UserLevelSummaryDTOStatusEnum {
     Active = 'ACTIVE',

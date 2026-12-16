@@ -18,6 +18,10 @@ export interface SourceHealthDto {
      */
     readonly id?: string;
     /**
+     * External (legacy numeric) ID of the source. This is null for a source that has no external ID yet.
+     */
+    externalId?: string | null;
+    /**
      * Specifies the type of system being managed e.g. Active Directory, Workday, etc.. If you are creating a Delimited File source, you must set the `provisionasCsv` query parameter to `true`. 
      */
     type?: string;
@@ -53,6 +57,10 @@ export interface SourceHealthDto {
      * connection test result
      */
     status?: SourceHealthDtoStatusEnum;
+    /**
+     * Date-time when the source got its current health status.
+     */
+    since?: string | null;
 }
 export enum SourceHealthDtoStatusEnum {
     SourceStateErrorCluster = 'SOURCE_STATE_ERROR_CLUSTER',

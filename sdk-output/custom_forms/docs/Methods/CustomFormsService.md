@@ -249,7 +249,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<object>`
+`Observable<void>` (empty response body)
 
 ### HTTP request headers
 
@@ -535,7 +535,7 @@ The service takes one object that holds every parameter. Its type is `ImportForm
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-**body** | `Array<ImportFormDefinitionsV1RequestInner>` | Body is the request payload to import form definitions | [optional]
+**body** | `Array<ExportFormDefinitionsByTenantV1200ResponseInner>` | Body is the request payload to import form definitions | [optional]
 
 ### Return type
 
@@ -551,14 +551,14 @@ Name | Type | Description  | Notes
 ```typescript
 import { Component, inject } from '@angular/core';
 import { CustomFormsService } from '@sailpoint/angular-sdk/custom_forms';
-import { ImportFormDefinitionsV1RequestInner } from '@sailpoint/angular-sdk/custom_forms';
+import { ExportFormDefinitionsByTenantV1200ResponseInner } from '@sailpoint/angular-sdk/custom_forms';
 
 @Component({ selector: 'app-example', template: '' })
 export class ExampleComponent {
   private readonly api = inject(CustomFormsService);
 
   importFormDefinitionsV1(): void {
-    const body: Array<ImportFormDefinitionsV1RequestInner> = ; // Body is the request payload to import form definitions (optional)
+    const body: Array<ExportFormDefinitionsByTenantV1200ResponseInner> = ; // Body is the request payload to import form definitions (optional)
     this.api.importFormDefinitionsV1({  }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
@@ -583,7 +583,7 @@ The service takes one object that holds every parameter. Its type is `PatchFormD
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **formDefinitionID** | `string` | Form definition ID |  [default to undefined]
-**body** | `Array<{ [key: string]: object; }>` | Body is the request payload to patch a form definition, check: https://jsonpatch.com | [optional]
+**body** | `Array<Operation2>` | Body is the request payload to patch a form definition, check: https://jsonpatch.com | [optional]
 
 ### Return type
 
@@ -599,6 +599,7 @@ Name | Type | Description  | Notes
 ```typescript
 import { Component, inject } from '@angular/core';
 import { CustomFormsService } from '@sailpoint/angular-sdk/custom_forms';
+import { Operation2 } from '@sailpoint/angular-sdk/custom_forms';
 
 @Component({ selector: 'app-example', template: '' })
 export class ExampleComponent {
@@ -606,7 +607,7 @@ export class ExampleComponent {
 
   patchFormDefinitionV1(): void {
     const formDefinitionID: string = ; // Form definition ID
-    const body: Array<{ [key: string]: object; }> = ; // Body is the request payload to patch a form definition, check: https://jsonpatch.com (optional)
+    const body: Array<Operation2> = ; // Body is the request payload to patch a form definition, check: https://jsonpatch.com (optional)
     this.api.patchFormDefinitionV1({ formDefinitionID: formDefinitionID }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
@@ -633,7 +634,7 @@ The service takes one object that holds every parameter. Its type is `PatchFormI
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **formInstanceID** | `string` | Form instance ID |  [default to undefined]
-**body** | `Array<{ [key: string]: object; }>` | Body is the request payload to patch a form instance, check: https://jsonpatch.com | [optional]
+**body** | `Array<Operation2>` | Body is the request payload to patch a form instance, check: https://jsonpatch.com | [optional]
 
 ### Return type
 
@@ -649,6 +650,7 @@ Name | Type | Description  | Notes
 ```typescript
 import { Component, inject } from '@angular/core';
 import { CustomFormsService } from '@sailpoint/angular-sdk/custom_forms';
+import { Operation2 } from '@sailpoint/angular-sdk/custom_forms';
 
 @Component({ selector: 'app-example', template: '' })
 export class ExampleComponent {
@@ -656,7 +658,7 @@ export class ExampleComponent {
 
   patchFormInstanceV1(): void {
     const formInstanceID: string = ; // Form instance ID
-    const body: Array<{ [key: string]: object; }> = ; // Body is the request payload to patch a form instance, check: https://jsonpatch.com (optional)
+    const body: Array<Operation2> = ; // Body is the request payload to patch a form instance, check: https://jsonpatch.com (optional)
     this.api.patchFormInstanceV1({ formInstanceID: formInstanceID }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),

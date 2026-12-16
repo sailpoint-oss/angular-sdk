@@ -19,9 +19,9 @@ export interface CampaignFilterDetails {
      */
     id: string;
     /**
-     * Campaign filter name.
+     * Campaign filter name. Required when you create or update a filter. Legacy filters that have not been migrated yet (see `migrationStatus`) can be returned without a name.
      */
-    name: string;
+    name?: string;
     /**
      * Campaign filter description.
      */
@@ -31,9 +31,13 @@ export interface CampaignFilterDetails {
      */
     owner: string | null;
     /**
-     * Mode/type of filter, either the INCLUSION or EXCLUSION type. The INCLUSION type includes the data in generated campaigns  as per specified in the criteria, whereas the EXCLUSION type excludes the data in generated campaigns as per specified in criteria.
+     * Mode/type of filter, either the INCLUSION or EXCLUSION type. The INCLUSION type includes the data in generated campaigns  as per specified in the criteria, whereas the EXCLUSION type excludes the data in generated campaigns as per specified in criteria. Required when you create or update a filter. Legacy filters that have not been migrated yet (see `migrationStatus`) can be returned without a mode.
      */
-    mode: CampaignFilterDetailsModeEnum;
+    mode?: CampaignFilterDetailsModeEnum;
+    /**
+     * Migration status of a legacy campaign filter. Only returned for legacy filters that have not been migrated to the new certification service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED. Read-only.
+     */
+    readonly migrationStatus?: CampaignFilterDetailsMigrationStatusEnum;
     /**
      * List of criteria.
      */
@@ -46,6 +50,11 @@ export interface CampaignFilterDetails {
 export enum CampaignFilterDetailsModeEnum {
     Inclusion = 'INCLUSION',
     Exclusion = 'EXCLUSION'
+};
+export enum CampaignFilterDetailsMigrationStatusEnum {
+    MigrationFailed = 'MIGRATION_FAILED',
+    Migrated = 'MIGRATED',
+    ToBeMigrated = 'TO_BE_MIGRATED'
 };
 
 

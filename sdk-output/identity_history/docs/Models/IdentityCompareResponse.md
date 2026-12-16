@@ -21,5 +21,5 @@ import { IdentityCompareResponse } from '@sailpoint/angular-sdk/identity_history
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**accessItemDiff** | **(optional)**  | Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on completion of the violation check. | [default to undefined]
+**accessItemsDiff** | **(optional)**  | A map with the number of added and removed access items between the two snapshots, for each access item type (for example app, role, accessProfile, entitlement, account). | [default to undefined]
 

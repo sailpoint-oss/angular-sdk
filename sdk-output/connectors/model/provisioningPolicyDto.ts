@@ -17,9 +17,9 @@ export interface ProvisioningPolicyDto {
      */
     name: string | null;
     /**
-     * the description of the provisioning policy
+     * the description of the provisioning policy. This is null when the policy has no description.
      */
-    description?: string;
+    description?: string | null;
     usageType?: UsageType;
     fields?: Array<FieldDetailsDto>;
 }

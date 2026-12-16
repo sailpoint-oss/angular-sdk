@@ -7,10 +7,11 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { ManualWorkItemDetailsCurrentOwner } from './manualWorkItemDetailsCurrentOwner';
+import { ApprovalOwnerGroupReference } from './approvalOwnerGroupReference';
 import { ManualWorkItemState } from './manualWorkItemState';
+import { IdentityReferenceWithEmail } from './identityReferenceWithEmail';
 import { ApprovalForwardHistory } from './approvalForwardHistory';
-import { ManualWorkItemDetailsOriginalOwner } from './manualWorkItemDetailsOriginalOwner';
+import { ApprovalDecisionReference } from './approvalDecisionReference';
 
 
 export interface ManualWorkItemDetails { 
@@ -18,17 +19,26 @@ export interface ManualWorkItemDetails {
      * True if the request for this item was forwarded from one owner to another.
      */
     forwarded?: boolean;
-    originalOwner?: ManualWorkItemDetailsOriginalOwner | null;
-    currentOwner?: ManualWorkItemDetailsCurrentOwner | null;
+    originalOwner?: IdentityReferenceWithEmail | null;
+    currentOwner?: IdentityReferenceWithEmail | null;
     /**
      * Time at which item was modified.
      */
-    modified?: string;
+    modified?: string | null;
     status?: ManualWorkItemState;
     /**
      * The history of approval forward action.
      */
     forwardHistory?: Array<ApprovalForwardHistory> | null;
+    /**
+     * Current owners of the work item, when it is assigned to several owners or owner groups.
+     */
+    currentOwners?: Array<ApprovalOwnerGroupReference> | null;
+    reviewedBy?: IdentityReferenceWithEmail | null;
+    /**
+     * Identities or groups that reviewed the item, with their decisions.
+     */
+    reviewedByIdentities?: Array<ApprovalDecisionReference> | null;
 }
 
 

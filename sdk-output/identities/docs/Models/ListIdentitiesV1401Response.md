@@ -22,4 +22,5 @@ import { ListIdentitiesV1401Response } from '@sailpoint/angular-sdk/identities';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **error** | **(optional)** `any` | A message describing the error | [default to undefined]
+**error_description** | **(optional)** `string` | A longer description of the error, returned by some services. | [default to undefined]
 

@@ -26,6 +26,7 @@ ErrorResponseDto.md
 GetHistoricalIdentityEventsV1200ResponseInner.md
 IdentityCertified.md
 IdentityCompareResponse.md
+IdentityCompareResponseAccessItemsDiffValue.md
 IdentityHistoryResponse.md
 IdentityHistoryService.md
 IdentityHistoryServicedeveloperSite_code_examples.yaml
@@ -74,6 +75,7 @@ model/errorResponseDto.ts
 model/getHistoricalIdentityEventsV1200ResponseInner.ts
 model/identityCertified.ts
 model/identityCompareResponse.ts
+model/identityCompareResponseAccessItemsDiffValue.ts
 model/identityHistoryResponse.ts
 model/identityListItem.ts
 model/identitySnapshotSummaryResponse.ts

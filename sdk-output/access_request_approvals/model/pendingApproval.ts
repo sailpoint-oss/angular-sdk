@@ -15,6 +15,7 @@ import { PendingApprovalOwner } from './pendingApprovalOwner';
 import { PendingApprovalAction } from './pendingApprovalAction';
 import { RequestableObjectReference } from './requestableObjectReference';
 import { CommentDto } from './commentDto';
+import { PendingApprovalAssignmentContext } from './pendingApprovalAssignmentContext';
 import { EntitlementStateSnapshotJitDetail } from './entitlementStateSnapshotJitDetail';
 import { SodViolationContextCheckCompleted } from './sodViolationContextCheckCompleted';
 import { ApprovalForwardHistory } from './approvalForwardHistory';
@@ -85,15 +86,15 @@ export interface PendingApproval {
     /**
      * The date the role or access profile or entitlement is/will assigned to the specified identity.
      */
-    startDate?: string;
+    startDate?: string | null;
     /**
      * If true, then the request is to change the start date or sunrise date.
      */
-    startUpdateRequested?: boolean;
+    startDateUpdateRequested?: boolean;
     /**
      * The start date or sunrise date that was assigned at the time of the request.
      */
-    currentStartDate?: string;
+    currentStartDate?: string | null;
     sodViolationContext?: SodViolationContextCheckCompleted | null;
     /**
      * Arbitrary key-value pairs, if any were included in the corresponding access request item
@@ -113,6 +114,11 @@ export interface PendingApproval {
      */
     jitDetails?: Array<EntitlementStateSnapshotJitDetail> | null;
     form?: PendingApprovalForm;
+    /**
+     * Indicates whether the requested access item is privileged, if known.
+     */
+    privileged?: string | null;
+    assignmentContext?: PendingApprovalAssignmentContext | null;
 }
 export enum PendingApprovalIdentityTypeEnum {
     Human = 'HUMAN',

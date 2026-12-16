@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { ExpressionMetadata } from './expressionMetadata';
 import { Value } from './value';
 import { ExpressionChildrenInner } from './expressionChildrenInner';
 
@@ -21,6 +22,7 @@ export interface Expression {
      */
     attribute?: string | null;
     value?: Value | null;
+    metadata?: ExpressionMetadata | null;
     /**
      * List of expressions
      */

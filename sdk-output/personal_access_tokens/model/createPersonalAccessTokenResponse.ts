@@ -16,7 +16,7 @@ export interface CreatePersonalAccessTokenResponse {
      */
     id: string;
     /**
-     * The secret of the personal access token (to be used as the password for Basic Auth).
+     * **Secret.** The secret of the personal access token (to be used as the password for Basic Auth). The API returns it only in this response. Store it in a safe place.
      */
     secret: string;
     /**
@@ -40,5 +40,17 @@ export interface CreatePersonalAccessTokenResponse {
      * Date and time, down to the millisecond, when this personal access token will expire. If not provided, the token will expire 6 months after its creation date. The value must be a valid date-time string between the current date and 6 months from the creation date.
      */
     expirationDate: string;
+    /**
+     * Indicates that the user who created this personal access token acknowledged that the token never expires. `true` when the token was created without an `expirationDate`.
+     */
+    userAwareTokenNeverExpires?: boolean;
+    /**
+     * ID of the vendor integration that the personal access token belongs to. Null when the token does not belong to a vendor integration.
+     */
+    integrationId?: string | null;
+    /**
+     * Indicates whether notifications are sent about this personal access token, for example before it expires.
+     */
+    sendNotifications?: boolean;
 }
 

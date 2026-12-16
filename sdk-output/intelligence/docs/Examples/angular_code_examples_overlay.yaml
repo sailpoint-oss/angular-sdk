@@ -150,6 +150,30 @@
             });
           }
         }
+- path: /intelligence/v1/identities/{id}/change-history
+  method: get
+  xCodeSample:
+    - lang: Angular
+      label: SDK_tools/sdk/angular/intelligence/methods/intelligence#get-intel-identity-change-history-v1
+      source: |
+        import { Component, inject } from '@angular/core';
+        import { IntelligenceService } from '@sailpoint/angular-sdk/intelligence';
+
+        @Component({ selector: 'app-example', template: '' })
+        export class ExampleComponent {
+          private readonly api = inject(IntelligenceService);
+
+          getIntelIdentityChangeHistoryV1(): void {
+            const id: string = 'ef38f94347e94562b5bb8424a56397d8'; // string
+            const limit: number = 250; // number
+            const offset: number = 0; // number
+            const count: boolean = true; // boolean
+            this.api.getIntelIdentityChangeHistoryV1({ id: id }).subscribe({
+              next: (result) => console.log(result),
+              error: (error) => console.error(error),
+            });
+          }
+        }
 - path: /intelligence/v1/identities/{id}/non-human-identity-ownership/{category}
   method: get
   xCodeSample:

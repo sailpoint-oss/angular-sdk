@@ -14,12 +14,12 @@
  */
 export interface BulkCancelRequestDTO { 
     /**
-     * Array of Approval IDs to be bulk cancelled
+     * Array of Approval IDs (UUIDs) to be bulk cancelled. At least one ID is required (400 otherwise).
      */
-    approvalIds?: Array<string>;
+    approvalIds: Array<string>;
     /**
-     * Optional comment to include with the bulk cancellation request
+     * Comment to include with the bulk cancellation request. Required; an empty or blank comment is rejected with 400.
      */
-    comment?: string;
+    comment: string;
 }
 

@@ -11,6 +11,7 @@ import { AccountAllOfSourceOwner } from './accountAllOfSourceOwner';
 import { AccountAllOfRecommendation } from './accountAllOfRecommendation';
 import { AccountAllOfIdentity } from './accountAllOfIdentity';
 import { AccountAllOfOwnerIdentity } from './accountAllOfOwnerIdentity';
+import { AccountAllOfOwnerGroup } from './accountAllOfOwnerGroup';
 
 
 export interface Account { 
@@ -58,15 +59,15 @@ export interface Account {
      * Indicates if the account is of machine type
      */
     isMachine?: boolean;
-    recommendation?: AccountAllOfRecommendation;
+    recommendation?: AccountAllOfRecommendation | null;
     /**
      * The account attributes that are aggregated
      */
     attributes: { [key: string]: any; } | null;
     /**
-     * Indicates if this account is from an authoritative source
+     * Indicates if this account is from an authoritative source. Returned only with `detailLevel=FULL` (the default); `SLIM` responses do not include it.
      */
-    authoritative: boolean;
+    authoritative?: boolean;
     /**
      * A description of the account
      */
@@ -84,13 +85,13 @@ export interface Account {
      */
     nativeIdentity: string;
     /**
-     * If true, this is a user account within IdentityNow.  If false, this is an account from a source system.
+     * If true, this is a user account within IdentityNow.  If false, this is an account from a source system. Returned only with `detailLevel=FULL` (the default); `SLIM` responses do not include it.
      */
-    systemAccount: boolean;
+    systemAccount?: boolean;
     /**
-     * Indicates if this account is not correlated to an identity
+     * Indicates if this account is not correlated to an identity. Returned only with `detailLevel=FULL` (the default); `SLIM` responses do not include it.
      */
-    uncorrelated: boolean;
+    uncorrelated?: boolean;
     /**
      * The unique ID of the account as determined by the account schema
      */
@@ -113,7 +114,13 @@ export interface Account {
      * The origin of the account either aggregated or provisioned
      */
     origin?: AccountOriginEnum | null;
-    ownerIdentity?: AccountAllOfOwnerIdentity;
+    ownerIdentity?: AccountAllOfOwnerIdentity | null;
+    ownerGroup?: AccountAllOfOwnerGroup | null;
+    /**
+     * Legacy account type. It is kept for backward compatibility and is usually `null`. Use `isMachine` to find machine accounts.
+     * @deprecated
+     */
+    type?: string | null;
 }
 export enum AccountOriginEnum {
     Aggregated = 'AGGREGATED',

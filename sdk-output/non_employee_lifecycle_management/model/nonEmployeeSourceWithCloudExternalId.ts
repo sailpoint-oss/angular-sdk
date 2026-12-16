@@ -38,14 +38,14 @@ export interface NonEmployeeSourceWithCloudExternalId {
     /**
      * When the request was last modified.
      */
-    modified?: string;
+    modified?: string | null;
     /**
      * When the request was created.
      */
-    created?: string;
+    created?: string | null;
     /**
      * Legacy ID used for sources from the V1 API. This attribute will be removed from a future version of the API and will not be considered a breaking change. No clients should rely on this ID always being present.
      */
-    cloudExternalId?: string;
+    cloudExternalId?: string | null;
 }
 

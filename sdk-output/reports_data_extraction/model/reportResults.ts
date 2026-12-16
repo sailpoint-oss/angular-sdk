@@ -10,29 +10,29 @@
 
 
 /**
- * Details about report result or current state.
+ * Details about report result or current state. For an unknown task result ID, the API returns this object with every property null (and duration and rows 0).
  */
 export interface ReportResults { 
     /**
      * Use this property to define what report should be processed in the RDE service.
      */
-    reportType?: ReportResultsReportTypeEnum;
+    reportType?: ReportResultsReportTypeEnum | null;
     /**
      * Name of the task definition which is started to process requesting report. Usually the same as report name
      */
-    taskDefName?: string;
+    taskDefName?: string | null;
     /**
      * Unique task definition identifier.
      */
-    id?: string;
+    id?: string | null;
     /**
      * Report processing start date
      */
-    created?: string;
+    created?: string | null;
     /**
      * Report current state or result status.
      */
-    status?: ReportResultsStatusEnum;
+    status?: ReportResultsStatusEnum | null;
     /**
      * Report processing time in ms.
      */
@@ -44,7 +44,7 @@ export interface ReportResults {
     /**
      * Output report file formats. This are formats for calling get endpoint as a query parameter \'fileFormat\'.  In case report won\'t have this argument there will be [\'CSV\', \'PDF\'] as default.
      */
-    availableFormats?: Array<ReportResultsAvailableFormatsEnum>;
+    availableFormats?: Array<ReportResultsAvailableFormatsEnum> | null;
 }
 export enum ReportResultsReportTypeEnum {
     Accounts = 'ACCOUNTS',

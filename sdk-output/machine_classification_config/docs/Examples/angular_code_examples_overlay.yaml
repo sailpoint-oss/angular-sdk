@@ -59,6 +59,7 @@
           setMachineClassificationConfigV1(): void {
             const sourceId: string = 'ef38f94347e94562b5bb8424a56397d8'; // string
             const machineClassificationConfig: MachineClassificationConfig = {
+              "sourceId" : "2c9180835d191a86015d28455b4a2329",
               "criteria" : {
                 "children" : [ {
                   "children" : [ {

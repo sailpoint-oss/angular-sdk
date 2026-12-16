@@ -33,11 +33,11 @@
           private readonly api = inject(TenantContextService);
 
           patchTenantContextV1(): void {
-            const jsonPatchOperation: JsonPatchOperation = {
+            const jsonPatchOperation: Array<JsonPatchOperation> = {
               "op" : "replace",
               "path" : "/description",
               "value" : "New description"
-            }; // JsonPatchOperation
+            }; // Array<JsonPatchOperation>
             this.api.patchTenantContextV1({ jsonPatchOperation: jsonPatchOperation }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),

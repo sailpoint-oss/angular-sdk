@@ -37,5 +37,5 @@ Name | Type | Description | Notes
 **accessModelMetadata** | **(optional)** `AttributeDTOList` |  | [default to undefined]
 **provisioningCriteria** | **(optional)** `ProvisioningCriteriaLevel1` |  | [default to undefined]
 **additionalOwners** | **(optional)** `Array<AdditionalOwnerRef>` | List of additional owner references beyond the primary owner. Each entry may be an identity (IDENTITY) or a governance group (GOVERNANCE_GROUP). | [default to undefined]
-**privilegeLevel** | **(optional)** `Accessprofilev2PrivilegeLevel` |  | [default to undefined]
+**privilegeLevel** | **(optional)** `AccessProfilePrivilegeLevel` | Effective privilege level of the access profile. Read-only. It is null when the privilege level has not been calculated. | [readonly] [default to undefined]
 

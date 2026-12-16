@@ -7,8 +7,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { IdentityReferenceWithNameAndEmail } from './identityReferenceWithNameAndEmail';
 import { RequestableObjectRequestStatus } from './requestableObjectRequestStatus';
+import { RequestableObjectOwner } from './requestableObjectOwner';
 import { RequestableObjectType } from './requestableObjectType';
 
 
@@ -34,12 +34,12 @@ export interface RequestableObject {
      */
     description?: string | null;
     type?: RequestableObjectType;
-    requestStatus?: RequestableObjectRequestStatus;
+    requestStatus?: RequestableObjectRequestStatus | null;
     /**
      * If *requestStatus* is *PENDING*, indicates the id of the associated account activity.
      */
     identityRequestId?: string | null;
-    ownerRef?: IdentityReferenceWithNameAndEmail | null;
+    ownerRef?: RequestableObjectOwner | null;
     /**
      * Whether the requester must provide comments when requesting the object.
      */

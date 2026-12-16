@@ -21,5 +21,5 @@ import { SedApproval } from '@sailpoint/angular-sdk/suggested_entitlement_descri
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**items** | **(optional)** `Array<string>` | List of SED id\'s | [default to undefined]
+**items** | `SedApprovalItems` |  | [default to undefined]
 

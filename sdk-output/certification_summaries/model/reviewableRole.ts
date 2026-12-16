@@ -24,7 +24,7 @@ export interface ReviewableRole {
     /**
      * Information about the Role
      */
-    description?: string;
+    description?: string | null;
     /**
      * Indicates if the entitlement is a privileged entitlement
      */
@@ -35,13 +35,17 @@ export interface ReviewableRole {
      */
     revocable?: boolean;
     /**
+     * Indicates whether the Role is requestable. Only returned when the role has attributes.
+     */
+    requestable?: boolean;
+    /**
      * The date when a user\'s access expires.
      */
-    endDate?: string;
+    endDate?: string | null;
     /**
      * The list of Access Profiles associated with this Role
      */
-    accessProfiles?: Array<ReviewableAccessProfile>;
+    accessProfiles?: Array<ReviewableAccessProfile> | null;
     /**
      * The list of entitlements associated with this Role
      */

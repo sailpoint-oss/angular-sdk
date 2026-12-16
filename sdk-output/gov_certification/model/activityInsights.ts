@@ -13,7 +13,7 @@ export interface ActivityInsights {
     /**
      * The number of usage days in the last 90 days
      */
-    usageDays?: number;
+    usageDays?: number | null;
     /**
      * The state indicates whether data is missing, or whether there is usage data with no value
      */

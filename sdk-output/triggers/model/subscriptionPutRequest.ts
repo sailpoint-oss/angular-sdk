@@ -21,7 +21,11 @@ export interface SubscriptionPutRequest {
      * Subscription description.
      */
     description?: string;
-    type?: SubscriptionType;
+    /**
+     * ID of the trigger that the subscription is for. It is required, and it must be the same as the trigger ID of the existing subscription, because the trigger of a subscription cannot be changed.
+     */
+    triggerId: string;
+    type: SubscriptionType;
     /**
      * Deadline for completing REQUEST_RESPONSE trigger invocation, represented in ISO-8601 duration format.
      */

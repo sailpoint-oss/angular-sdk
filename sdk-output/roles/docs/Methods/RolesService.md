@@ -56,7 +56,7 @@ Method | HTTP request | Description
 [**delete-bulk-roles-v1**](#delete-bulk-roles-v1) | **POST** `/roles/v1/bulk-delete` | Delete role(s)
 [**delete-metadata-from-role-by-key-and-value-v1**](#delete-metadata-from-role-by-key-and-value-v1) | **DELETE** `/roles/v1/{id}/access-model-metadata/{attributeKey}/values/{attributeValue}` | Remove a metadata from role.
 [**delete-role-v1**](#delete-role-v1) | **DELETE** `/roles/v1/{id}` | Delete a role
-[**get-bulk-update-status-by-id-v1**](#get-bulk-update-status-by-id-v1) | **GET** `/roles/v1/access-model-metadata/bulk-update/id` | Get bulk-update status by id
+[**get-bulk-update-status-by-id-v1**](#get-bulk-update-status-by-id-v1) | **GET** `/roles/v1/access-model-metadata/bulk-update/{id}` | Get bulk-update status by id
 [**get-bulk-update-status-v1**](#get-bulk-update-status-v1) | **GET** `/roles/v1/access-model-metadata/bulk-update` | Get bulk-update statuses
 [**get-role-assigned-identities-v1**](#get-role-assigned-identities-v1) | **GET** `/roles/v1/{id}/assigned-identities` | List identities assigned a role
 [**get-role-entitlements-v1**](#get-role-entitlements-v1) | **GET** `/roles/v1/{id}/entitlements` | List role\&#39;s entitlements
@@ -290,7 +290,7 @@ The service takes one object that holds every parameter. Its type is `GetBulkUpd
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-**id** | `string` | The Id of the bulk update task. |  [default to undefined]
+**id** | `string` | The Id of the bulk update task. It must be a UUID, otherwise the API returns 400. |  [default to undefined]
 
 ### Return type
 
@@ -312,7 +312,7 @@ export class ExampleComponent {
   private readonly api = inject(RolesService);
 
   getBulkUpdateStatusByIdV1(): void {
-    const id: string = ; // The Id of the bulk update task.
+    const id: string = ; // The Id of the bulk update task. It must be a UUID, otherwise the API returns 400.
     this.api.getBulkUpdateStatusByIdV1({ id: id }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),

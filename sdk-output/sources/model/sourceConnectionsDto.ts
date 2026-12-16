@@ -8,6 +8,8 @@
  * Do not edit the class manually.
  */
 import { DependantConnectionsMissingDto } from './dependantConnectionsMissingDto';
+import { SourceConnectionsDtoAccessProfilesInner } from './sourceConnectionsDtoAccessProfilesInner';
+import { SourceConnectionsDtoProvisioningPoliciesInner } from './sourceConnectionsDtoProvisioningPoliciesInner';
 import { DependantAppConnections } from './dependantAppConnections';
 import { IdentityProfilesConnections } from './identityProfilesConnections';
 import { TransformRead } from './transformRead';
@@ -35,6 +37,25 @@ export interface SourceConnectionsDto {
      */
     dependentCustomTransforms?: Array<TransformRead>;
     dependentApps?: Array<DependantAppConnections>;
-    missingDependents?: Array<DependantConnectionsMissingDto>;
+    /**
+     * Dependencies that could not be checked, with the reason. This is null when every dependency was checked.
+     */
+    missingDependents?: Array<DependantConnectionsMissingDto> | null;
+    /**
+     * Access profiles that use entitlements of this source.
+     */
+    accessProfiles?: Array<SourceConnectionsDtoAccessProfilesInner> | null;
+    /**
+     * Pending tasks in the identity cube store (CIS) that use this source. This is null when the pending tasks were not checked.
+     */
+    pendingCisTasks?: Array<string> | null;
+    /**
+     * Provisioning policies of other sources that refer to this source.
+     */
+    provisioningPolicies?: Array<SourceConnectionsDtoProvisioningPoliciesInner> | null;
+    /**
+     * IDs of active certifications that contain items of this source. This is null when the active certifications were not checked; missingDependents then tells why.
+     */
+    activeCertifications?: Array<string> | null;
 }
 

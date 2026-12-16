@@ -2,7 +2,6 @@
 .openapi-generator-ignore
 BulkAddTaggedObject.md
 BulkRemoveTaggedObject.md
-BulkTaggedObjectResponse.md
 ErrorMessageDto.md
 ErrorResponseDto.md
 ListTaggedObjectsV1401Response.md
@@ -25,7 +24,6 @@ git_push.sh
 index.ts
 model/bulkAddTaggedObject.ts
 model/bulkRemoveTaggedObject.ts
-model/bulkTaggedObjectResponse.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts
 model/listTaggedObjectsV1401Response.ts

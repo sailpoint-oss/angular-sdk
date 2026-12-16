@@ -25,9 +25,9 @@ export interface ProvisioningPolicyDtoV2 {
      */
     subtypeId?: string | null;
     /**
-     * the description of the provisioning policy
+     * the description of the provisioning policy. This is null when the policy has no description.
      */
-    description?: string;
+    description?: string | null;
     usageType?: UsagetypeV2;
     fields?: Array<FieldDetailsDtoV2>;
 }

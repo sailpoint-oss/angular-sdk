@@ -320,6 +320,7 @@
           listWorkflowsV1(): void {
             const limit: number = 250; // number
             const offset: number = 0; // number
+            const includeExecCount: boolean = false; // boolean
             this.api.listWorkflowsV1({  }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),

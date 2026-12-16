@@ -27,9 +27,9 @@ export interface WorkgroupDtoOwner {
      */
     readonly displayName?: string;
     /**
-     * The primary email address of the identity
+     * The primary email address of the identity. `null` when the identity has no email address.
      */
-    readonly emailAddress?: string;
+    readonly emailAddress?: string | null;
 }
 export enum WorkgroupDtoOwnerTypeEnum {
     Identity = 'IDENTITY'

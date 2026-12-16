@@ -19,9 +19,17 @@ export interface LookupStep {
      */
     reassignedToId?: string;
     /**
+     * The name of the Identity who work is reassigned to. Empty when the name is not known.
+     */
+    reassignedToName?: string;
+    /**
      * The ID of the Identity who work is reassigned from
      */
     reassignedFromId?: string;
+    /**
+     * The name of the Identity who work is reassigned from. Empty when the name is not known.
+     */
+    reassignedFromName?: string;
     reassignmentType?: ReassignmentTypeEnum;
 }
 

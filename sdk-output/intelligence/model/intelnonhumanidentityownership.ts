@@ -22,5 +22,21 @@ export interface Intelnonhumanidentityownership {
      * Ownership for non-human identities with subtype Application.
      */
     applications: Intelnonhumanidentityownershipcategory;
+    /**
+     * Ownership for non-human identities with subtype MCP Server.
+     */
+    mcpServers?: Intelnonhumanidentityownershipcategory;
+    /**
+     * Ownership for non-human identities with subtype Credential.
+     */
+    credentials?: Intelnonhumanidentityownershipcategory;
+    /**
+     * Ownership for non-human identities with subtype Machine Account.
+     */
+    machineAccounts?: Intelnonhumanidentityownershipcategory;
+    /**
+     * Ownership for non-human identities with subtype Endpoint.
+     */
+    endpoints?: Intelnonhumanidentityownershipcategory;
 }
 

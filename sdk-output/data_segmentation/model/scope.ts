@@ -19,11 +19,14 @@ import { VisibilityCriteria } from './visibilityCriteria';
 export interface Scope { 
     scope?: ScopeType;
     visibility?: ScopeVisibilityType;
-    scopeFilter?: VisibilityCriteria;
     /**
-     * List of Identities that are assigned to the segment
+     * The filter that selects the objects of the scope. `null` when the visibility is not `FILTER`.
      */
-    scopeSelection?: Array<Ref>;
+    scopeFilter?: VisibilityCriteria | null;
+    /**
+     * The objects selected for the scope. `null` when the visibility is not `SELECTION`.
+     */
+    scopeSelection?: Array<Ref> | null;
 }
 
 

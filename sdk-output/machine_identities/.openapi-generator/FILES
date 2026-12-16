@@ -20,11 +20,15 @@ JsonPatchOperation.md
 JsonPatchOperationValue.md
 ListMachineIdentitiesV1401Response.md
 ListMachineIdentitiesV1429Response.md
+ListOwnershipCorrelationConfigsV1200Response.md
 LocaleOrigin.md
 LocalizedMessage.md
 MachineAccount.md
 MachineAccountAllOfCompliance.md
+MachineAccountAllOfOwners.md
+MachineAccountAllOfResource.md
 MachineAccountAllOfRisk.md
+MachineAccountAllOfSubtype.md
 MachineIdentitiesService.md
 MachineIdentitiesServicedeveloperSite_code_examples.yaml
 MachineIdentity.md
@@ -57,6 +61,7 @@ MachineIdentityRiskSeverityCounts.md
 MachineIdentityUserEntitlementResponse.md
 MachineIdentityUserEntitlementResponseEntitlement.md
 MachineIdentityUserEntitlementResponseSource.md
+MachineIdentityV2PendingLifecycleAction.md
 MachineIdentityV2Risk.md
 MachineIdentityV2Source.md
 Machineidentityagentdiscoveredcounts.md
@@ -105,11 +110,15 @@ model/jsonPatchOperation.ts
 model/jsonPatchOperationValue.ts
 model/listMachineIdentitiesV1401Response.ts
 model/listMachineIdentitiesV1429Response.ts
+model/listOwnershipCorrelationConfigsV1200Response.ts
 model/localeOrigin.ts
 model/localizedMessage.ts
 model/machineAccount.ts
 model/machineAccountAllOfCompliance.ts
+model/machineAccountAllOfOwners.ts
+model/machineAccountAllOfResource.ts
 model/machineAccountAllOfRisk.ts
+model/machineAccountAllOfSubtype.ts
 model/machineIdentity.ts
 model/machineIdentityAgentCounts.ts
 model/machineIdentityAgentCountsOwnership.ts
@@ -140,6 +149,7 @@ model/machineIdentityRiskSeverityCounts.ts
 model/machineIdentityUserEntitlementResponse.ts
 model/machineIdentityUserEntitlementResponseEntitlement.ts
 model/machineIdentityUserEntitlementResponseSource.ts
+model/machineIdentityV2PendingLifecycleAction.ts
 model/machineIdentityV2Risk.ts
 model/machineIdentityV2Source.ts
 model/machineidentityagentdiscoveredcounts.ts

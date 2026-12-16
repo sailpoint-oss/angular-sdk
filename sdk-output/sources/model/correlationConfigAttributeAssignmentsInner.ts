@@ -34,13 +34,17 @@ export interface CorrelationConfigAttributeAssignmentsInner {
      */
     ignoreCase?: boolean;
     /**
-     * The match mode of the attribute assignment.
+     * The match mode of the attribute assignment. This is null when no match mode is set.
      */
-    matchMode?: CorrelationConfigAttributeAssignmentsInnerMatchModeEnum;
+    matchMode?: CorrelationConfigAttributeAssignmentsInnerMatchModeEnum | null;
     /**
-     * The filter string of the attribute assignment.
+     * The filter string of the attribute assignment. This is null for a simple (not complex) assignment.
      */
-    filterString?: string;
+    filterString?: string | null;
+    /**
+     * Position of the attribute assignment in the list, starting at 1.
+     */
+    readonly sequence?: number | null;
 }
 export enum CorrelationConfigAttributeAssignmentsInnerOperationEnum {
     Eq = 'EQ'

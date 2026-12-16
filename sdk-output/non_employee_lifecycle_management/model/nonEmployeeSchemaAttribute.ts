@@ -22,11 +22,11 @@ export interface NonEmployeeSchemaAttribute {
     /**
      * When the schema attribute was last modified.
      */
-    modified?: string;
+    modified?: string | null;
     /**
      * When the schema attribute was created.
      */
-    created?: string;
+    created?: string | null;
     type: NonEmployeeSchemaAttributeType;
     /**
      * Label displayed on the UI for this schema attribute.
@@ -39,11 +39,11 @@ export interface NonEmployeeSchemaAttribute {
     /**
      * help text displayed by UI.
      */
-    helpText?: string;
+    helpText?: string | null;
     /**
      * Hint text that fills UI box.
      */
-    placeholder?: string;
+    placeholder?: string | null;
     /**
      * If true, the schema attribute is required for all non-employees in the source
      */

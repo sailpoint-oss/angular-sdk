@@ -18,17 +18,17 @@ export interface CreateOAuthClientResponse {
      */
     id: string;
     /**
-     * Secret of the OAuth client (This field is only returned on the intial create call.)
+     * **Secret.** Secret of the OAuth client. This field is only returned on the initial create call. Store it in a safe place.
      */
     secret: string;
     /**
      * The name of the business the API Client should belong to
      */
-    businessName: string;
+    businessName: string | null;
     /**
      * The homepage URL associated with the owner of the API Client
      */
-    homepageUrl: string;
+    homepageUrl: string | null;
     /**
      * A human-readable name for the API Client
      */
@@ -36,7 +36,7 @@ export interface CreateOAuthClientResponse {
     /**
      * A description of the API Client
      */
-    description: string;
+    description: string | null;
     /**
      * The number of seconds an access token generated for this API Client is valid for
      */
@@ -48,7 +48,7 @@ export interface CreateOAuthClientResponse {
     /**
      * A list of the approved redirect URIs used with the authorization_code flow
      */
-    redirectUris: Array<string>;
+    redirectUris: Array<string> | null;
     /**
      * A list of OAuth 2.0 grant types this API Client can be used with
      */
@@ -79,6 +79,26 @@ export interface CreateOAuthClientResponse {
      * The date and time, down to the millisecond, when the API Client was last updated
      */
     modified: string;
+    /**
+     * The date and time, down to the millisecond, when this API Client was last used to generate an access token. This timestamp does not get updated on every API Client usage, but only once a day. This property can be useful for identifying which API Clients are no longer actively used and can be removed.
+     */
+    lastUsed?: string | null;
+    /**
+     * Additional metadata of the API Client, as key-value pairs. Null when the API Client has no metadata.
+     */
+    metadata?: { [key: string]: any; } | null;
+    /**
+     * An indicator of whether users must give consent before the API Client can act for them in the authorization_code flow
+     */
+    consentRequired?: boolean;
+    /**
+     * Consent notification settings of the API Client. The API returns null when no consent notification is configured.
+     */
+    consentNotification?: any | null;
+    /**
+     * ID of the vendor integration that the API Client belongs to. Null when the API Client does not belong to a vendor integration.
+     */
+    integrationId?: string | null;
     /**
      * Scopes of the API Client.
      */

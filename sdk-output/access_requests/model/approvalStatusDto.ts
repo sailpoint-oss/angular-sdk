@@ -7,11 +7,16 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { ApprovalStatusDtoOriginalOwner } from './approvalStatusDtoOriginalOwner';
+import { ApprovalOwnerGroupReference } from './approvalOwnerGroupReference';
 import { ManualWorkItemState } from './manualWorkItemState';
 import { ApprovalScheme } from './approvalScheme';
+import { ApprovalStatusDtoTimeoutConfig } from './approvalStatusDtoTimeoutConfig';
+import { ApprovalStatusDtoApprovalCriteria } from './approvalStatusDtoApprovalCriteria';
+import { IdentityReferenceWithEmail } from './identityReferenceWithEmail';
+import { ApprovalForwardHistory } from './approvalForwardHistory';
 import { ErrorMessageDto } from './errorMessageDto';
-import { ApprovalStatusDtoCurrentOwner } from './approvalStatusDtoCurrentOwner';
+import { ApprovalStatusDtoApproverCommentsInner } from './approvalStatusDtoApproverCommentsInner';
+import { ApprovalDecisionReference } from './approvalDecisionReference';
 
 
 export interface ApprovalStatusDto { 
@@ -23,8 +28,21 @@ export interface ApprovalStatusDto {
      * True if the request for this item was forwarded from one owner to another.
      */
     forwarded?: boolean;
-    originalOwner?: ApprovalStatusDtoOriginalOwner;
-    currentOwner?: ApprovalStatusDtoCurrentOwner;
+    /**
+     * The history of approval forward action.
+     */
+    forwardHistory?: Array<ApprovalForwardHistory> | null;
+    originalOwner?: IdentityReferenceWithEmail | null;
+    currentOwner?: IdentityReferenceWithEmail | null;
+    /**
+     * Current owners of the work item, when it is assigned to several owners or owner groups.
+     */
+    currentOwners?: Array<ApprovalOwnerGroupReference> | null;
+    reviewedBy?: IdentityReferenceWithEmail | null;
+    /**
+     * Identities or groups that reviewed the item, with their decisions.
+     */
+    reviewedByIdentities?: Array<ApprovalDecisionReference> | null;
     /**
      * Time at which item was modified.
      */
@@ -40,9 +58,19 @@ export interface ApprovalStatusDto {
      */
     comment?: string | null;
     /**
+     * Comments added by approvers on this approval step.
+     */
+    approverComments?: Array<ApprovalStatusDtoApproverCommentsInner> | null;
+    /**
+     * The date the access is scheduled to be provisioned (sunrise date), if one was requested.
+     */
+    startDate?: string | null;
+    /**
      * The date the role or access profile or entitlement is no longer assigned to the specified identity.
      */
     removeDate?: string | null;
+    timeoutConfig?: ApprovalStatusDtoTimeoutConfig | null;
+    approvalCriteria?: ApprovalStatusDtoApprovalCriteria | null;
 }
 
 

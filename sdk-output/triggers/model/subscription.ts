@@ -9,6 +9,7 @@
  */
 import { SubscriptionType } from './subscriptionType';
 import { EventBridgeConfig } from './eventBridgeConfig';
+import { SubscriptionWorkflowConfig } from './subscriptionWorkflowConfig';
 import { HttpConfig } from './httpConfig';
 
 
@@ -40,6 +41,7 @@ export interface Subscription {
     responseDeadline?: string;
     httpConfig?: HttpConfig;
     eventBridgeConfig?: EventBridgeConfig;
+    workflowConfig?: SubscriptionWorkflowConfig;
     /**
      * Whether subscription should receive real-time trigger invocations or not. Test trigger invocations are always enabled regardless of this option.
      */

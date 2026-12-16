@@ -39,4 +39,6 @@ Name | Type | Description | Notes
 **currentLoginTimestamp** | **(optional)** `number` | Timestamp of the current login (long type value). | [default to undefined]
 **lastUnlockTimestamp** | **(optional)** `string` | The date and time when the user was last unlocked. | [default to undefined]
 **capabilities** | **(optional)** `Array<string>` | Array of the auth user\'s capabilities. | [default to undefined]
+**capabilityDetails** | **(optional)** `Array<AuthUserCapabilityDetailsInner>` | Details of the auth user\'s capabilities, sorted by capability ID. The API returns this list only when the request has the query parameter `detailLevel=full` and the feature is enabled for the tenant. Otherwise it is null. | [default to undefined]
+**enabled** | **(optional)** `boolean` | Indicates whether the auth user is enabled. | [default to false]
 

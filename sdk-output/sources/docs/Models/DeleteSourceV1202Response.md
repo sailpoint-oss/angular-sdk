@@ -23,5 +23,5 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **(optional)** `string` | Type of object being referenced. | [default to undefined]
 **id** | **(optional)** `string` | Task result ID. | [default to undefined]
-**name** | **(optional)** `string` | Task result\'s human-readable display name (this should be null/empty). | [default to undefined]
+**name** | **(optional)** `string` | Task result\'s human-readable display name. This is null for a source delete task. | [default to undefined]
 

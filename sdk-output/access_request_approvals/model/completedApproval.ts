@@ -13,10 +13,10 @@ import { AccessItemRequester } from './accessItemRequester';
 import { CompletedApprovalState } from './completedApprovalState';
 import { RequestableObjectReference } from './requestableObjectReference';
 import { CommentDto } from './commentDto';
+import { PendingApprovalAssignmentContext } from './pendingApprovalAssignmentContext';
 import { CompletedApprovalRequesterComment } from './completedApprovalRequesterComment';
 import { EntitlementStateSnapshotJitDetail } from './entitlementStateSnapshotJitDetail';
 import { AccessItemReviewedBy } from './accessItemReviewedBy';
-import { CompletedApprovalReviewerComment } from './completedApprovalReviewerComment';
 import { SodViolationContextCheckCompleted } from './sodViolationContextCheckCompleted';
 import { OwnerDto } from './ownerDto';
 import { ApprovalForwardHistory } from './approvalForwardHistory';
@@ -58,7 +58,7 @@ export interface CompletedApproval {
     owner?: OwnerDto;
     requestedObject?: RequestableObjectReference;
     requesterComment?: CompletedApprovalRequesterComment;
-    reviewerComment?: CompletedApprovalReviewerComment;
+    reviewerComment?: CommentDto | null;
     /**
      * The history of the previous reviewers comments.
      */
@@ -87,15 +87,15 @@ export interface CompletedApproval {
     /**
      * The date the role or access profile or entitlement is/will assigned to the specified identity.
      */
-    startDate?: string;
+    startDate?: string | null;
     /**
      * If true, then the request is to change the start date or sunrise date.
      */
-    startUpdateRequested?: boolean;
+    startDateUpdateRequested?: boolean;
     /**
      * The start date or sunrise date that was assigned at the time of the request.
      */
-    currentStartDate?: string;
+    currentStartDate?: string | null;
     sodViolationContext?: SodViolationContextCheckCompleted | null;
     preApprovalTriggerResult?: CompletedApprovalPreApprovalTriggerResult | null;
     /**
@@ -116,6 +116,11 @@ export interface CompletedApproval {
      */
     jitDetails?: Array<EntitlementStateSnapshotJitDetail> | null;
     form?: PendingApprovalForm;
+    /**
+     * Indicates whether the requested access item is privileged, if known.
+     */
+    privileged?: string | null;
+    assignmentContext?: PendingApprovalAssignmentContext | null;
 }
 export enum CompletedApprovalIdentityTypeEnum {
     Human = 'HUMAN',

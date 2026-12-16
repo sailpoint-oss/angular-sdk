@@ -30,6 +30,8 @@ import { CreateCommonAccessV1429Response } from '../model/createCommonAccessV142
 import { ErrorResponseDto } from '../model/errorResponseDto';
 // @ts-ignore
 import { GetCommonAccessV1401Response } from '../model/getCommonAccessV1401Response';
+// @ts-ignore
+import { IAIErrorResponseDto } from '../model/iAIErrorResponseDto';
 
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -52,7 +54,7 @@ export interface GetCommonAccessV1RequestParams {
     count?: boolean;
     /** Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **status**: *eq, sw*  **reviewedByUser** *eq*  **access.id**: *eq, sw*  **access.type**: *eq*  **access.name**: *sw, eq*  **access.description**: *sw, eq* */
     filters?: string;
-    /** Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status**  By default the common access items are sorted by name, ascending. */
+    /** Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status, modified**  By default the common access items are sorted by name, ascending. */
     sorters?: string;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
@@ -60,7 +62,7 @@ export interface GetCommonAccessV1RequestParams {
 
 export interface UpdateCommonAccessStatusInBulkV1RequestParams {
     /** Confirm or deny in bulk the common access ids that are (or aren\&#39;t) common access */
-    commonAccessIDStatus: Array<CommonAccessIDStatus>;
+    commonAccessIDStatus: CommonAccessIDStatus;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }
@@ -224,9 +226,9 @@ export class IAICommonAccessService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public updateCommonAccessStatusInBulkV1(requestParameters: UpdateCommonAccessStatusInBulkV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public updateCommonAccessStatusInBulkV1(requestParameters: UpdateCommonAccessStatusInBulkV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public updateCommonAccessStatusInBulkV1(requestParameters: UpdateCommonAccessStatusInBulkV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public updateCommonAccessStatusInBulkV1(requestParameters: UpdateCommonAccessStatusInBulkV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public updateCommonAccessStatusInBulkV1(requestParameters: UpdateCommonAccessStatusInBulkV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public updateCommonAccessStatusInBulkV1(requestParameters: UpdateCommonAccessStatusInBulkV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public updateCommonAccessStatusInBulkV1(requestParameters: UpdateCommonAccessStatusInBulkV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const commonAccessIDStatus = requestParameters?.commonAccessIDStatus;
         if (commonAccessIDStatus === null || commonAccessIDStatus === undefined) {
@@ -272,7 +274,7 @@ export class IAICommonAccessService extends BaseService {
         }
 
         let localVarPath = `/common-access/v1/update-status`;
-        return this.httpClient.request<object>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: commonAccessIDStatus,

@@ -176,9 +176,9 @@ export class ApprovalsService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public approveApprovalInBulkV1(requestParameters: ApproveApprovalInBulkV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public approveApprovalInBulkV1(requestParameters: ApproveApprovalInBulkV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public approveApprovalInBulkV1(requestParameters: ApproveApprovalInBulkV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public approveApprovalInBulkV1(requestParameters: ApproveApprovalInBulkV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public approveApprovalInBulkV1(requestParameters: ApproveApprovalInBulkV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public approveApprovalInBulkV1(requestParameters: ApproveApprovalInBulkV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public approveApprovalInBulkV1(requestParameters: ApproveApprovalInBulkV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const bulkApproveRequestDTO = requestParameters?.bulkApproveRequestDTO;
         if (bulkApproveRequestDTO === null || bulkApproveRequestDTO === undefined) {
@@ -220,7 +220,7 @@ export class ApprovalsService extends BaseService {
         }
 
         let localVarPath = `/generic-approvals/v1/bulk-approve`;
-        return this.httpClient.request<object>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: bulkApproveRequestDTO,
@@ -376,9 +376,9 @@ export class ApprovalsService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public cancelApprovalV1(requestParameters: CancelApprovalV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public cancelApprovalV1(requestParameters: CancelApprovalV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public cancelApprovalV1(requestParameters: CancelApprovalV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public cancelApprovalV1(requestParameters: CancelApprovalV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public cancelApprovalV1(requestParameters: CancelApprovalV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public cancelApprovalV1(requestParameters: CancelApprovalV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public cancelApprovalV1(requestParameters: CancelApprovalV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const bulkCancelRequestDTO = requestParameters?.bulkCancelRequestDTO;
         if (bulkCancelRequestDTO === null || bulkCancelRequestDTO === undefined) {
@@ -420,7 +420,7 @@ export class ApprovalsService extends BaseService {
         }
 
         let localVarPath = `/generic-approvals/v1/bulk-cancel`;
-        return this.httpClient.request<object>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: bulkCancelRequestDTO,
@@ -703,9 +703,9 @@ export class ApprovalsService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public moveApprovalV1(requestParameters: MoveApprovalV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public moveApprovalV1(requestParameters: MoveApprovalV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public moveApprovalV1(requestParameters: MoveApprovalV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public moveApprovalV1(requestParameters: MoveApprovalV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public moveApprovalV1(requestParameters: MoveApprovalV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public moveApprovalV1(requestParameters: MoveApprovalV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public moveApprovalV1(requestParameters: MoveApprovalV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const bulkReassignRequestDTO = requestParameters?.bulkReassignRequestDTO;
         if (bulkReassignRequestDTO === null || bulkReassignRequestDTO === undefined) {
@@ -747,7 +747,7 @@ export class ApprovalsService extends BaseService {
         }
 
         let localVarPath = `/generic-approvals/v1/bulk-reassign`;
-        return this.httpClient.request<object>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: bulkReassignRequestDTO,
@@ -841,9 +841,9 @@ export class ApprovalsService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public rejectApprovalInBulkV1(requestParameters: RejectApprovalInBulkV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public rejectApprovalInBulkV1(requestParameters: RejectApprovalInBulkV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public rejectApprovalInBulkV1(requestParameters: RejectApprovalInBulkV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public rejectApprovalInBulkV1(requestParameters: RejectApprovalInBulkV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public rejectApprovalInBulkV1(requestParameters: RejectApprovalInBulkV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public rejectApprovalInBulkV1(requestParameters: RejectApprovalInBulkV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public rejectApprovalInBulkV1(requestParameters: RejectApprovalInBulkV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const bulkRejectRequestDTO = requestParameters?.bulkRejectRequestDTO;
         if (bulkRejectRequestDTO === null || bulkRejectRequestDTO === undefined) {
@@ -885,7 +885,7 @@ export class ApprovalsService extends BaseService {
         }
 
         let localVarPath = `/generic-approvals/v1/bulk-reject`;
-        return this.httpClient.request<object>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: bulkRejectRequestDTO,

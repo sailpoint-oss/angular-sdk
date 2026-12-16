@@ -14,7 +14,6 @@ ErrorMessageDto.md
 ErrorResponseDto.md
 GetObjectMappingsV1401Response.md
 GetObjectMappingsV1429Response.md
-JsonPatch.md
 JsonPatchOperation.md
 JsonPatchOperationValue.md
 ListDeploysV1200Response.md
@@ -56,7 +55,6 @@ model/errorMessageDto.ts
 model/errorResponseDto.ts
 model/getObjectMappingsV1401Response.ts
 model/getObjectMappingsV1429Response.ts
-model/jsonPatch.ts
 model/jsonPatchOperation.ts
 model/jsonPatchOperationValue.ts
 model/listDeploysV1200Response.ts

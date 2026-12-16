@@ -25,11 +25,13 @@ import { ErrorResponseDto } from '../model/errorResponseDto';
 // @ts-ignore
 import { HierarchicalRightSet } from '../model/hierarchicalRightSet';
 // @ts-ignore
-import { JsonPatch } from '../model/jsonPatch';
+import { JsonPatchOperation } from '../model/jsonPatchOperation';
 // @ts-ignore
 import { ListUserLevelsV1401Response } from '../model/listUserLevelsV1401Response';
 // @ts-ignore
 import { ListUserLevelsV1429Response } from '../model/listUserLevelsV1429Response';
+// @ts-ignore
+import { PublishCustomUserLevelV1404Response } from '../model/publishCustomUserLevelV1404Response';
 // @ts-ignore
 import { UserLevelPublishSummary } from '../model/userLevelPublishSummary';
 // @ts-ignore
@@ -125,7 +127,7 @@ export interface UpdateUserLevelV1RequestParams {
     /** The unique identifier of the user level. */
     id: string;
     /** JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case.  */
-    jsonPatch: JsonPatch;
+    jsonPatchOperation: Array<JsonPatchOperation>;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }
@@ -687,9 +689,9 @@ export class CustomUserLevelsService extends BaseService {
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling updateUserLevelV1.');
         }
-        const jsonPatch = requestParameters?.jsonPatch;
-        if (jsonPatch === null || jsonPatch === undefined) {
-            throw new Error('Required parameter jsonPatch was null or undefined when calling updateUserLevelV1.');
+        const jsonPatchOperation = requestParameters?.jsonPatchOperation;
+        if (jsonPatchOperation === null || jsonPatchOperation === undefined) {
+            throw new Error('Required parameter jsonPatchOperation was null or undefined when calling updateUserLevelV1.');
         }
         const xSailPointExperimental = requestParameters?.xSailPointExperimental;
 
@@ -734,7 +736,7 @@ export class CustomUserLevelsService extends BaseService {
         return this.httpClient.request<UserLevelSummaryDTO>('patch', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
-                body: jsonPatch,
+                body: jsonPatchOperation,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,

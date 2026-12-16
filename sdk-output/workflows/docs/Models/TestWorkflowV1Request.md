@@ -21,5 +21,6 @@ import { TestWorkflowV1Request } from '@sailpoint/angular-sdk/workflows';
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**input** | `object` | The test input for the workflow. | [default to undefined]
+**input** | **(optional)** `object` | The test input for the workflow. It should resemble the payload that the trigger sends. It is optional; without it, the workflow runs with no trigger input. | [default to undefined]
+**options** | **(optional)** `TestWorkflowV1RequestOptions` |  | [default to undefined]
 

@@ -1,6 +1,6 @@
 {
   "name": "@sailpoint/angular-sdk",
-  "version": "0.0.69",
+  "version": "0.0.70",
   "description": "Official Angular library for using the SailPoint API",
   "author": "SailPoint Developer Relations",
   "repository": {

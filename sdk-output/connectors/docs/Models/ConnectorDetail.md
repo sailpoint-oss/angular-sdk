@@ -38,4 +38,12 @@ Name | Type | Description | Notes
 **translationProperties** | **(optional)**  | A map containing translation attributes by loacale key | [default to undefined]
 **connectorMetadata** | **(optional)**  | A map containing metadata pertinent to the UI to be used | [default to undefined]
 **status** | **(optional)** `string` | The connector status | [default to undefined]
+**licenses** | **(optional)** `Array<{ [key: string]: string; }>` | License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`). | [default to undefined]
+**privilegeCriteria** | **(optional)** `Array<ConnectorDetailPrivilegeCriteriaInner>` | Recommended criteria that mark entitlements or roles of this connector as privileged. Null when the connector defines none. | [default to undefined]
+**machineClassificationCriteria** | **(optional)**  | Criteria (a tree of filter operations) used to classify accounts of this connector as machine accounts. Null when the connector defines none. | [default to undefined]
+**featureDependentSchemaAttributes** | **(optional)** `string` | A JSON document, as a string, that lists schema attributes that are added when a connector feature is turned on. Null when the connector defines none. | [default to undefined]
+**accountCorrelationConfig** | **(optional)** `string` | The default account correlation configuration of the connector, as a JSON string. Null when the connector defines none. | [default to undefined]
+**expressSetupConfig** | **(optional)**  | The configuration of the express source setup form of the connector. Null when the connector has no express setup. | [default to undefined]
+**datasets** | **(optional)** `Array<ConnectorDetailDatasetsInner>` | The datasets from the sp-connect connector specification, when present. Always null for connectors that are not sp-connect connectors. | [default to undefined]
+**resources** | **(optional)** `Array<{ [key: string]: any; }>` | The resources from the sp-connect connector specification, when present. Null for most connectors. | [default to undefined]
 

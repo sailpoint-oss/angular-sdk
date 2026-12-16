@@ -7,7 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { ApprovalConfig } from './approvalConfig';
+import { AccountDeleteConfigDtoApprovalConfig } from './accountDeleteConfigDtoApprovalConfig';
 
 
 /**
@@ -18,6 +18,6 @@ export interface AccountDeleteConfigDto {
      * Specifies if an account deletion request requires approval.
      */
     approvalRequired?: boolean;
-    approvalConfig?: ApprovalConfig;
+    approvalConfig?: AccountDeleteConfigDtoApprovalConfig | null;
 }
 

@@ -34,7 +34,7 @@ Name | Type | Description | Notes
 **name** | **(optional)** `string` | ManagedClient name | [default to 'VA-$clientId']
 **sinceLastSeen** | **(optional)** `string` | Milliseconds since the ManagedClient has polled the server | [readonly] [default to undefined]
 **status** | **(optional)** `string` | Status of the ManagedClient | [readonly] [default to undefined]
-**type** | `string` | Type of the ManagedClient (VA, CCG) | [default to undefined]
+**type** | `string` | Type of the ManagedClient (VA, CCG). Null when the client was created without a type. | [default to undefined]
 **clusterType** | **(optional)** `string` | Cluster Type of the ManagedClient | [readonly] [default to undefined]
 **vaDownloadUrl** | **(optional)** `string` | ManagedClient VA download URL | [readonly] [default to undefined]
 **vaVersion** | **(optional)** `string` | Version that the ManagedClient\'s VA is running | [readonly] [default to undefined]
@@ -42,4 +42,8 @@ Name | Type | Description | Notes
 **createdAt** | **(optional)** `string` | The date/time this ManagedClient was created | [default to undefined]
 **updatedAt** | **(optional)** `string` | The date/time this ManagedClient was last updated | [default to undefined]
 **provisionStatus** | **(optional)** `string` | The provisioning status of the ManagedClient | [readonly] [default to undefined]
+**healthIndicators** | **(optional)**  | Health indicators reported by the Managed Client, grouped by category (for example `container`, `memory` or `cpu`). Null when the client has reported no health indicators. | [readonly] [default to undefined]
+**consolidatedHealthIndicatorsStatus** | **(optional)** `string` | The consolidated status of all health indicators of the Managed Client. Null when there are no health indicators. | [readonly] [default to undefined]
+**cpos** | **(optional)** `boolean` | Indicates whether the Managed Client runs CPOS (the containerized platform). | [readonly] [default to false]
+**deployedProcesses** | **(optional)** `Array<DeployedProcess>` | The processes deployed on the Managed Client. Null when the client has reported none. | [readonly] [default to undefined]
 

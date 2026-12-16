@@ -8,12 +8,12 @@
  * Do not edit the class manually.
  */
 import { FormDefinitionResponse } from './formDefinitionResponse';
-import { ExportFormDefinitionsByTenantV1200ResponseInnerSelf } from './exportFormDefinitionsByTenantV1200ResponseInnerSelf';
+import { FormDefinitionSelfImportExportDto } from './formDefinitionSelfImportExportDto';
 
 
 export interface ExportFormDefinitionsByTenantV1200ResponseInner { 
     object?: FormDefinitionResponse;
-    self?: ExportFormDefinitionsByTenantV1200ResponseInnerSelf;
+    self?: FormDefinitionSelfImportExportDto;
     version?: number;
 }
 

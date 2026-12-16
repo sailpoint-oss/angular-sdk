@@ -7,12 +7,31 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { EntitlementRevocationRequestConfig } from './entitlementRevocationRequestConfig';
-import { EntitlementAccessRequestConfig } from './entitlementAccessRequestConfig';
 
 
+/**
+ * Tenant-wide defaults for entitlement access requests and revocation requests.
+ */
 export interface EntitlementRequestConfig { 
-    accessRequestConfig?: EntitlementAccessRequestConfig;
-    revocationRequestConfig?: EntitlementRevocationRequestConfig;
+    /**
+     * If this is true, users can request entitlements.
+     */
+    allowEntitlementRequest?: boolean;
+    /**
+     * If this is true, the requester must add a comment when requesting an entitlement.
+     */
+    requestCommentsRequired?: boolean;
+    /**
+     * If this is true, the reviewer must add a comment when denying an entitlement request.
+     */
+    deniedCommentsRequired?: boolean;
+    /**
+     * Comma-separated list of approval steps for entitlement grant requests, in order. Valid values are `sourceOwner`, `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.
+     */
+    grantRequestApprovalSchemes?: string | null;
+    /**
+     * Comma-separated list of approval steps for entitlement revocation requests, in order. Valid values are `sourceOwner`, `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.
+     */
+    revokeRequestApprovalSchemes?: string | null;
 }
 

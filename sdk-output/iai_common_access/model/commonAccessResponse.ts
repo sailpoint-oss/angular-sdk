@@ -20,7 +20,6 @@ export interface CommonAccessResponse {
      * CONFIRMED or DENIED
      */
     status?: string;
-    commonAccessType?: string;
     readonly lastUpdated?: string;
     /**
      * true if user has confirmed or denied status

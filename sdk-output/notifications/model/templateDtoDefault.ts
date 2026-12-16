@@ -60,6 +60,10 @@ export interface TemplateDtoDefault {
     description?: string | null;
     slackTemplate?: TemplateSlack | null;
     teamsTemplate?: TemplateTeams | null;
+    /**
+     * The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version.
+     */
+    inboxTemplate?: { [key: string]: any; } | null;
 }
 export enum TemplateDtoDefaultMediumEnum {
     Email = 'EMAIL',

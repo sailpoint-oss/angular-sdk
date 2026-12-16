@@ -29,5 +29,5 @@ Name | Type | Description | Notes
 **recipients** | **(optional)** `Array<SodRecipient>` |  | [default to undefined]
 **emailEmptyResults** | **(optional)** `boolean` | Indicates if empty results need to be emailed | [default to false]
 **creatorId** | **(optional)** `string` | Policy\'s creator ID | [readonly] [default to undefined]
-**modifierId** | **(optional)** `string` | Policy\'s modifier ID | [readonly] [default to undefined]
+**modifierId** | **(optional)** `string` | ID of the identity that last changed the schedule. It is null when the schedule was never changed. | [readonly] [default to undefined]
 

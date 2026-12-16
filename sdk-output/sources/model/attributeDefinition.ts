@@ -23,9 +23,9 @@ export interface AttributeDefinition {
     type?: AttributeDefinitionType;
     schema?: AttributeDefinitionSchema | null;
     /**
-     * A human-readable description of the attribute.
+     * A human-readable description of the attribute. This is null when the attribute has no description.
      */
-    description?: string;
+    description?: string | null;
     /**
      * Flag indicating whether or not the attribute is multi-valued.
      */
@@ -38,6 +38,10 @@ export interface AttributeDefinition {
      * Flag indicating whether or not the attribute represents a group. This can only be `true` if `isEntitlement` is also `true` **and** there is a schema defined for the attribute.. 
      */
     isGroup?: boolean;
+    /**
+     * Flag indicating whether or not the attribute is a managed attribute (its values are kept as entitlements).
+     */
+    isManaged?: boolean;
 }
 
 

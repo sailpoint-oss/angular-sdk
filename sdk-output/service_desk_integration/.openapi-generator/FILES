@@ -1,7 +1,6 @@
 .gitignore
 .openapi-generator-ignore
 ArrayInner.md
-BaseCommonDto.md
 BeforeProvisioningRuleDto.md
 ErrorMessageDto.md
 ErrorResponseDto.md
@@ -33,7 +32,6 @@ encoder.ts
 git_push.sh
 index.ts
 model/arrayInner.ts
-model/baseCommonDto.ts
 model/beforeProvisioningRuleDto.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts

@@ -395,7 +395,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<void>` (empty response body)
+`Observable<TaggedObject>`
 
 ### HTTP request headers
 
@@ -442,7 +442,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<Array<BulkTaggedObjectResponse>>`
+`Observable<Array<TaggedObject>>`
 
 ### HTTP request headers
 

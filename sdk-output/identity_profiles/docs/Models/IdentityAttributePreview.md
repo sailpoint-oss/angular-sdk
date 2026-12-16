@@ -22,7 +22,7 @@ import { IdentityAttributePreview } from '@sailpoint/angular-sdk/identity_profil
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **(optional)** `string` | Name of the attribute that is being previewed. | [default to undefined]
-**value** | **(optional)** `string` | Value that was derived during the preview. | [default to undefined]
-**previousValue** | **(optional)** `string` | The value of the attribute before the preview. | [default to undefined]
-**errorMessages** | **(optional)** `Array<ErrorMessageDto>` | List of error messages | [default to undefined]
+**value** | **(optional)** `IdentityAttributePreviewValue` |  | [default to undefined]
+**previousValue** | **(optional)** `IdentityAttributePreviewPreviousValue` |  | [default to undefined]
+**errorMessages** | **(optional)** `Array<ErrorMessageDto>` | A list of errors that may have been encountered. Null when there were no errors. | [default to undefined]
 

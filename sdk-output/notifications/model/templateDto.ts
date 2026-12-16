@@ -72,6 +72,10 @@ export interface TemplateDto {
     modified?: string;
     slackTemplate?: TemplateDtoSlackTemplate;
     teamsTemplate?: TemplateDtoTeamsTemplate;
+    /**
+     * The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version.
+     */
+    inboxTemplate?: { [key: string]: any; } | null;
 }
 export enum TemplateDtoMediumEnum {
     Email = 'EMAIL',

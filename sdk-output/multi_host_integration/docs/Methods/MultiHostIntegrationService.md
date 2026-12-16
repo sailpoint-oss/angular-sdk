@@ -709,7 +709,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<void>` (empty response body)
+`Observable<MultiHostIntegrations>`
 
 ### HTTP request headers
 

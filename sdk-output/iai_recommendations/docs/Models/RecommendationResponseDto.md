@@ -21,5 +21,5 @@ import { RecommendationResponseDto } from '@sailpoint/angular-sdk/iai_recommenda
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**response** | **(optional)** `Array<RecommendationResponse>` |  | [default to undefined]
+**responses** | **(optional)** `Array<RecommendationResponse>` | The recommendations, one for each item of the request. | [default to undefined]
 

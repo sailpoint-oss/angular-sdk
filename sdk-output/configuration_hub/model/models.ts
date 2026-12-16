@@ -10,7 +10,6 @@ export * from './errorMessageDto';
 export * from './errorResponseDto';
 export * from './getObjectMappingsV1401Response';
 export * from './getObjectMappingsV1429Response';
-export * from './jsonPatch';
 export * from './jsonPatchOperation';
 export * from './jsonPatchOperationValue';
 export * from './listDeploysV1200Response';

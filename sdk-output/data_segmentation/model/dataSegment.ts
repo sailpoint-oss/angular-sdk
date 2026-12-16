@@ -52,6 +52,10 @@ export interface DataSegment {
      * This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified to until published
      */
     published?: boolean;
+    /**
+     * Indicates whether the segment also exists in the other state: for a published segment, whether an unpublished draft exists, and for an unpublished segment, whether a published copy exists. Can be `null`, for example in the response of a create request.
+     */
+    hasCounterpart?: boolean | null;
 }
 
 

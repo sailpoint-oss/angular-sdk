@@ -27,6 +27,10 @@ export interface SpConfigObject {
      */
     signatureRequired?: boolean;
     /**
+     * Indicates whether internal import is allowed for this object type.
+     */
+    internalImportAllowed?: boolean;
+    /**
      * Indicates whether this object type must be always be resolved by ID.
      */
     alwaysResolveById?: boolean;

@@ -23,7 +23,7 @@ import { GetSIMIntegrationV1401Response } from '../model/getSIMIntegrationV1401R
 // @ts-ignore
 import { GetSIMIntegrationV1429Response } from '../model/getSIMIntegrationV1429Response';
 // @ts-ignore
-import { JsonPatch } from '../model/jsonPatch';
+import { JsonPatchOperation } from '../model/jsonPatchOperation';
 // @ts-ignore
 import { ServiceDeskIntegrationDto } from '../model/serviceDeskIntegrationDto';
 // @ts-ignore
@@ -65,7 +65,7 @@ export interface PatchBeforeProvisioningRuleV1RequestParams {
     /** SIM integration id */
     id: string;
     /** The JsonPatch object that describes the changes of SIM beforeProvisioningRule. */
-    jsonPatch: JsonPatch;
+    jsonPatchOperation: Array<JsonPatchOperation>;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }
@@ -74,7 +74,7 @@ export interface PatchSIMAttributesV1RequestParams {
     /** SIM integration id */
     id: string;
     /** The JsonPatch object that describes the changes of SIM */
-    jsonPatch: JsonPatch;
+    jsonPatchOperation: Array<JsonPatchOperation>;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }
@@ -355,9 +355,9 @@ export class SIMIntegrationsService extends BaseService {
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling patchBeforeProvisioningRuleV1.');
         }
-        const jsonPatch = requestParameters?.jsonPatch;
-        if (jsonPatch === null || jsonPatch === undefined) {
-            throw new Error('Required parameter jsonPatch was null or undefined when calling patchBeforeProvisioningRuleV1.');
+        const jsonPatchOperation = requestParameters?.jsonPatchOperation;
+        if (jsonPatchOperation === null || jsonPatchOperation === undefined) {
+            throw new Error('Required parameter jsonPatchOperation was null or undefined when calling patchBeforeProvisioningRuleV1.');
         }
         const xSailPointExperimental = requestParameters?.xSailPointExperimental;
 
@@ -402,7 +402,7 @@ export class SIMIntegrationsService extends BaseService {
         return this.httpClient.request<ServiceDeskIntegrationDto>('patch', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
-                body: jsonPatch,
+                body: jsonPatchOperation,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,
@@ -428,9 +428,9 @@ export class SIMIntegrationsService extends BaseService {
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling patchSIMAttributesV1.');
         }
-        const jsonPatch = requestParameters?.jsonPatch;
-        if (jsonPatch === null || jsonPatch === undefined) {
-            throw new Error('Required parameter jsonPatch was null or undefined when calling patchSIMAttributesV1.');
+        const jsonPatchOperation = requestParameters?.jsonPatchOperation;
+        if (jsonPatchOperation === null || jsonPatchOperation === undefined) {
+            throw new Error('Required parameter jsonPatchOperation was null or undefined when calling patchSIMAttributesV1.');
         }
         const xSailPointExperimental = requestParameters?.xSailPointExperimental;
 
@@ -475,7 +475,7 @@ export class SIMIntegrationsService extends BaseService {
         return this.httpClient.request<ServiceDeskIntegrationDto>('patch', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
-                body: jsonPatch,
+                body: jsonPatchOperation,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,

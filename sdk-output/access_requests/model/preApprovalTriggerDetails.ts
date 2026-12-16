@@ -25,6 +25,10 @@ export interface PreApprovalTriggerDetails {
      * The decision of the pre-approval trigger
      */
     decision?: PreApprovalTriggerDetailsDecisionEnum;
+    /**
+     * When the pre-approval decision was made.
+     */
+    date?: string | null;
 }
 export enum PreApprovalTriggerDetailsDecisionEnum {
     Approved = 'APPROVED',

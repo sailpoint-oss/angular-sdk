@@ -31,7 +31,8 @@ Name | Type | Description | Notes
 **reviewData** | **(optional)** `ReviewData` |  | [default to undefined]
 **certificationSubjectSummary** | **(optional)** `CertificationSubjectSummary` |  | [default to undefined]
 **actor** | **(optional)** `IdentityReference` |  | [default to undefined]
-**accountName** | **(optional)** `string` | The name of the account to which this access profile belongs | [default to undefined]
-**sourceName** | **(optional)** `string` | The name of the source for which this access profile belongs | [default to undefined]
+**accountName** | **(optional)** `string` | The name of the account to which this access profile belongs. It can be null. | [default to undefined]
+**sourceName** | **(optional)** `string` | The name of the source for which this access profile belongs. It can be null. | [default to undefined]
 **reauthRequired** | **(optional)** `boolean` | Indicates whether the review item requires a reauthentication for the approver | [default to false]
+**effectivePrivilege** | **(optional)** `string` | The effective privilege level of the access being reviewed. Possible values are HIGH, MEDIUM, LOW and NONE. Replaces the deprecated `privileged` flag of the reviewed access. Null when the privilege level is not known. | [default to undefined]
 

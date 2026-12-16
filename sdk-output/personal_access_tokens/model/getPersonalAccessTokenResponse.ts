@@ -16,9 +16,9 @@ export interface GetPersonalAccessTokenResponse {
      */
     id: string;
     /**
-     * The name of the personal access token. Cannot be the same as other personal access tokens owned by a user.
+     * The name of the personal access token. Cannot be the same as other personal access tokens owned by a user. Null for old tokens that were created without a name.
      */
-    name: string;
+    name: string | null;
     /**
      * Scopes of the personal  access token.
      */
@@ -48,5 +48,13 @@ export interface GetPersonalAccessTokenResponse {
      * Indicates that the user who created or updated this Personal Access Token is aware of and acknowledges the security implications of creating a token that will never expire. When `true`, this flag confirms that the user understood the security risks associated with non-expiring tokens at the time of creation or update. **Security Awareness:** This field serves as a record that the user acknowledged: * Tokens that never expire pose a greater security risk if compromised * Non-expiring tokens should be used only when necessary and with appropriate security measures * Regular rotation and monitoring of non-expiring tokens is recommended **Behavior:** * When `true`: Indicates that the user acknowledged they were creating a token that will never expire. When `expirationDate` is `null`, the token will never expire. * When `false`: The token follows normal expiration rules based on the `expirationDate` field and `accessTokenValiditySeconds` setting.
      */
     userAwareTokenNeverExpires?: boolean;
+    /**
+     * ID of the vendor integration that the personal access token belongs to. Null when the token does not belong to a vendor integration.
+     */
+    integrationId?: string | null;
+    /**
+     * Indicates whether notifications are sent about this personal access token, for example before it expires.
+     */
+    sendNotifications?: boolean;
 }
 

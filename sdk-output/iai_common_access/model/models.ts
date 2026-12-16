@@ -9,4 +9,5 @@ export * from './createCommonAccessV1429Response';
 export * from './errorMessageDto';
 export * from './errorResponseDto';
 export * from './getCommonAccessV1401Response';
+export * from './iAIErrorResponseDto';
 export * from './localeOrigin';

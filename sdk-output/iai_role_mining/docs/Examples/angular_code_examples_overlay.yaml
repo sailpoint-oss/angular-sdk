@@ -199,7 +199,7 @@
 
           getAllPotentialRoleSummariesV1(): void {
             const sorters: string = 'createdDate'; // string
-            const filters: string = '(createdByName co "int") and (createdById sw "2c9180907") and (type eq "COMMON") and ((name co "entt") or (saved eq true))'; // string
+            const filters: string = '(createdBy co "int") and (createdById sw "2c9180907") and (type eq "COMMON") and ((name co "entt") or (saved eq true))'; // string
             const offset: number = 0; // number
             const limit: number = 250; // number
             const count: boolean = true; // boolean
@@ -319,7 +319,7 @@
             });
           }
         }
-- path: /role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/applications
+- path: /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/applications
   method: get
   xCodeSample:
     - lang: Angular
@@ -346,7 +346,7 @@
             });
           }
         }
-- path: /role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/entitlements
+- path: /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/entitlements
   method: get
   xCodeSample:
     - lang: Angular
@@ -416,7 +416,7 @@
           getPotentialRoleSummariesV1(): void {
             const sessionId: string = '8c190e67-87aa-4ed9-a90b-d9d5344523fb'; // string
             const sorters: string = 'createdDate'; // string
-            const filters: string = '(createdByName co "int")and (createdById sw "2c9180907")and (type eq "COMMON")and ((name co "entt")or (saved eq true))'; // string
+            const filters: string = '(quality ge 50) and (freshness ge 70)'; // string
             const offset: number = 0; // number
             const limit: number = 250; // number
             const count: boolean = true; // boolean
@@ -611,7 +611,6 @@
           private readonly api = inject(IAIRoleMiningService);
 
           patchPotentialRoleV1(): void {
-            const sessionId: string = '8c190e67-87aa-4ed9-a90b-d9d5344523fb'; // string
             const potentialRoleId: string = '8c190e67-87aa-4ed9-a90b-d9d5344523fb'; // string
             const jsonPatchOperationRoleMining: Array<JsonPatchOperationRoleMining> = {
               "op" : "replace",
@@ -619,7 +618,7 @@
               "value" : "New description"
             }; // Array<JsonPatchOperationRoleMining>
             const xSailPointExperimental: string = 'true'; // string
-            this.api.patchPotentialRoleV1({ sessionId: sessionId, potentialRoleId: potentialRoleId, jsonPatchOperationRoleMining: jsonPatchOperationRoleMining }).subscribe({
+            this.api.patchPotentialRoleV1({ potentialRoleId: potentialRoleId, jsonPatchOperationRoleMining: jsonPatchOperationRoleMining }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
             });

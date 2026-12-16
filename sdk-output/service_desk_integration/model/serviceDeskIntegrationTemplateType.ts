@@ -25,5 +25,13 @@ export interface ServiceDeskIntegrationTemplateType {
      * This is the scriptName attribute value for the type.
      */
     scriptName: string;
+    /**
+     * Licenses that the tenant needs to use this type. Each item maps a license category to a license name. An empty list means that no license is needed.
+     */
+    licenses?: Array<{ [key: string]: string; }>;
+    /**
+     * Metadata of the connector that implements this type.
+     */
+    connectorMetadata?: { [key: string]: string; };
 }
 

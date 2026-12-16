@@ -45,7 +45,7 @@ export interface ReviewableEntitlementAccount {
      * When the account was last modified
      */
     modified?: string | null;
-    activityInsights?: ActivityInsights;
+    activityInsights?: ActivityInsights | null;
     /**
      * Information about the account
      */

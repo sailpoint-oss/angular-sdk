@@ -7,8 +7,10 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { OrgConfigSegmentationScopesInner } from './orgConfigSegmentationScopesInner';
 import { IdnSourceToArmSystem } from './idnSourceToArmSystem';
 import { ReportConfigDTO } from './reportConfigDTO';
+import { OrgConfigRequestableAccessDefaultFilterConfig } from './orgConfigRequestableAccessDefaultFilterConfig';
 
 
 /**
@@ -51,6 +53,51 @@ export interface OrgConfig {
      * Flag to determine whether IAI Certification Recommendations are enabled for the current org
      */
     iaiEnableCertificationRecommendations?: boolean;
+    /**
+     * Flag to determine whether IAI Access Request Recommendations are enabled for the current org.
+     */
+    iaiEnableAccessRequestRecommendations?: boolean;
+    /**
+     * Flag to determine whether segmentation is enabled for the current org.
+     */
+    segmentationEnabled?: boolean;
+    /**
+     * The object types that segmentation can apply to, and whether segmentation is enabled for each type.
+     */
+    segmentationScopes?: Array<OrgConfigSegmentationScopesInner>;
+    /**
+     * Flag to determine whether Harbor Pilot is enabled for the current org.
+     */
+    harborPilotEnabled?: boolean;
+    /**
+     * Flag to determine whether natural language search is enabled for the current org.
+     */
+    naturalLanguageSearchEnabled?: boolean;
+    /**
+     * Flag to determine whether entitlement stickiness is disabled for the current org.
+     */
+    entitlementStickinessDisabled?: boolean;
+    /**
+     * Flag to determine whether users who are not org admins can manage Identity Security Cloud entitlements.
+     */
+    nonOrgAdminsCanManageIscEntitlements?: boolean;
+    /**
+     * Flag to determine whether machine account discovery is enabled for the current org.
+     */
+    machineAccountDiscoveryEnabled?: boolean;
+    /**
+     * Flag to determine whether SAF is activated for the current org.
+     */
+    safActivated?: boolean;
+    requestableAccessDefaultFilterConfig?: OrgConfigRequestableAccessDefaultFilterConfig;
+    /**
+     * Flag to determine whether a revoke access request also removes direct entitlement assignments.
+     */
+    revokeRequestRemovesDirectEntitlementAssignments?: boolean;
+    /**
+     * Flag to determine whether a certification revocation also removes direct entitlement assignments.
+     */
+    certificationRevokeRemovesDirectEntitlementAssignments?: boolean;
     /**
      * Org opt-in flag that enables AI Agent delete-at-source lifecycle requests for the current org.
      */

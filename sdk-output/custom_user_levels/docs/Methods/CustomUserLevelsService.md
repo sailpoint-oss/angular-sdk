@@ -480,7 +480,7 @@ The service takes one object that holds every parameter. Its type is `UpdateUser
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **id** | `string` | The unique identifier of the user level. |  [default to undefined]
-**jsonPatch** | `JsonPatch` | JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case.  | 
+**jsonPatchOperation** | `Array<JsonPatchOperation>` | JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case.  | 
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
 ### Return type
@@ -497,7 +497,7 @@ Name | Type | Description  | Notes
 ```typescript
 import { Component, inject } from '@angular/core';
 import { CustomUserLevelsService } from '@sailpoint/angular-sdk/custom_user_levels';
-import { JsonPatch } from '@sailpoint/angular-sdk/custom_user_levels';
+import { JsonPatchOperation } from '@sailpoint/angular-sdk/custom_user_levels';
 
 @Component({ selector: 'app-example', template: '' })
 export class ExampleComponent {
@@ -505,9 +505,9 @@ export class ExampleComponent {
 
   updateUserLevelV1(): void {
     const id: string = ; // The unique identifier of the user level.
-    const jsonPatch: JsonPatch = ; // JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case. 
+    const jsonPatchOperation: Array<JsonPatchOperation> = ; // JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case. 
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
-    this.api.updateUserLevelV1({ id: id, jsonPatch: jsonPatch }).subscribe({
+    this.api.updateUserLevelV1({ id: id, jsonPatchOperation: jsonPatchOperation }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
     });

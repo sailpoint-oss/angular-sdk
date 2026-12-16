@@ -83,7 +83,7 @@ The service takes one object that holds every parameter. Its type is `PatchTenan
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-**jsonPatchOperation** | `JsonPatchOperation` |  | 
+**jsonPatchOperation** | `Array<JsonPatchOperation>` |  | 
 
 ### Return type
 
@@ -106,7 +106,7 @@ export class ExampleComponent {
   private readonly api = inject(TenantContextService);
 
   patchTenantContextV1(): void {
-    const jsonPatchOperation: JsonPatchOperation = ; // 
+    const jsonPatchOperation: Array<JsonPatchOperation> = ; // 
     this.api.patchTenantContextV1({ jsonPatchOperation: jsonPatchOperation }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),

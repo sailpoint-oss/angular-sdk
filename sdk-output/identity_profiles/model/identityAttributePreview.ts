@@ -7,7 +7,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { IdentityAttributePreviewPreviousValue } from './identityAttributePreviewPreviousValue';
 import { ErrorMessageDto } from './errorMessageDto';
+import { IdentityAttributePreviewValue } from './identityAttributePreviewValue';
 
 
 export interface IdentityAttributePreview { 
@@ -15,17 +17,11 @@ export interface IdentityAttributePreview {
      * Name of the attribute that is being previewed.
      */
     name?: string;
+    value?: IdentityAttributePreviewValue | null;
+    previousValue?: IdentityAttributePreviewPreviousValue | null;
     /**
-     * Value that was derived during the preview.
+     * A list of errors that may have been encountered. Null when there were no errors.
      */
-    value?: string;
-    /**
-     * The value of the attribute before the preview.
-     */
-    previousValue?: string;
-    /**
-     * List of error messages
-     */
-    errorMessages?: Array<ErrorMessageDto>;
+    errorMessages?: Array<ErrorMessageDto> | null;
 }
 

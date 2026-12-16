@@ -12,7 +12,7 @@ import { PluginSlot } from './pluginSlot';
 
 export interface CreateUIPluginRequest { 
     /**
-     * Human-readable deterministic alias unique per tenant. Letters, numbers, dashes only; no leading/trailing/consecutive dashes. Normalized to lowercase on write.
+     * Human-readable deterministic alias unique per tenant. Lowercase letters, numbers and dashes only; no leading/trailing/consecutive dashes. The service rejects uppercase letters with 400.
      */
     alias: string;
     /**

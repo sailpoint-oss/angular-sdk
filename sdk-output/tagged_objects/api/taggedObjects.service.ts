@@ -21,8 +21,6 @@ import { BulkAddTaggedObject } from '../model/bulkAddTaggedObject';
 // @ts-ignore
 import { BulkRemoveTaggedObject } from '../model/bulkRemoveTaggedObject';
 // @ts-ignore
-import { BulkTaggedObjectResponse } from '../model/bulkTaggedObjectResponse';
-// @ts-ignore
 import { ErrorResponseDto } from '../model/errorResponseDto';
 // @ts-ignore
 import { ListTaggedObjectsV1401Response } from '../model/listTaggedObjectsV1401Response';
@@ -506,9 +504,9 @@ export class TaggedObjectsService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public setTagToObjectV1(requestParameters: SetTagToObjectV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
-    public setTagToObjectV1(requestParameters: SetTagToObjectV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
-    public setTagToObjectV1(requestParameters: SetTagToObjectV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
+    public setTagToObjectV1(requestParameters: SetTagToObjectV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<TaggedObject>;
+    public setTagToObjectV1(requestParameters: SetTagToObjectV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<TaggedObject>>;
+    public setTagToObjectV1(requestParameters: SetTagToObjectV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<TaggedObject>>;
     public setTagToObjectV1(requestParameters: SetTagToObjectV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const taggedObject = requestParameters?.taggedObject;
         if (taggedObject === null || taggedObject === undefined) {
@@ -550,7 +548,7 @@ export class TaggedObjectsService extends BaseService {
         }
 
         let localVarPath = `/tagged-objects/v1`;
-        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<TaggedObject>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: taggedObject,
@@ -571,9 +569,9 @@ export class TaggedObjectsService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public setTagsToManyObjectsV1(requestParameters: SetTagsToManyObjectsV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<BulkTaggedObjectResponse>>;
-    public setTagsToManyObjectsV1(requestParameters: SetTagsToManyObjectsV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<BulkTaggedObjectResponse>>>;
-    public setTagsToManyObjectsV1(requestParameters: SetTagsToManyObjectsV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<BulkTaggedObjectResponse>>>;
+    public setTagsToManyObjectsV1(requestParameters: SetTagsToManyObjectsV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<TaggedObject>>;
+    public setTagsToManyObjectsV1(requestParameters: SetTagsToManyObjectsV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<TaggedObject>>>;
+    public setTagsToManyObjectsV1(requestParameters: SetTagsToManyObjectsV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<TaggedObject>>>;
     public setTagsToManyObjectsV1(requestParameters: SetTagsToManyObjectsV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const bulkAddTaggedObject = requestParameters?.bulkAddTaggedObject;
         if (bulkAddTaggedObject === null || bulkAddTaggedObject === undefined) {
@@ -615,7 +613,7 @@ export class TaggedObjectsService extends BaseService {
         }
 
         let localVarPath = `/tagged-objects/v1/bulk-add`;
-        return this.httpClient.request<Array<BulkTaggedObjectResponse>>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<Array<TaggedObject>>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: bulkAddTaggedObject,

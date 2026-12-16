@@ -7,8 +7,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { ProcessingDetails } from './processingDetails';
+import { LifecycleStateDto } from './lifecycleStateDto';
 import { IdentityManagerRef } from './identityManagerRef';
-import { IdentityLifecycleState } from './identityLifecycleState';
 
 
 export interface Identity { 
@@ -57,7 +58,18 @@ export interface Identity {
      * A map with the identity attributes for the identity
      */
     attributes?: object;
-    lifecycleState?: IdentityLifecycleState;
+    /**
+     * Lifecycle state details that include lifecycle state name and whether this lifecycle state has been set manually. Null when the identity has no lifecycle state.
+     */
+    lifecycleState?: LifecycleStateDto | null;
+    /**
+     * Whether the identity is protected from accidental deletion or modification.
+     */
+    isProtected?: boolean;
+    /**
+     * Details of the last processing failure of the identity: when it failed, in which stage, how many retries were made and the error message. Null when the identity has no processing error.
+     */
+    processingDetails?: ProcessingDetails | null;
 }
 export enum IdentityProcessingStateEnum {
     Error = 'ERROR',

@@ -470,7 +470,7 @@
       source: |
         import { Component, inject } from '@angular/core';
         import { ConfigurationHubService } from '@sailpoint/angular-sdk/configuration_hub';
-        import { JsonPatch } from '@sailpoint/angular-sdk/configuration_hub';
+        import { JsonPatchOperation } from '@sailpoint/angular-sdk/configuration_hub';
 
         @Component({ selector: 'app-example', template: '' })
         export class ExampleComponent {
@@ -478,18 +478,12 @@
 
           updateScheduledActionV1(): void {
             const id: string = '0f11f2a4-7c94-4bf3-a2bd-742580fe3bde'; // string
-            const jsonPatch: JsonPatch = {
-              "operations" : [ {
-                "op" : "replace",
-                "path" : "/description",
-                "value" : "New description"
-              }, {
-                "op" : "replace",
-                "path" : "/description",
-                "value" : "New description"
-              } ]
-            }; // JsonPatch
-            this.api.updateScheduledActionV1({ id: id, jsonPatch: jsonPatch }).subscribe({
+            const jsonPatchOperation: Array<JsonPatchOperation> = {
+              "op" : "replace",
+              "path" : "/description",
+              "value" : "New description"
+            }; // Array<JsonPatchOperation>
+            this.api.updateScheduledActionV1({ id: id, jsonPatchOperation: jsonPatchOperation }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
             });

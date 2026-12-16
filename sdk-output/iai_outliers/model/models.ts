@@ -3,6 +3,7 @@ export * from './errorResponseDto';
 export * from './getIdentityOutlierSnapshotsV1401Response';
 export * from './getIdentityOutlierSnapshotsV1429Response';
 export * from './latestOutlierSummary';
+export * from './listOutliersContributingFeatureAccessItemsV1404Response';
 export * from './localeOrigin';
 export * from './outlier';
 export * from './outlierContributingFeature';

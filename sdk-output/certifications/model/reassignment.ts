@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { ReassignmentTrailDTO } from './reassignmentTrailDTO';
 import { CertificationReference } from './certificationReference';
 
 
@@ -16,5 +17,9 @@ export interface Reassignment {
      * The comment entered when the Certification was reassigned
      */
     comment?: string;
+    /**
+     * Reassignment trails that lead to self certification identity
+     */
+    reassignmentTrailDTOs?: Array<ReassignmentTrailDTO>;
 }
 

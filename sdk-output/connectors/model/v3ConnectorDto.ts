@@ -42,6 +42,10 @@ export interface V3ConnectorDto {
      * The connector status
      */
     status?: V3ConnectorDtoStatusEnum;
+    /**
+     * License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`).
+     */
+    licenses?: Array<{ [key: string]: string; }> | null;
 }
 export enum V3ConnectorDtoStatusEnum {
     Deprecated = 'DEPRECATED',

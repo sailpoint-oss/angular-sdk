@@ -32,5 +32,5 @@ Name | Type | Description | Notes
 **matchAllAccounts** | **(optional)** `boolean` | True if the source app match all accounts | [default to false]
 **appCenterEnabled** | **(optional)** `boolean` | True if the app is visible in the request center | [default to true]
 **accountSource** | **(optional)** `SourceAppAccountSource` |  | [default to undefined]
-**owner** | **(optional)** `BaseReferenceDto` | The owner of source app | [default to undefined]
+**owner** | **(optional)** `BaseReferenceDto` |  | [default to undefined]
 

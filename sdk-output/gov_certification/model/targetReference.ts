@@ -15,7 +15,7 @@ export interface TargetReference {
     /**
      * Identifier of the target item.
      */
-    id?: string;
+    id?: string | null;
     /**
      * Human-readable display name of identity. This is read-only
      */

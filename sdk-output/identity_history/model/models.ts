@@ -24,6 +24,7 @@ export * from './errorResponseDto';
 export * from './getHistoricalIdentityEventsV1200ResponseInner';
 export * from './identityCertified';
 export * from './identityCompareResponse';
+export * from './identityCompareResponseAccessItemsDiffValue';
 export * from './identityHistoryResponse';
 export * from './identityListItem';
 export * from './identitySnapshotSummaryResponse';

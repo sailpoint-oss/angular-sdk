@@ -7,9 +7,18 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { AuthProfileAuthConfigsInner } from './authProfileAuthConfigsInner';
 
 
 export interface AuthProfile { 
+    /**
+     * Name of the tenant that the Authentication Profile belongs to.
+     */
+    tenant?: string;
+    /**
+     * ID of the Authentication Profile.
+     */
+    id?: string;
     /**
      * Authentication Profile name.
      */
@@ -38,6 +47,10 @@ export interface AuthProfile {
      * Use it to enable strong authentication.
      */
     strongAuthLogin?: boolean;
+    /**
+     * The authentication configurations of the Authentication Profile. Each item has a `type`. The other fields of an item depend on its type. This field cannot be changed with PATCH.
+     */
+    authConfigs?: Array<AuthProfileAuthConfigsInner>;
 }
 export enum AuthProfileTypeEnum {
     Block = 'BLOCK',

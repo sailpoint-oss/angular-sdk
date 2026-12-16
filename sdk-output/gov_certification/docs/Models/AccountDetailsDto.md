@@ -39,7 +39,7 @@ Name | Type | Description | Notes
 **hasEntitlements** | **(optional)** `boolean` | Indicates if the account has entitlements | [default to false]
 **identity** | **(optional)** `BaseReferenceDto` |  | [default to undefined]
 **sourceOwner** | **(optional)** `BaseReferenceDto` |  | [default to undefined]
-**features** | **(optional)** `string` | A string list containing the owning source\'s features | [default to undefined]
+**features** | **(optional)** `string` | A comma-separated list of the features of the owning source. It is null when the source has no features. | [default to undefined]
 **created** | **(optional)** `string` | Creation date of the Object | [default to undefined]
 **modified** | **(optional)** `string` | Last modification date of the Object | [default to undefined]
 

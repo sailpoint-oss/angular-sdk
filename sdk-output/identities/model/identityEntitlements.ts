@@ -7,14 +7,28 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { TaggedObjectDto } from './taggedObjectDto';
 
 
+/**
+ * Reference to an entitlement that the identity has.
+ */
 export interface IdentityEntitlements { 
-    objectRef?: TaggedObjectDto;
     /**
-     * Labels to be applied to object.
+     * DTO type. Always ENTITLEMENT.
      */
-    tags?: Array<string>;
+    type?: IdentityEntitlementsTypeEnum;
+    /**
+     * ID of the entitlement.
+     */
+    id?: string;
+    /**
+     * Name of the entitlement.
+     */
+    name?: string | null;
 }
+export enum IdentityEntitlementsTypeEnum {
+    Entitlement = 'ENTITLEMENT'
+};
+
+
 

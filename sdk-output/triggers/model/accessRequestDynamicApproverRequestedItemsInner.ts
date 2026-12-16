@@ -7,7 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { AccessRequestDynamicApproverRequestedItemsInnerForm } from './accessRequestDynamicApproverRequestedItemsInnerForm';
+import { AccessRequestPostApprovalRequestedItemsStatusInnerForm } from './accessRequestPostApprovalRequestedItemsStatusInnerForm';
 
 
 export interface AccessRequestDynamicApproverRequestedItemsInner { 
@@ -35,7 +35,7 @@ export interface AccessRequestDynamicApproverRequestedItemsInner {
      * A comment from the requestor on why the access is needed.
      */
     comment?: string | null;
-    form?: AccessRequestDynamicApproverRequestedItemsInnerForm;
+    form?: AccessRequestPostApprovalRequestedItemsStatusInnerForm;
 }
 export enum AccessRequestDynamicApproverRequestedItemsInnerTypeEnum {
     AccessProfile = 'ACCESS_PROFILE',

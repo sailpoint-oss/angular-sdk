@@ -8,7 +8,6 @@ AccessProfileApprovalScheme.md
 AccessProfileBulkDeleteRequest.md
 AccessProfileBulkDeleteResponse.md
 AccessProfileBulkUpdateRequestInner.md
-AccessProfileEntitlementPrivilegeLevel.md
 AccessProfileListFilterDTO.md
 AccessProfileListFilterDTOAmmKeyValuesInner.md
 AccessProfileListFilterV2.md
@@ -26,7 +25,6 @@ AccessProfilesService.md
 AccessProfilesServicedeveloperSite_code_examples.yaml
 Accessprofileentitlementv2.md
 Accessprofilev2.md
-Accessprofilev2PrivilegeLevel.md
 AdditionalOwnerRef.md
 ArrayInner.md
 AttributeDTO.md
@@ -73,7 +71,6 @@ model/accessProfileApprovalScheme.ts
 model/accessProfileBulkDeleteRequest.ts
 model/accessProfileBulkDeleteResponse.ts
 model/accessProfileBulkUpdateRequestInner.ts
-model/accessProfileEntitlementPrivilegeLevel.ts
 model/accessProfileListFilterDTO.ts
 model/accessProfileListFilterDTOAmmKeyValuesInner.ts
 model/accessProfileListFilterV2.ts
@@ -89,7 +86,6 @@ model/accessProfileUsage.ts
 model/accessProfileUsageUsedByInner.ts
 model/accessprofileentitlementv2.ts
 model/accessprofilev2.ts
-model/accessprofilev2PrivilegeLevel.ts
 model/additionalOwnerRef.ts
 model/arrayInner.ts
 model/attributeDTO.ts

@@ -49,6 +49,8 @@ export interface CreateConnectorCustomizerV1RequestParams {
 export interface CreateConnectorCustomizerVersionV1RequestParams {
     /** The id of the connector customizer. */
     id: string;
+    /** A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime. */
+    body: Blob;
 }
 
 export interface DeleteConnectorCustomizerV1RequestParams {
@@ -152,7 +154,7 @@ export class ConnectorCustomizersService extends BaseService {
 
     /**
      * Creates a connector customizer version
-     * Creates a new version for the customizer.  **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
+     * Creates a new version for the customizer.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -164,6 +166,10 @@ export class ConnectorCustomizersService extends BaseService {
         const id = requestParameters?.id;
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling createConnectorCustomizerVersionV1.');
+        }
+        const body = requestParameters?.body;
+        if (body === null || body === undefined) {
+            throw new Error('Required parameter body was null or undefined when calling createConnectorCustomizerVersionV1.');
         }
 
         let localVarHeaders = this.defaultHeaders;
@@ -180,6 +186,15 @@ export class ConnectorCustomizersService extends BaseService {
         const localVarTransferCache: boolean = options?.transferCache ?? true;
 
 
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/zip'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
         let responseType_: 'text' | 'json' | 'blob' = 'json';
         if (localVarHttpHeaderAcceptSelected) {
             if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
@@ -195,6 +210,7 @@ export class ConnectorCustomizersService extends BaseService {
         return this.httpClient.request<ConnectorCustomizerVersionCreateResponse>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
+                body: body,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,

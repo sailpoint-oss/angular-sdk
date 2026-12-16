@@ -17,11 +17,11 @@ export interface Criteria {
     /**
      * The specified key from the Type of criteria.
      */
-    criteriaProperty?: string;
+    criteriaProperty?: string | null;
     /**
      * The value for the specified key from the Type of Criteria. Used for scalar operations. Must be absent when operation is IN.
      */
-    criteriaValue?: string;
+    criteriaValue?: string | null;
     /**
      * List of values for the IN operation. Required when operation is IN; must be absent for all other operations.
      */

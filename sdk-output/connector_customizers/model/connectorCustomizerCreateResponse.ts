@@ -24,7 +24,7 @@ export interface ConnectorCustomizerCreateResponse {
     /**
      * Connector customizer tenant id.
      */
-    tenantID?: string;
+    tenantId?: string;
     /**
      * Date-time when the connector customizer was created.
      */

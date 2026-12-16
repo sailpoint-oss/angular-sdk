@@ -21,7 +21,7 @@ export interface Selector {
     /**
      * Interval of the schedule selector
      */
-    interval?: number;
+    interval?: number | null;
 }
 export enum SelectorTypeEnum {
     List = 'LIST',

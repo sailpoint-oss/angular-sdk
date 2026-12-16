@@ -58,6 +58,8 @@ export interface GetDataSegmentIdentityMembershipV1RequestParams {
 export interface GetDataSegmentV1RequestParams {
     /** The segment ID to retrieve. */
     segmentId: string;
+    /** This determines which version of the segment to return: the published version (&#x60;true&#x60;) or the unpublished draft (&#x60;false&#x60;). A segment that was never published has only a draft, so it returns 404 unless this is &#x60;false&#x60;. */
+    published?: boolean;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }
@@ -76,13 +78,13 @@ export interface ListDataSegmentsV1RequestParams {
     unique?: boolean;
     /** This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published */
     published?: boolean;
-    /** Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
+    /** Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
     limit?: number;
     /** Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
     offset?: number;
     /** If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count&#x3D;true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
     count?: boolean;
-    /** Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw* */
+    /** Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le* */
     filters?: string;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
@@ -98,11 +100,9 @@ export interface PatchDataSegmentV1RequestParams {
 }
 
 export interface PublishDataSegmentV1RequestParams {
-    /** The segmentId. */
-    segmentId: string;
-    /** A list of segment ids that you wish to publish */
+    /** A list of segment ids that you wish to publish. Send an empty list when &#x60;PublishAll&#x60; is &#x60;true&#x60;. */
     requestBody: Array<string>;
-    /** This flag decides whether you want to publish all unpublished or a list of specific segment ids */
+    /** This flag decides whether you want to publish all unpublished segments (&#x60;true&#x60;) or only the segment IDs in the request body (&#x60;false&#x60;). When it is &#x60;true&#x60;, the request body must be an empty list. When it is &#x60;false&#x60;, the request body must hold at least one segment ID. */
     publishAll?: boolean;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
@@ -326,7 +326,12 @@ export class DataSegmentationService extends BaseService {
         if (segmentId === null || segmentId === undefined) {
             throw new Error('Required parameter segmentId was null or undefined when calling getDataSegmentV1.');
         }
+        const published = requestParameters?.published;
         const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarQueryParameters = new HttpParams({encoder: this.encoder});
+        localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
+          <any>published, 'published');
 
         let localVarHeaders = this.defaultHeaders;
         if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
@@ -360,6 +365,7 @@ export class DataSegmentationService extends BaseService {
         return this.httpClient.request<DataSegment>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
+                params: localVarQueryParameters,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,
@@ -582,7 +588,7 @@ export class DataSegmentationService extends BaseService {
     }
 
     /**
-     * Publish segment by id
+     * Publish segments
      * This will publish the segment so that it starts applying the segmentation to the desired users if enabled
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -592,10 +598,6 @@ export class DataSegmentationService extends BaseService {
     public publishDataSegmentV1(requestParameters: PublishDataSegmentV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
     public publishDataSegmentV1(requestParameters: PublishDataSegmentV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public publishDataSegmentV1(requestParameters: PublishDataSegmentV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
-        const segmentId = requestParameters?.segmentId;
-        if (segmentId === null || segmentId === undefined) {
-            throw new Error('Required parameter segmentId was null or undefined when calling publishDataSegmentV1.');
-        }
         const requestBody = requestParameters?.requestBody;
         if (requestBody === null || requestBody === undefined) {
             throw new Error('Required parameter requestBody was null or undefined when calling publishDataSegmentV1.');
@@ -605,7 +607,7 @@ export class DataSegmentationService extends BaseService {
 
         let localVarQueryParameters = new HttpParams({encoder: this.encoder});
         localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
-          <any>publishAll, 'publishAll');
+          <any>publishAll, 'PublishAll');
 
         let localVarHeaders = this.defaultHeaders;
         if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
@@ -644,7 +646,7 @@ export class DataSegmentationService extends BaseService {
             }
         }
 
-        let localVarPath = `/data-segments/v1/${this.configuration.encodeParam({name: "segmentId", value: segmentId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
+        let localVarPath = `/data-segments/v1/publish`;
         return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,

@@ -90,6 +90,9 @@ Delete identity profile
 Delete an identity profile by ID.
 On success, this endpoint will return a reference to the bulk delete task result.
 
+The request does not check that the identity profile exists. An unknown ID also returns 202 with a task
+reference, and the task deletes nothing. While an identity task is in progress, the request returns 400.
+
 [API Spec](https://developer.sailpoint.com/docs/api/delete-identity-profile-v-1)
 
 ### Parameters
@@ -103,7 +106,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<TaskResultSimplified>`
+`Observable<TaskResultReference>`
 
 ### HTTP request headers
 
@@ -153,7 +156,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<TaskResultSimplified>`
+`Observable<TaskResultReference>`
 
 ### HTTP request headers
 
@@ -497,7 +500,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<object>`
+`Observable<void>` (empty response body)
 
 ### HTTP request headers
 

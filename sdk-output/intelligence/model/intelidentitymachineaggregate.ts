@@ -8,6 +8,7 @@
  * Do not edit the class manually.
  */
 import { Intelmachineidentityowners } from './intelmachineidentityowners';
+import { Intelnhichangehistory } from './intelnhichangehistory';
 import { Intelmachinederived } from './intelmachinederived';
 import { Intelidentitygraphlink } from './intelidentitygraphlink';
 import { Intelnhicapabilities } from './intelnhicapabilities';
@@ -62,6 +63,7 @@ export interface Intelidentitymachineaggregate {
     capabilities: Intelnhicapabilities;
     risk?: Intelnhirisk | null;
     riskSignals: Intelnhirisksignals;
+    changeHistory: Intelnhichangehistory;
     /**
      * Native identifier on the source system.
      */

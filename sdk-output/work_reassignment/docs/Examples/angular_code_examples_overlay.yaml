@@ -67,6 +67,8 @@
             const identityId: string = '2c91808781a71ddb0181b9090b5c504e'; // string
             const configType: ConfigTypeEnum = accessRequests; // ConfigTypeEnum
             const exclusionFilters: Array<string> = SELF_REVIEW_DELEGATION; // Array<string>
+            const requestedBy: string = '2c91808781a71ddb0181b9090b5c504f'; // string
+            const requestedFor: string = '2c91808781a71ddb0181b9090b5c5050'; // string
             const xSailPointExperimental: string = 'true'; // string
             this.api.getEvaluateReassignmentConfigurationV1({ identityId: identityId, configType: configType }).subscribe({
               next: (result) => console.log(result),

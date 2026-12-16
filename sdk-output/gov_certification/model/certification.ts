@@ -21,15 +21,15 @@ export interface Certification {
     /**
      * The due date of the certification.
      */
-    dueDate: string;
+    dueDate: string | null;
     /**
      * The date the reviewer signed off on the certification. Omitted until the certification is signed off.
      */
-    dateSigned?: string;
+    dateSigned?: string | null;
     /**
      * The date the certification was finished.
      */
-    dateFinished?: string;
+    dateFinished?: string | null;
     reviewer: CertificationReviewer;
     reassignment?: Reassignment;
     /**

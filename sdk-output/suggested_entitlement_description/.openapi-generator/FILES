@@ -7,6 +7,7 @@ AutoWriteSettingPatchValue.md
 AutoWriteSettingResponse.md
 BulkApproveEntitlementRecommendationItem.md
 BulkApproveEntitlementRecommendationRequest.md
+BulkApproveEntitlementRecommendationResponse.md
 BulkApproveEntitlementRecommendationResult.md
 CreateAutoWriteSettingsV1409Response.md
 EntitlementRecommendationAssignRequest.md
@@ -22,6 +23,7 @@ GetAutoWriteSettingsV1429Response.md
 JsonPatchOperation.md
 JsonPatchOperationValue.md
 LocaleOrigin.md
+PatchEntitlementRecommendationV1404Response.md
 PrivilegedRecommendationGroup.md
 PrivilegedRecommendationInstance.md
 README.md
@@ -34,6 +36,7 @@ SearchCriteriaQuery.md
 SearchCriteriaTextQuery.md
 Sed.md
 SedApproval.md
+SedApprovalItems.md
 SedApprovalStatus.md
 SedAssignee.md
 SedAssignment.md
@@ -43,6 +46,7 @@ SedBatchRequest.md
 SedBatchResponse.md
 SedBatchStats.md
 SedPatch.md
+SubmitSedApprovalV1501Response.md
 SuggestedEntitlementDescriptionService.md
 SuggestedEntitlementDescriptionServicedeveloperSite_code_examples.yaml
 api.base.service.ts
@@ -62,6 +66,7 @@ model/autoWriteSettingPatchValue.ts
 model/autoWriteSettingResponse.ts
 model/bulkApproveEntitlementRecommendationItem.ts
 model/bulkApproveEntitlementRecommendationRequest.ts
+model/bulkApproveEntitlementRecommendationResponse.ts
 model/bulkApproveEntitlementRecommendationResult.ts
 model/createAutoWriteSettingsV1409Response.ts
 model/entitlementRecommendationAssignRequest.ts
@@ -78,6 +83,7 @@ model/jsonPatchOperation.ts
 model/jsonPatchOperationValue.ts
 model/localeOrigin.ts
 model/models.ts
+model/patchEntitlementRecommendationV1404Response.ts
 model/privilegedRecommendationGroup.ts
 model/privilegedRecommendationInstance.ts
 model/searchCriteria.ts
@@ -89,6 +95,7 @@ model/searchCriteriaQuery.ts
 model/searchCriteriaTextQuery.ts
 model/sed.ts
 model/sedApproval.ts
+model/sedApprovalItems.ts
 model/sedApprovalStatus.ts
 model/sedAssignee.ts
 model/sedAssignment.ts
@@ -98,6 +105,7 @@ model/sedBatchRequest.ts
 model/sedBatchResponse.ts
 model/sedBatchStats.ts
 model/sedPatch.ts
+model/submitSedApprovalV1501Response.ts
 ng-package.json
 package.json
 param.ts

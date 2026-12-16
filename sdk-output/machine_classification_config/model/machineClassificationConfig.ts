@@ -12,6 +12,10 @@ import { MachineClassificationCriteriaLevel1 } from './machineClassificationCrit
 
 export interface MachineClassificationConfig { 
     /**
+     * ID of the source the config belongs to. Null when no config is saved for the source yet and the API returns the default config.
+     */
+    readonly sourceId?: string | null;
+    /**
      * Indicates whether Classification is enabled for a Source
      */
     enabled?: boolean;
@@ -19,11 +23,11 @@ export interface MachineClassificationConfig {
      * Classification Method
      */
     classificationMethod?: MachineClassificationConfigClassificationMethodEnum;
-    criteria?: MachineClassificationCriteriaLevel1;
+    criteria?: MachineClassificationCriteriaLevel1 | null;
     /**
-     * Date the config was created
+     * Date the config was created. Null when no config is saved for the source yet.
      */
-    created?: string;
+    created?: string | null;
     /**
      * Date the config was last updated
      */

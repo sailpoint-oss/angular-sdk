@@ -319,7 +319,7 @@
             });
           }
         }
-- path: /non-employee-sources/v1/{id}/schema-attributes-template/download
+- path: /non-employee-sources/v1/{id}/schema-attribute-template/download
   method: get
   xCodeSample:
     - lang: Angular

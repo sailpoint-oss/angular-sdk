@@ -31,37 +31,36 @@ export interface WorkflowLibraryFormFields {
      */
     required?: boolean;
     /**
-     * The type of the form field
+     * The type of the form field. The list of types is defined by the workflow library data and grows over time. Known values include `text`, `textarea`, `boolean`, `email`, `url`, `number`, `json`, `checkbox`, `jsonpath`, `select`, `multiType`, `duration`, `toggle`, `formPicker`, `identityPicker`, `governanceGroupPicker`, `string`, `object`, `array`, `secret`, `keyValuePairs`, `sensitiveKeyValuePairs`, `emailPicker`, `advancedToggle`, `variableCreator`, `variableUpdater`, `htmlEditor`, `conditionBuilder`, `resultSelector`, `date`, `pagInstancePicker` and `pagCommandPicker`.
      */
-    type?: WorkflowLibraryFormFieldsTypeEnum | null;
+    type?: string | null;
+    /**
+     * Placeholder text that the UI shows in the empty form field.
+     */
+    placeholder?: string;
+    /**
+     * Default value of the form field. Its type depends on the form field type.
+     */
+    'default'?: any | null;
+    /**
+     * Whether the field only accepts a literal value (and not a JSONPath expression).
+     */
+    valueOnly?: boolean;
+    /**
+     * Label that the UI shows next to a `checkbox` form field.
+     */
+    checkboxLabel?: string;
+    /**
+     * The choices of a `select` or `multiType` form field. Each choice has a `label` and a `value` (or a `name` and `subfields` for `multiType`).
+     */
+    options?: Array<{ [key: string]: any; }>;
+    /**
+     * Extra UI configuration of the form field, such as the subfields of an `advancedToggle` field.
+     */
+    config?: { [key: string]: any; };
+    /**
+     * Configuration that the UI uses to load the choices of the form field from an API, such as the service, method and path of the request.
+     */
+    dynamicConfig?: { [key: string]: any; };
 }
-export enum WorkflowLibraryFormFieldsTypeEnum {
-    Text = 'text',
-    Textarea = 'textarea',
-    Boolean = 'boolean',
-    Email = 'email',
-    Url = 'url',
-    Number = 'number',
-    Json = 'json',
-    Checkbox = 'checkbox',
-    Jsonpath = 'jsonpath',
-    Select = 'select',
-    MultiType = 'multiType',
-    Duration = 'duration',
-    Toggle = 'toggle',
-    FormPicker = 'formPicker',
-    IdentityPicker = 'identityPicker',
-    GovernanceGroupPicker = 'governanceGroupPicker',
-    String = 'string',
-    Object = 'object',
-    Array = 'array',
-    Secret = 'secret',
-    KeyValuePairs = 'keyValuePairs',
-    EmailPicker = 'emailPicker',
-    AdvancedToggle = 'advancedToggle',
-    VariableCreator = 'variableCreator',
-    HtmlEditor = 'htmlEditor'
-};
-
-
 

@@ -10,15 +10,16 @@ ErrorMessageDto.md
 ErrorResponseDto.md
 HierarchicalRightSet.md
 IdentityReference.md
-JsonPatch.md
 JsonPatchOperation.md
 JsonPatchOperationValue.md
 ListUserLevelsV1401Response.md
 ListUserLevelsV1429Response.md
 LocaleOrigin.md
 NestedConfig.md
+OwnerReference.md
 PublicIdentity.md
 PublicIdentityAttributesInner.md
+PublishCustomUserLevelV1404Response.md
 README.md
 RightSetDTO.md
 UserLevelPublishSummary.md
@@ -42,7 +43,6 @@ model/errorMessageDto.ts
 model/errorResponseDto.ts
 model/hierarchicalRightSet.ts
 model/identityReference.ts
-model/jsonPatch.ts
 model/jsonPatchOperation.ts
 model/jsonPatchOperationValue.ts
 model/listUserLevelsV1401Response.ts
@@ -50,8 +50,10 @@ model/listUserLevelsV1429Response.ts
 model/localeOrigin.ts
 model/models.ts
 model/nestedConfig.ts
+model/ownerReference.ts
 model/publicIdentity.ts
 model/publicIdentityAttributesInner.ts
+model/publishCustomUserLevelV1404Response.ts
 model/rightSetDTO.ts
 model/userLevelPublishSummary.ts
 model/userLevelRequest.ts

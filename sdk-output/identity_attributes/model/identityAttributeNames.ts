@@ -17,5 +17,9 @@ export interface IdentityAttributeNames {
      * List of identity attributes\' technical names.
      */
     ids?: Array<string>;
+    /**
+     * If true, the service checks that no identity attribute in the list is used in a correlation configuration before it deletes them.
+     */
+    ensureNotUsedInCorrelation?: boolean;
 }
 

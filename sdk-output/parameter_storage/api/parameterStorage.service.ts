@@ -36,6 +36,8 @@ import { ParameterStorageParameter } from '../model/parameterStorageParameter';
 import { ParameterStorageReference } from '../model/parameterStorageReference';
 // @ts-ignore
 import { ParameterStorageUpdateParameter } from '../model/parameterStorageUpdateParameter';
+// @ts-ignore
+import { Parameterstoragetypegroup } from '../model/parameterstoragetypegroup';
 
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -61,7 +63,7 @@ export interface GetAttestationDocumentV1RequestParams {
 export interface GetParameterReferencesV1RequestParams {
     /** The ID of the parameter which you want to fetch the references for. */
     id: string;
-    /** Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **id, consumerId, parameterId, name, usageHint** */
+    /** Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **id, name** */
     sorters?: string;
     /** Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
     limit?: number;
@@ -82,7 +84,7 @@ export interface GetParameterV1RequestParams {
 export interface SearchParametersV1RequestParams {
     /** Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne*  **name**: *eq, in, co*  **description**: *co*  **ownerId**: *eq*  **type**: *eq, sw* */
     filters?: string;
-    /** Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **id, name, ownerId, type, description, lastModifiedAt, lastModifiedBy, privateFieldsLastModifiedAt, privateFieldsLastModifiedAt** */
+    /** Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **id, name, ownerId, type** */
     sorters?: string;
     /** Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
     offset?: number;
@@ -358,9 +360,9 @@ export class ParameterStorageService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getParameterStorageSpecificationV1(requestParameters?: GetParameterStorageSpecificationV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
-    public getParameterStorageSpecificationV1(requestParameters?: GetParameterStorageSpecificationV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
-    public getParameterStorageSpecificationV1(requestParameters?: GetParameterStorageSpecificationV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
+    public getParameterStorageSpecificationV1(requestParameters?: GetParameterStorageSpecificationV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<Parameterstoragetypegroup>>;
+    public getParameterStorageSpecificationV1(requestParameters?: GetParameterStorageSpecificationV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<Parameterstoragetypegroup>>>;
+    public getParameterStorageSpecificationV1(requestParameters?: GetParameterStorageSpecificationV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<Parameterstoragetypegroup>>>;
     public getParameterStorageSpecificationV1(requestParameters?: GetParameterStorageSpecificationV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const acceptLanguage = requestParameters?.acceptLanguage;
 
@@ -393,7 +395,7 @@ export class ParameterStorageService extends BaseService {
         }
 
         let localVarPath = `/parameter-storage/v1/specifications`;
-        return this.httpClient.request<any>('get', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<Array<Parameterstoragetypegroup>>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,

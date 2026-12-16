@@ -7,13 +7,13 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { MachineAccountAllOfSubtype } from './machineAccountAllOfSubtype';
+import { MachineAccountAllOfOwners } from './machineAccountAllOfOwners';
 import { MachineAccountV2AllOfCompliance } from './machineAccountV2AllOfCompliance';
 import { MachineAccountV2AllOfMachineIdentities } from './machineAccountV2AllOfMachineIdentities';
-import { MachineAccountV2AllOfResource } from './machineAccountV2AllOfResource';
-import { MachineAccountV2AllOfSubtype } from './machineAccountV2AllOfSubtype';
+import { MachineAccountAllOfResource } from './machineAccountAllOfResource';
 import { MachineAccountV2AllOfRisk } from './machineAccountV2AllOfRisk';
 import { BaseReferenceDto } from './baseReferenceDto';
-import { MachineAccountV2AllOfOwners } from './machineAccountV2AllOfOwners';
 
 
 /**
@@ -56,8 +56,8 @@ export interface MachineAccountV2 {
      * The identity that owns this machine account.
      */
     ownerIdentity?: BaseReferenceDto | null;
-    owners?: MachineAccountV2AllOfOwners | null;
-    subtype?: MachineAccountV2AllOfSubtype | null;
+    owners?: MachineAccountAllOfOwners | null;
+    subtype?: MachineAccountAllOfSubtype | null;
     /**
      * The connection type of the source this account is from.
      */
@@ -102,7 +102,7 @@ export interface MachineAccountV2 {
      * The source this machine account belongs to.
      */
     source?: BaseReferenceDto;
-    resource?: MachineAccountV2AllOfResource | null;
+    resource?: MachineAccountAllOfResource | null;
     /**
      * ID of the dataset the machine account was aggregated from. Null for accounts that were not aggregated from a dataset.
      */

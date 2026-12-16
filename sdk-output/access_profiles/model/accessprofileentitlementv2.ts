@@ -9,9 +9,9 @@
  */
 import { AdditionalOwnerRef } from './additionalOwnerRef';
 import { EntitlementOwner } from './entitlementOwner';
-import { AccessProfileEntitlementPrivilegeLevel } from './accessProfileEntitlementPrivilegeLevel';
 import { PermissionDTO } from './permissionDTO';
 import { EntitlementAccessModelMetadata } from './entitlementAccessModelMetadata';
+import { EntitlementPrivilegeLevel } from './entitlementPrivilegeLevel';
 import { EntitlementSource } from './entitlementSource';
 
 
@@ -84,6 +84,13 @@ export interface AccessprofileentitlementV2 {
      * List of tags assigned to the entitlement
      */
     tags?: Array<string> | null;
-    privilegeLevel?: AccessProfileEntitlementPrivilegeLevel;
+    /**
+     * Privilege level of the entitlement. Read-only. It is null when no privilege level is set.
+     */
+    readonly privilegeLevel?: EntitlementPrivilegeLevel | null;
+    /**
+     * Indicates whether the entitlement is granted just in time (JIT). Omitted when this information is not available.
+     */
+    jit?: boolean;
 }
 

@@ -132,7 +132,7 @@ The service takes one object that holds every parameter. Its type is `GetReportV
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **taskResultId** | `string` | Unique identifier of the task result which handled report |  [default to undefined]
-**fileFormat** | `'csv' | 'pdf'` | Output format of the requested report file |  [default to undefined]
+**fileFormat** | `'csv' | 'pdf'` | Output format of the requested report file. The default is &#x60;csv&#x60;. | [optional] [default to &#39;csv&#39;]
 **name** | `string` | preferred Report file name, by default will be used report name from task result. | [optional] [default to undefined]
 **auditable** | `boolean` | Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId. | [optional] [default to false]
 
@@ -143,7 +143,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/csv, application/pdf, application/json
+- **Accept**: application/csv, application/pdf, application/zip, application/json
 
 ### Example
 
@@ -157,10 +157,10 @@ export class ExampleComponent {
 
   getReportV1(): void {
     const taskResultId: string = ; // Unique identifier of the task result which handled report
-    const fileFormat: string = ; // Output format of the requested report file
+    const fileFormat: string = ; // Output format of the requested report file. The default is &#x60;csv&#x60;. (optional)
     const name: string = ; // preferred Report file name, by default will be used report name from task result. (optional)
     const auditable: boolean = ; // Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId. (optional)
-    this.api.getReportV1({ taskResultId: taskResultId, fileFormat: fileFormat }).subscribe({
+    this.api.getReportV1({ taskResultId: taskResultId }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
     });

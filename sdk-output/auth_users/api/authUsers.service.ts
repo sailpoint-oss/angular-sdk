@@ -36,6 +36,8 @@ import { BaseService } from '../api.base.service';
 export interface GetAuthUserV1RequestParams {
     /** Identity ID */
     id: string;
+    /** Use &#x60;full&#x60; to also get &#x60;capabilityDetails&#x60; in the response. This works only when the feature is enabled for the tenant. Other values are ignored. */
+    detailLevel?: string;
 }
 
 export interface PatchAuthUserV1RequestParams {
@@ -70,6 +72,11 @@ export class AuthUsersService extends BaseService {
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getAuthUserV1.');
         }
+        const detailLevel = requestParameters?.detailLevel;
+
+        let localVarQueryParameters = new HttpParams({encoder: this.encoder});
+        localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
+          <any>detailLevel, 'detailLevel');
 
         let localVarHeaders = this.defaultHeaders;
 
@@ -100,6 +107,7 @@ export class AuthUsersService extends BaseService {
         return this.httpClient.request<AuthUser>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
+                params: localVarQueryParameters,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,

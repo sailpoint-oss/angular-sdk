@@ -46,6 +46,10 @@ export interface RightSetDTO {
      */
     uiAssignable?: boolean;
     /**
+     * Indicates whether the RightSet is deprecated. A deprecated RightSet should not be assigned to new user levels.
+     */
+    deprecate?: boolean;
+    /**
      * The translated name of the RightSet.
      */
     translatedName?: string;

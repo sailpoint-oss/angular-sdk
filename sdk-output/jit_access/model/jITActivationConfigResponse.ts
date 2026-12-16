@@ -35,7 +35,7 @@ export interface JITActivationConfigResponse {
      */
     defaultMaxActivationPeriodExtensionMins?: number | null;
     /**
-     * Email addresses notified for JIT activation events (for example policy owners or a shared mailbox). 
+     * Recipients notified for JIT activation events. A value can be a recipient role, such as `ADMIN`, or an email address (for example a shared mailbox). 
      */
     notificationRecipients?: Array<string>;
     /**

@@ -4,6 +4,7 @@ AccessModelMetadata.md
 AccessModelMetadataValuesInner.md
 Account.md
 AccountAllOfIdentity.md
+AccountAllOfOwnerGroup.md
 AccountAllOfOwnerIdentity.md
 AccountAllOfRecommendation.md
 AccountAllOfSourceOwner.md
@@ -56,6 +57,7 @@ model/accessModelMetadata.ts
 model/accessModelMetadataValuesInner.ts
 model/account.ts
 model/accountAllOfIdentity.ts
+model/accountAllOfOwnerGroup.ts
 model/accountAllOfOwnerIdentity.ts
 model/accountAllOfRecommendation.ts
 model/accountAllOfSourceOwner.ts

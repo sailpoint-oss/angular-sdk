@@ -4,6 +4,7 @@ export * from './errorResponseDto';
 export * from './featureValueDto';
 export * from './getRecommendationsV1401Response';
 export * from './getRecommendationsV1429Response';
+export * from './iAIErrorResponseDto';
 export * from './localeOrigin';
 export * from './recommendationConfigDto';
 export * from './recommendationRequest';

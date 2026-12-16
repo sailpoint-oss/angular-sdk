@@ -100,10 +100,8 @@
                 "enabled" : true,
                 "identityAttribute" : "identityAttribute"
               },
-              "apiKey" : "sk123Y3QlA5UqocYpdU3rEkzrK2D497O",
-              "mfaMethod" : "clear1",
-              "enabled" : true,
-              "establishedIdentityFlowConfig" : {
+              "apiKey" : "s******O",
+              "establishIdentityFlowConfig" : {
                 "projectId" : "projectId",
                 "enabled" : true,
                 "userProfileMatchingAttributes" : {
@@ -119,7 +117,9 @@
                   "email" : "email",
                   "line1" : "line1"
                 }
-              }
+              },
+              "mfaMethod" : "clear1",
+              "enabled" : true
             }; // MfaClear1Config
             this.api.setMFAClear1ConfigV1({ mfaClear1Config: mfaClear1Config }).subscribe({
               next: (result) => console.log(result),
@@ -143,15 +143,13 @@
 
           setMFADuoConfigV1(): void {
             const mfaDuoConfig: MfaDuoConfig = {
-              "accessKey" : "qw123Y3QlA5UqocYpdU3rEkzrK2D497y",
+              "secretKey" : "1******B",
+              "accessKey" : "q******y",
               "host" : "example.com",
-              "configProperties" : {
-                "skey" : "qwERttyZx1CdlQye2Vwtbsjr3HKddy4BAiCXjc5x",
-                "ikey" : "Q123WE45R6TY7890ZXCV"
-              },
               "mfaMethod" : "duo-web",
               "enabled" : true,
-              "identityAttribute" : "email"
+              "identityAttribute" : "email",
+              "integrationKey" : "DI1234567890ABCDEFGH"
             }; // MfaDuoConfig
             this.api.setMFADuoConfigV1({ mfaDuoConfig: mfaDuoConfig }).subscribe({
               next: (result) => console.log(result),

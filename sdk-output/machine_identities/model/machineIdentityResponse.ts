@@ -7,6 +7,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { BusinessApplicationRef } from './businessApplicationRef';
+import { SanctionedStatus } from './sanctionedStatus';
 import { MachineIdentityDtoOwners } from './machineIdentityDtoOwners';
 import { MachineIdentityResponseUserEntitlements } from './machineIdentityResponseUserEntitlements';
 
@@ -50,9 +52,9 @@ export interface MachineIdentityResponse {
      */
     sourceId?: string;
     /**
-     * The UUID associated to the machine identity directly aggregated from a source
+     * The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually.
      */
-    uuid?: string;
+    uuid?: string | null;
     /**
      * Indicates if the machine identity has been manually edited
      */
@@ -66,12 +68,35 @@ export interface MachineIdentityResponse {
      */
     source?: object;
     /**
-     * The dataset id associated to the source in which the identity was retrieved from
+     * The dataset id associated to the source in which the identity was retrieved from. Null for machine identities that were created manually.
      */
-    datasetId?: string;
+    datasetId?: string | null;
     /**
      * The user entitlements associated to the machine identity
      */
     userEntitlements?: Array<MachineIdentityResponseUserEntitlements>;
+    /**
+     * Indicates whether the machine identity still exists on its source. Manually created machine identities return `FALSE`.
+     */
+    readonly existsOnSource?: MachineIdentityResponseExistsOnSourceEnum | null;
+    /**
+     * Business Application references associated with this machine identity. Available when Business Applications is enabled for the tenant; null when it is not enabled. On create and patch, at most one reference is allowed and is persisted as a `MANUAL` correlation.
+     */
+    businessApplicationRefs?: Array<BusinessApplicationRef> | null;
+    /**
+     * Derived sanctioned status from linked Business Applications; `UNKNOWN` when no refs are present. Available when Business Applications is enabled for the tenant; null when it is not enabled.
+     */
+    readonly effectiveSanctionedStatus?: SanctionedStatus | null;
+    /**
+     * Privilege level of the machine identity. Null when no privilege level is known.
+     */
+    readonly privilegeLevel?: string | null;
 }
+export enum MachineIdentityResponseExistsOnSourceEnum {
+    True = 'TRUE',
+    False = 'FALSE',
+    NotApplicable = 'NOT_APPLICABLE'
+};
+
+
 

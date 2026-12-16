@@ -7,12 +7,13 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { IdentityCompareResponseAccessItemsDiffValue } from './identityCompareResponseAccessItemsDiffValue';
 
 
 export interface IdentityCompareResponse { 
     /**
-     * Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on completion of the violation check.
+     * A map with the number of added and removed access items between the two snapshots, for each access item type (for example app, role, accessProfile, entitlement, account).
      */
-    accessItemDiff?: { [key: string]: object; };
+    accessItemsDiff?: { [key: string]: IdentityCompareResponseAccessItemsDiffValue; };
 }
 

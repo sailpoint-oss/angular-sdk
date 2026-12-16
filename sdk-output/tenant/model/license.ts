@@ -18,5 +18,9 @@ export interface License {
      * Legacy name of the license
      */
     legacyFeatureName?: string;
+    /**
+     * Identifier of the license tier. Present only for licenses that have a tier.
+     */
+    tierId?: string;
 }
 

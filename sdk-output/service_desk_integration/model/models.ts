@@ -1,5 +1,4 @@
 export * from './arrayInner';
-export * from './baseCommonDto';
 export * from './beforeProvisioningRuleDto';
 export * from './errorMessageDto';
 export * from './errorResponseDto';

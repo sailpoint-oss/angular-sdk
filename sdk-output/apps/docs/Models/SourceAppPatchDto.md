@@ -33,5 +33,5 @@ Name | Type | Description | Notes
 **appCenterEnabled** | **(optional)** `boolean` | True if the app is visible in the request center | [default to true]
 **accessProfiles** | **(optional)** `Array<string>` | List of IDs of access profiles | [default to undefined]
 **accountSource** | **(optional)** `SourceAppAccountSource` |  | [default to undefined]
-**owner** | **(optional)** `BaseReferenceDto` | The owner of source app | [default to undefined]
+**owner** | **(optional)** `BaseReferenceDto` |  | [default to undefined]
 

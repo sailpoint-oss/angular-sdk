@@ -13,7 +13,7 @@
  * Extra attributes map(dictionary) for the task.
  */
 export interface LoadAccountsTaskTaskAttributes { 
-  [key: string]: object | any;
+  [key: string]: any | any;
 
 
     /**

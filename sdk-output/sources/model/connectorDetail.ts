@@ -79,6 +79,22 @@ export interface ConnectorDetail {
      * The connector status
      */
     status?: ConnectorDetailStatusEnum;
+    /**
+     * Criteria from the connector that classify accounts of the source as machine accounts. This is a tree of conditions (operation, attribute, value and children). This is null when the connector has no machine classification criteria.
+     */
+    machineClassificationCriteria?: any | null;
+    /**
+     * Schema attributes that the connector adds when some features are enabled, as configured in the connector. This is null when the connector has none.
+     */
+    featureDependentSchemaAttributes?: any | null;
+    /**
+     * Express setup configuration of the connector. This is null when the connector has no express setup.
+     */
+    expressSetupConfig?: any | null;
+    /**
+     * Default account correlation configuration of the connector. This is null when the connector has no default account correlation configuration.
+     */
+    accountCorrelationConfig?: string | null;
 }
 export enum ConnectorDetailStatusEnum {
     Deprecated = 'DEPRECATED',

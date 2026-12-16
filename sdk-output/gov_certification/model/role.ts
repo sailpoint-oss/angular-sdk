@@ -22,9 +22,9 @@ export interface Role {
      */
     name?: string;
     /**
-     * Information about the Role
+     * Information about the Role. It is null when the Role has no description.
      */
-    description?: string;
+    description?: string | null;
     /**
      * Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the role contains any access profiles that are privileged. Retained for backward compatibility.
      * @deprecated
@@ -40,9 +40,9 @@ export interface Role {
      */
     assignmentId?: string;
     /**
-     * The date when a user\'s access expires.
+     * The date when a user\'s access expires. It is null when the access has no end date.
      */
-    endDate?: string;
+    endDate?: string | null;
     /**
      * A list of entitlement references associated to this Role.
      */

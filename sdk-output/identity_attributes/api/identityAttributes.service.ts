@@ -19,6 +19,8 @@ import { Observable }                                        from 'rxjs';
 // @ts-ignore
 import { ErrorResponseDto } from '../model/errorResponseDto';
 // @ts-ignore
+import { GetIdentityAttributeV1404Response } from '../model/getIdentityAttributeV1404Response';
+// @ts-ignore
 import { IdentityAttribute2 } from '../model/identityAttribute2';
 // @ts-ignore
 import { IdentityAttributeNames } from '../model/identityAttributeNames';
@@ -249,7 +251,7 @@ export class IdentityAttributesService extends BaseService {
         }
 
         let localVarPath = `/identity-attributes/v1/bulk-delete`;
-        return this.httpClient.request<any>('delete', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: identityAttributeNames,

@@ -14,5 +14,9 @@ export interface GetAccountAggregationStatusV1400Response {
      * A message describing the error
      */
     error?: any | null;
+    /**
+     * A longer description of the error, returned by some services.
+     */
+    error_description?: string;
 }
 

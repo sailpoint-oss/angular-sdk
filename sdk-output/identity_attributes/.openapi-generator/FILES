@@ -2,6 +2,7 @@
 .openapi-generator-ignore
 ErrorMessageDto.md
 ErrorResponseDto.md
+GetIdentityAttributeV1404Response.md
 IdentityAttribute2.md
 IdentityAttributeNames.md
 IdentityAttributesService.md
@@ -23,6 +24,7 @@ git_push.sh
 index.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts
+model/getIdentityAttributeV1404Response.ts
 model/identityAttribute2.ts
 model/identityAttributeNames.ts
 model/listIdentityAttributesV1401Response.ts

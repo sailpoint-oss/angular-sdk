@@ -10,7 +10,13 @@
 
 
 export interface GetTenantContextV1200ResponseInner { 
+    /**
+     * The name of the context key.
+     */
     key?: string;
+    /**
+     * The value of the context key.
+     */
     value?: string;
 }
 

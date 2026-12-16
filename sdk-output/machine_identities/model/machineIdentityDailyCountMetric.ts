@@ -14,7 +14,7 @@
  */
 export interface MachineIdentityDailyCountMetric { 
     /**
-     * Entity type the counts apply to.
+     * Entity type the counts apply to. `credential_secret` metrics come from Entro and are returned only when Entro credential counts are enabled for the tenant.
      */
     entityType?: MachineIdentityDailyCountMetricEntityTypeEnum;
     /**
@@ -26,20 +26,20 @@ export interface MachineIdentityDailyCountMetric {
      */
     totalCount?: number;
     /**
-     * Number of entities of this type and subtype created on the day.
+     * Number of entities of this type and subtype created on the day. Null when the source does not report creations, for example for `credential_secret`.
      */
-    createdCount?: number;
+    createdCount?: number | null;
     /**
-     * Number of entities of this type and subtype created in the 30 days ending on the day.
+     * Number of entities of this type and subtype created in the 30 days ending on the day. Null when the source does not report creations, for example for `credential_secret`.
      */
-    createdCount30d?: number;
+    createdCount30d?: number | null;
 }
 export enum MachineIdentityDailyCountMetricEntityTypeEnum {
     MachineIdentity = 'machine_identity',
     MachineAccount = 'machine_account',
     Capability = 'capability',
     Credential = 'credential',
-    BrowserProfile = 'browser_profile'
+    CredentialSecret = 'credential_secret'
 };
 
 

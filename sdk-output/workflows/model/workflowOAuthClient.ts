@@ -19,6 +19,10 @@ export interface WorkflowOAuthClient {
      */
     secret?: string;
     /**
+     * Vendor integration ID of the OAuth client, or null for a personal client.
+     */
+    integrationId?: string | null;
+    /**
      * URL for the external trigger to invoke
      */
     url?: string;

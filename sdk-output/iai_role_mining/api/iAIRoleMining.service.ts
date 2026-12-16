@@ -17,11 +17,15 @@ import { CustomHttpParameterCodec }                          from '../encoder';
 import { Observable }                                        from 'rxjs';
 
 // @ts-ignore
+import { CreatePotentialRoleProvisionRequestV1409Response } from '../model/createPotentialRoleProvisionRequestV1409Response';
+// @ts-ignore
 import { ErrorResponseDto } from '../model/errorResponseDto';
 // @ts-ignore
 import { GetRoleMiningSessionsV1401Response } from '../model/getRoleMiningSessionsV1401Response';
 // @ts-ignore
 import { GetRoleMiningSessionsV1429Response } from '../model/getRoleMiningSessionsV1429Response';
+// @ts-ignore
+import { IAIErrorResponseDto } from '../model/iAIErrorResponseDto';
 // @ts-ignore
 import { JsonPatchOperation } from '../model/jsonPatchOperation';
 // @ts-ignore
@@ -129,7 +133,7 @@ export interface ExportRoleMiningPotentialRoleV1RequestParams {
 export interface GetAllPotentialRoleSummariesV1RequestParams {
     /** Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate, identityCount, entitlementCount, freshness, quality** */
     sorters?: string;
-    /** Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co* */
+    /** Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdBy**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co* */
     filters?: string;
     /** Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
     offset?: number;
@@ -267,7 +271,7 @@ export interface GetPotentialRoleSummariesV1RequestParams {
     sessionId: string;
     /** Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate** */
     sorters?: string;
-    /** Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq* */
+    /** Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **freshness**: *eq, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co* */
     filters?: string;
     /** Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
     offset?: number;
@@ -348,8 +352,6 @@ export interface PatchPotentialRoleSessionV1RequestParams {
 }
 
 export interface PatchPotentialRoleV1RequestParams {
-    /** The role mining session id */
-    sessionId: string;
     /** The potential role summary id */
     potentialRoleId: string;
     jsonPatchOperationRoleMining: Array<JsonPatchOperationRoleMining>;
@@ -1241,7 +1243,7 @@ export class IAIRoleMiningService extends BaseService {
             }
         }
 
-        let localVarPath = `/role-mining-sessions/v1/${this.configuration.encodeParam({name: "sessionId", value: sessionId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/potential-role-summaries/${this.configuration.encodeParam({name: "potentialRoleId", value: potentialRoleId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/applications`;
+        let localVarPath = `/role-mining-sessions/v1/${this.configuration.encodeParam({name: "sessionId", value: sessionId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/potential-roles/${this.configuration.encodeParam({name: "potentialRoleId", value: potentialRoleId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/applications`;
         return this.httpClient.request<Array<RoleMiningPotentialRoleApplication>>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
@@ -1319,7 +1321,7 @@ export class IAIRoleMiningService extends BaseService {
             }
         }
 
-        let localVarPath = `/role-mining-sessions/v1/${this.configuration.encodeParam({name: "sessionId", value: sessionId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/potential-role-summaries/${this.configuration.encodeParam({name: "potentialRoleId", value: potentialRoleId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/entitlements`;
+        let localVarPath = `/role-mining-sessions/v1/${this.configuration.encodeParam({name: "sessionId", value: sessionId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/potential-roles/${this.configuration.encodeParam({name: "potentialRoleId", value: potentialRoleId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/entitlements`;
         return this.httpClient.request<Array<RoleMiningPotentialRoleEntitlements>>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
@@ -1736,9 +1738,9 @@ export class IAIRoleMiningService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getRoleMiningSessionsV1(requestParameters?: GetRoleMiningSessionsV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<RoleMiningSessionDto>>;
-    public getRoleMiningSessionsV1(requestParameters?: GetRoleMiningSessionsV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<RoleMiningSessionDto>>>;
-    public getRoleMiningSessionsV1(requestParameters?: GetRoleMiningSessionsV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<RoleMiningSessionDto>>>;
+    public getRoleMiningSessionsV1(requestParameters?: GetRoleMiningSessionsV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<RoleMiningSessionResponse>>;
+    public getRoleMiningSessionsV1(requestParameters?: GetRoleMiningSessionsV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<RoleMiningSessionResponse>>>;
+    public getRoleMiningSessionsV1(requestParameters?: GetRoleMiningSessionsV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<RoleMiningSessionResponse>>>;
     public getRoleMiningSessionsV1(requestParameters?: GetRoleMiningSessionsV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const filters = requestParameters?.filters;
         const sorters = requestParameters?.sorters;
@@ -1788,7 +1790,7 @@ export class IAIRoleMiningService extends BaseService {
         }
 
         let localVarPath = `/role-mining-sessions/v1`;
-        return this.httpClient.request<Array<RoleMiningSessionDto>>('get', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<Array<RoleMiningSessionResponse>>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 params: localVarQueryParameters,
@@ -1960,10 +1962,6 @@ export class IAIRoleMiningService extends BaseService {
     public patchPotentialRoleV1(requestParameters: PatchPotentialRoleV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
     public patchPotentialRoleV1(requestParameters: PatchPotentialRoleV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
     public patchPotentialRoleV1(requestParameters: PatchPotentialRoleV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
-        const sessionId = requestParameters?.sessionId;
-        if (sessionId === null || sessionId === undefined) {
-            throw new Error('Required parameter sessionId was null or undefined when calling patchPotentialRoleV1.');
-        }
         const potentialRoleId = requestParameters?.potentialRoleId;
         if (potentialRoleId === null || potentialRoleId === undefined) {
             throw new Error('Required parameter potentialRoleId was null or undefined when calling patchPotentialRoleV1.');

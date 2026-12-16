@@ -55,7 +55,7 @@ export interface PassThroughEntitlement {
     /**
      * Information about the entitlement
      */
-    description?: string;
+    description?: string | null;
     /**
      * Indicates if the entitlement is requestable
      */
@@ -65,13 +65,13 @@ export interface PassThroughEntitlement {
      */
     attributes?: { [key: string]: any; };
     source?: SourceReferenceDTO;
-    owner?: OwnerReferenceDTO;
+    owner?: OwnerReferenceDTO | null;
     directPermissions?: Array<PermissionDTO>;
     /**
      * List of IDs of segments, if any, to which this Entitlement is assigned.
      */
     segments?: Array<string>;
-    manuallyUpdatedFields?: ManuallyUpdatedFieldsDTO;
+    manuallyUpdatedFields?: ManuallyUpdatedFieldsDTO | null;
     /**
      * True if the entitlement has DAS data
      */

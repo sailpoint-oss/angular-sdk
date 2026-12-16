@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **maxActivationPeriodExtensionMins** | **(optional)** `number` | Maximum allowed extension of an active JIT activation, in minutes; null if unset. | [default to undefined]
 **defaultMaxActivationPeriodMins** | **(optional)** `number` | Default activation duration offered when a user requests JIT access, in minutes; null if unset. | [default to undefined]
 **defaultMaxActivationPeriodExtensionMins** | **(optional)** `number` | Default extension duration offered for an active JIT activation, in minutes; null if unset. | [default to undefined]
-**notificationRecipients** | **(optional)** `Array<string>` | Email addresses notified for JIT activation events (for example policy owners or a shared mailbox).  | [default to undefined]
+**notificationRecipients** | **(optional)** `Array<string>` | Recipients notified for JIT activation events. A value can be a recipient role, such as `ADMIN`, or an email address (for example a shared mailbox).  | [default to undefined]
 **notificationTemplate** | **(optional)** `string` | Name or key of the email template used for JIT activation notifications; null if unset. | [default to undefined]
 **applyToFutureAssignments** | `boolean` | Whether the policy applies to future entitlement assignments. | [default to undefined]
 

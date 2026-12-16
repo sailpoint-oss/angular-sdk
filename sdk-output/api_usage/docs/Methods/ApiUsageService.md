@@ -38,7 +38,7 @@ The service takes one object that holds every parameter. Its type is `GetTotalCo
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
-**filters** | `string` | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq* | [optional] [default to undefined]
+**filters** | `string` | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*  The **endDate** filter can be used only together with a **startDate** filter, for example &#x60;startDate gt \&quot;2025-08-01\&quot; and endDate lt \&quot;2025-08-15\&quot;&#x60;. An **endDate** filter without a **startDate** filter returns 400. | [optional] [default to undefined]
 
 ### Return type
 
@@ -61,7 +61,7 @@ export class ExampleComponent {
 
   getTotalCountV1(): void {
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
-    const filters: string = ; // Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq* (optional)
+    const filters: string = ; // Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*  The **endDate** filter can be used only together with a **startDate** filter, for example &#x60;startDate gt \&quot;2025-08-01\&quot; and endDate lt \&quot;2025-08-15\&quot;&#x60;. An **endDate** filter without a **startDate** filter returns 400. (optional)
     this.api.getTotalCountV1({  }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
@@ -89,7 +89,7 @@ The service takes one object that holds every parameter. Its type is `ListApiSum
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
-**filters** | `string` | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq* | [optional] [default to undefined]
+**filters** | `string` | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*  The **endDate** filter can be used only together with a **startDate** filter, for example &#x60;startDate gt \&quot;2025-08-01\&quot; and endDate lt \&quot;2025-08-15\&quot;&#x60;. An **endDate** filter without a **startDate** filter returns 400. | [optional] [default to undefined]
 **limit** | `number` | Max number of results to return. | [optional] [default to 250]
 **offset** | `number` | Offset into the full result set. Usually specified with *limit* to paginate through the results. Defaults to 0 if not specified. | [optional] [default to undefined]
 
@@ -114,7 +114,7 @@ export class ExampleComponent {
 
   listApiSummaryV1(): void {
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
-    const filters: string = ; // Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq* (optional)
+    const filters: string = ; // Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*  The **endDate** filter can be used only together with a **startDate** filter, for example &#x60;startDate gt \&quot;2025-08-01\&quot; and endDate lt \&quot;2025-08-15\&quot;&#x60;. An **endDate** filter without a **startDate** filter returns 400. (optional)
     const limit: number = ; // Max number of results to return. (optional)
     const offset: number = ; // Offset into the full result set. Usually specified with *limit* to paginate through the results. Defaults to 0 if not specified. (optional)
     this.api.listApiSummaryV1({  }).subscribe({

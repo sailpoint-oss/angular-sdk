@@ -17,11 +17,11 @@ export interface Requestability {
     /**
      * Whether the requester of the containing object must provide comments justifying the request
      */
-    commentsRequired?: boolean;
+    commentsRequired?: boolean | null;
     /**
      * Whether an approver must provide comments when denying the request
      */
-    denialCommentsRequired?: boolean;
+    denialCommentsRequired?: boolean | null;
     /**
      * List describing the steps in approving the request
      */

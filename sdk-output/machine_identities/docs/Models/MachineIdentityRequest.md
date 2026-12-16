@@ -31,6 +31,6 @@ Name | Type | Description | Notes
 **subtype** | `string` | The subtype value associated to the machine identity | [default to undefined]
 **owners** | **(optional)** `MachineIdentityDtoOwners` |  | [default to undefined]
 **sourceId** | **(optional)** `string` | The source id associated to the machine identity | [default to undefined]
-**uuid** | **(optional)** `string` | The UUID associated to the machine identity directly aggregated from a source | [default to undefined]
+**uuid** | **(optional)** `string` | The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually. | [default to undefined]
 **userEntitlements** | **(optional)** `Array<MachineIdentityRequestUserEntitlements>` | The user entitlements associated to the machine identity | [default to undefined]
 

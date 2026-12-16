@@ -34,17 +34,17 @@ export interface LoadAccountsTaskTask {
      */
     launcher?: string;
     /**
-     * The Task creation date
+     * The task creation date, in milliseconds since the Unix epoch.
      */
-    created?: string;
+    created?: number;
     /**
-     * The task start date
+     * The task start date, in milliseconds since the Unix epoch. This is null when the task has not started.
      */
-    launched?: string | null;
+    launched?: number | null;
     /**
-     * The task completion date
+     * The task completion date, in milliseconds since the Unix epoch. This is null when the task has not completed.
      */
-    completed?: string | null;
+    completed?: number | null;
     /**
      * Task completion status.
      */

@@ -17,6 +17,8 @@ import { CustomHttpParameterCodec }                          from '../encoder';
 import { Observable }                                        from 'rxjs';
 
 // @ts-ignore
+import { ApprovalItemsPayload } from '../model/approvalItemsPayload';
+// @ts-ignore
 import { ErrorResponseDto } from '../model/errorResponseDto';
 // @ts-ignore
 import { ListWorkItemsV1401Response } from '../model/listWorkItemsV1401Response';
@@ -47,6 +49,7 @@ export interface ApproveApprovalItemV1RequestParams {
 export interface ApproveApprovalItemsInBulkV1RequestParams {
     /** The ID of the work item */
     id: string;
+    approvalItemsPayload: ApprovalItemsPayload;
 }
 
 export interface CompleteWorkItemV1RequestParams {
@@ -114,6 +117,7 @@ export interface RejectApprovalItemV1RequestParams {
 export interface RejectApprovalItemsInBulkV1RequestParams {
     /** The ID of the work item */
     id: string;
+    approvalItemsPayload: ApprovalItemsPayload;
 }
 
 export interface SubmitAccountSelectionV1RequestParams {
@@ -207,6 +211,10 @@ export class WorkItemsService extends BaseService {
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling approveApprovalItemsInBulkV1.');
         }
+        const approvalItemsPayload = requestParameters?.approvalItemsPayload;
+        if (approvalItemsPayload === null || approvalItemsPayload === undefined) {
+            throw new Error('Required parameter approvalItemsPayload was null or undefined when calling approveApprovalItemsInBulkV1.');
+        }
 
         let localVarHeaders = this.defaultHeaders;
 
@@ -221,6 +229,15 @@ export class WorkItemsService extends BaseService {
 
         const localVarTransferCache: boolean = options?.transferCache ?? true;
 
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
 
         let responseType_: 'text' | 'json' | 'blob' = 'json';
         if (localVarHttpHeaderAcceptSelected) {
@@ -237,6 +254,7 @@ export class WorkItemsService extends BaseService {
         return this.httpClient.request<WorkItems>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
+                body: approvalItemsPayload,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,
@@ -814,6 +832,10 @@ export class WorkItemsService extends BaseService {
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling rejectApprovalItemsInBulkV1.');
         }
+        const approvalItemsPayload = requestParameters?.approvalItemsPayload;
+        if (approvalItemsPayload === null || approvalItemsPayload === undefined) {
+            throw new Error('Required parameter approvalItemsPayload was null or undefined when calling rejectApprovalItemsInBulkV1.');
+        }
 
         let localVarHeaders = this.defaultHeaders;
 
@@ -828,6 +850,15 @@ export class WorkItemsService extends BaseService {
 
         const localVarTransferCache: boolean = options?.transferCache ?? true;
 
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
 
         let responseType_: 'text' | 'json' | 'blob' = 'json';
         if (localVarHttpHeaderAcceptSelected) {
@@ -844,6 +875,7 @@ export class WorkItemsService extends BaseService {
         return this.httpClient.request<WorkItems>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
+                body: approvalItemsPayload,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,

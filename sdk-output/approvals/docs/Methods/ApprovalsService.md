@@ -52,7 +52,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<object>`
+`Observable<void>` (empty response body)
 
 ### HTTP request headers
 
@@ -201,7 +201,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<object>`
+`Observable<void>` (empty response body)
 
 ### HTTP request headers
 
@@ -469,7 +469,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<object>`
+`Observable<void>` (empty response body)
 
 ### HTTP request headers
 
@@ -568,7 +568,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<object>`
+`Observable<void>` (empty response body)
 
 ### HTTP request headers
 

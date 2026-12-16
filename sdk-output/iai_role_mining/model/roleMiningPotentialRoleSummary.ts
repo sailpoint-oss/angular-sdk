@@ -36,7 +36,7 @@ export interface RoleMiningPotentialRoleSummary {
      * The status for this identity group which can be \"REQUESTED\" or \"OBTAINED\"
      */
     identityGroupStatus?: string;
-    provisionState?: RoleMiningPotentialRoleProvisionState;
+    provisionState?: RoleMiningPotentialRoleProvisionState | null;
     /**
      * ID of the provisioned role in IIQ or IDN.  Null if this potential role has not been provisioned.
      */

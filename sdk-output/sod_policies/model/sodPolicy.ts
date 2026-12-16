@@ -8,6 +8,7 @@
  * Do not edit the class manually.
  */
 import { ViolationOwnerAssignmentConfig } from './violationOwnerAssignmentConfig';
+import { SodPolicyCreatorRef } from './sodPolicyCreatorRef';
 import { SodPolicySecondaryOwnerRefsInner } from './sodPolicySecondaryOwnerRefsInner';
 import { ConflictingAccessCriteria } from './conflictingAccessCriteria';
 import { SodPolicyOwnerRef } from './sodPolicyOwnerRef';
@@ -36,6 +37,7 @@ export interface SodPolicy {
      */
     description?: string | null;
     ownerRef?: SodPolicyOwnerRef;
+    creatorRef?: SodPolicyCreatorRef | null;
     /**
      * Additional owners of the SOD policy.(Max 10). Applicable only to Conflicting Access Based policies.
      */
@@ -90,6 +92,14 @@ export interface SodPolicy {
      */
     type?: SodPolicyTypeEnum;
     conflictingAccessCriteria?: ConflictingAccessCriteria | null;
+    /**
+     * Preventive setting of the policy. It controls what happens to an access request that would cause a violation of this policy, for example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. `null` when no preventive setting is configured for the policy.
+     */
+    preventSetting?: string | null;
+    /**
+     * Guidance text that is shown to approvers of an access request that would cause a violation of this policy. `null` when no guidance is configured.
+     */
+    approvalGuidance?: string | null;
 }
 export enum SodPolicyLevelEnum {
     Critical = 'CRITICAL',

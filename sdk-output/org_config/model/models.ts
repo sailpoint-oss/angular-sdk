@@ -8,4 +8,6 @@ export * from './jsonPatchOperation';
 export * from './jsonPatchOperationValue';
 export * from './localeOrigin';
 export * from './orgConfig';
+export * from './orgConfigRequestableAccessDefaultFilterConfig';
+export * from './orgConfigSegmentationScopesInner';
 export * from './reportConfigDTO';

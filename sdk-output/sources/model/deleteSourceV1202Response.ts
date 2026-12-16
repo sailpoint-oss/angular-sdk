@@ -19,9 +19,9 @@ export interface DeleteSourceV1202Response {
      */
     id?: string;
     /**
-     * Task result\'s human-readable display name (this should be null/empty).
+     * Task result\'s human-readable display name. This is null for a source delete task.
      */
-    name?: string;
+    name?: string | null;
 }
 export enum DeleteSourceV1202ResponseTypeEnum {
     TaskResult = 'TASK_RESULT'

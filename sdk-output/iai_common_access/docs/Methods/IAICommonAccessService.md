@@ -92,7 +92,7 @@ Name | Type | Description  | Notes
 **limit** | `number` | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to 250]
 **count** | `boolean` | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count&#x3D;true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to false]
 **filters** | `string` | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **status**: *eq, sw*  **reviewedByUser** *eq*  **access.id**: *eq, sw*  **access.type**: *eq*  **access.name**: *sw, eq*  **access.description**: *sw, eq* | [optional] [default to undefined]
-**sorters** | `string` | Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status**  By default the common access items are sorted by name, ascending. | [optional] [default to undefined]
+**sorters** | `string` | Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status, modified**  By default the common access items are sorted by name, ascending. | [optional] [default to undefined]
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
 ### Return type
@@ -119,7 +119,7 @@ export class ExampleComponent {
     const limit: number = ; // Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional)
     const count: boolean = ; // If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count&#x3D;true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional)
     const filters: string = ; // Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **status**: *eq, sw*  **reviewedByUser** *eq*  **access.id**: *eq, sw*  **access.type**: *eq*  **access.name**: *sw, eq*  **access.description**: *sw, eq* (optional)
-    const sorters: string = ; // Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status**  By default the common access items are sorted by name, ascending. (optional)
+    const sorters: string = ; // Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status, modified**  By default the common access items are sorted by name, ascending. (optional)
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
     this.api.getCommonAccessV1({  }).subscribe({
       next: (result) => console.log(result),
@@ -147,12 +147,12 @@ The service takes one object that holds every parameter. Its type is `UpdateComm
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-**commonAccessIDStatus** | `Array<CommonAccessIDStatus>` | Confirm or deny in bulk the common access ids that are (or aren\&#39;t) common access | 
+**commonAccessIDStatus** | `CommonAccessIDStatus` | Confirm or deny in bulk the common access ids that are (or aren\&#39;t) common access | 
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
 ### Return type
 
-`Observable<object>`
+`Observable<void>` (empty response body)
 
 ### HTTP request headers
 
@@ -171,7 +171,7 @@ export class ExampleComponent {
   private readonly api = inject(IAICommonAccessService);
 
   updateCommonAccessStatusInBulkV1(): void {
-    const commonAccessIDStatus: Array<CommonAccessIDStatus> = ; // Confirm or deny in bulk the common access ids that are (or aren\&#39;t) common access
+    const commonAccessIDStatus: CommonAccessIDStatus = ; // Confirm or deny in bulk the common access ids that are (or aren\&#39;t) common access
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
     this.api.updateCommonAccessStatusInBulkV1({ commonAccessIDStatus: commonAccessIDStatus }).subscribe({
       next: (result) => console.log(result),

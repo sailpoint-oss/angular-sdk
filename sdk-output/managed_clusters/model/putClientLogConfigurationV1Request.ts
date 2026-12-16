@@ -12,9 +12,25 @@ import { ClientLogConfigurationExpiration } from './clientLogConfigurationExpira
 import { ClientLogConfigurationDurationMinutes } from './clientLogConfigurationDurationMinutes';
 
 
-/**
- * @type PutClientLogConfigurationV1Request
- * @export
- */
-export type PutClientLogConfigurationV1Request = ClientLogConfigurationDurationMinutes | ClientLogConfigurationExpiration;
+export interface PutClientLogConfigurationV1Request { 
+    /**
+     * Log configuration\'s client ID. Null when the log configuration applies to all clients of the cluster.
+     */
+    clientId?: string | null;
+    /**
+     * Duration in minutes for log configuration to remain in effect before resetting to defaults.
+     */
+    durationMinutes?: number;
+    rootLevel: StandardLevel;
+    /**
+     * Mapping of identifiers to Standard Log Level values
+     */
+    logLevels?: { [key: string]: StandardLevel; };
+    /**
+     * Expiration date-time of the log configuration request.  Can be no greater than 24 hours from current date-time.
+     */
+    expiration?: string;
+}
+
+
 

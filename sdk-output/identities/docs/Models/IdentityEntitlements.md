@@ -21,6 +21,7 @@ import { IdentityEntitlements } from '@sailpoint/angular-sdk/identities';
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**objectRef** | **(optional)** `TaggedObjectDto` |  | [default to undefined]
-**tags** | **(optional)** `Array<string>` | Labels to be applied to object. | [default to undefined]
+**type** | **(optional)** `string` | DTO type. Always ENTITLEMENT. | [default to undefined]
+**id** | **(optional)** `string` | ID of the entitlement. | [default to undefined]
+**name** | **(optional)** `string` | Name of the entitlement. | [default to undefined]
 

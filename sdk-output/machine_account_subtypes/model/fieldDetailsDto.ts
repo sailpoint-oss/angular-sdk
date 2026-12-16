@@ -15,9 +15,9 @@ export interface FieldDetailsDto {
      */
     name?: string;
     /**
-     * The transform to apply to the field.
+     * The transform to apply to the field. Null when the field has no transform.
      */
-    transform?: object;
+    transform?: object | null;
     /**
      * Attributes required for the transform.
      */

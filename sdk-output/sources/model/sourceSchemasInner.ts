@@ -22,6 +22,10 @@ export interface SourceSchemasInner {
      * Schema\'s human-readable display name.
      */
     name?: string;
+    /**
+     * Extra configuration of the schema, for example the group member attribute of a group schema or the dataset and resource of a resource schema. This is an empty object when the schema has no extra configuration.
+     */
+    readonly configuration?: { [key: string]: any; };
 }
 export enum SourceSchemasInnerTypeEnum {
     ConnectorSchema = 'CONNECTOR_SCHEMA'

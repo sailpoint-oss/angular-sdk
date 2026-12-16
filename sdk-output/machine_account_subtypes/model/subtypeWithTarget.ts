@@ -34,9 +34,9 @@ export interface SubtypeWithTarget {
      */
     description: string;
     /**
-     * Entity type of the subtype. Defaults to `MACHINE` when omitted.
+     * Entity type of the subtype. Defaults to `MACHINE` when omitted on create. Responses can return null for subtypes that have no entity type.
      */
-    type?: string;
+    type?: string | null;
     targetType?: SubtypeTargetType;
     /**
      * Scope key for the subtype. Source id when `targetType` is `SOURCE`. Connector type or connector specification id when `targetType` is `CONNECTOR`.

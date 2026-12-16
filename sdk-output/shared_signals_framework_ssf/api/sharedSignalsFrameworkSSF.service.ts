@@ -223,7 +223,7 @@ export class SharedSignalsFrameworkSSFService extends BaseService {
 
     /**
      * Get JWKS
-     * Returns the transmitter\&#39;s JSON Web Key Set (JWKS) for verifying signed delivery requests.
+     * Returns the transmitter\&#39;s JSON Web Key Set (JWKS) for verifying signed delivery requests. This is the &#x60;jwks_uri&#x60; of the SSF configuration. It needs no authentication.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
@@ -257,7 +257,7 @@ export class SharedSignalsFrameworkSSFService extends BaseService {
             }
         }
 
-        let localVarPath = `/ssf/v1/jwks`;
+        let localVarPath = `/ssf/jwks`;
         return this.httpClient.request<JWKS>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
@@ -273,7 +273,7 @@ export class SharedSignalsFrameworkSSFService extends BaseService {
 
     /**
      * Get SSF configuration
-     * Returns the SSF transmitter discovery metadata (well-known configuration).
+     * Returns the SSF transmitter discovery metadata (well-known configuration). It needs no authentication. The path has no version, as the SSF specification defines it.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
@@ -307,7 +307,7 @@ export class SharedSignalsFrameworkSSFService extends BaseService {
             }
         }
 
-        let localVarPath = `/.well-known/v1/ssf-configuration`;
+        let localVarPath = `/.well-known/ssf-configuration`;
         return this.httpClient.request<TransmitterMetadata>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,

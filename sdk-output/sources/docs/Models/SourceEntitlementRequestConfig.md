@@ -22,5 +22,5 @@ import { SourceEntitlementRequestConfig } from '@sailpoint/angular-sdk/sources';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **accessRequestConfig** | **(optional)** `SourceEntitlementAccessRequestConfig` |  | [default to undefined]
-**revocationRequestConfig** | **(optional)** `SourceEntitlementRevocationRequestConfig` |  | [default to undefined]
+**revocationRequestConfig** | **(optional)** `SourceEntitlementRequestConfigRevocationRequestConfig` |  | [default to undefined]
 

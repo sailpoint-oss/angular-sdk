@@ -23,6 +23,8 @@ import { CreateRoleInsightRequestsV1429Response } from '../model/createRoleInsig
 // @ts-ignore
 import { ErrorResponseDto } from '../model/errorResponseDto';
 // @ts-ignore
+import { IAIErrorResponseDto } from '../model/iAIErrorResponseDto';
+// @ts-ignore
 import { RoleInsight } from '../model/roleInsight';
 // @ts-ignore
 import { RoleInsightsEntitlement } from '../model/roleInsightsEntitlement';

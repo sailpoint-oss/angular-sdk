@@ -23,6 +23,11 @@ export interface Campaign2AllOfSearchCampaignInfo {
      * Describes this search campaign. Intended for storing the query used, and possibly the number of identities selected/available.
      */
     description?: string;
+    /**
+     * The ID of the reviewer identity. Deprecated: use `reviewer` instead. Returned for campaigns and templates that were created with this legacy field, otherwise null.
+     * @deprecated
+     */
+    reviewerId?: string | null;
     reviewer?: Campaign2AllOfSearchCampaignInfoReviewer | null;
     /**
      * The scope for the campaign. The campaign will cover identities returned by the query and identities that have access items returned by the query. One of `query` or `identityIds` must be set.

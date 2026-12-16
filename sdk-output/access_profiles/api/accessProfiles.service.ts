@@ -652,7 +652,7 @@ export class AccessProfilesService extends BaseService {
             }
         }
 
-        let localVarPath = `/access-profiles/v2/bulk-delete`;
+        let localVarPath = `/access-profiles/v2/access-profile-bulk-delete`;
         return this.httpClient.request<AccessProfileBulkDeleteResponse>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,

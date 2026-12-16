@@ -8,6 +8,8 @@
  * Do not edit the class manually.
  */
 import { ProvisioningPolicyDto } from './provisioningPolicyDto';
+import { ConnectorDetailPrivilegeCriteriaInner } from './connectorDetailPrivilegeCriteriaInner';
+import { ConnectorDetailDatasetsInner } from './connectorDetailDatasetsInner';
 
 
 export interface ConnectorDetail { 
@@ -79,6 +81,38 @@ export interface ConnectorDetail {
      * The connector status
      */
     status?: ConnectorDetailStatusEnum;
+    /**
+     * License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`).
+     */
+    licenses?: Array<{ [key: string]: string; }> | null;
+    /**
+     * Recommended criteria that mark entitlements or roles of this connector as privileged. Null when the connector defines none.
+     */
+    privilegeCriteria?: Array<ConnectorDetailPrivilegeCriteriaInner> | null;
+    /**
+     * Criteria (a tree of filter operations) used to classify accounts of this connector as machine accounts. Null when the connector defines none.
+     */
+    machineClassificationCriteria?: { [key: string]: any; } | null;
+    /**
+     * A JSON document, as a string, that lists schema attributes that are added when a connector feature is turned on. Null when the connector defines none.
+     */
+    featureDependentSchemaAttributes?: string | null;
+    /**
+     * The default account correlation configuration of the connector, as a JSON string. Null when the connector defines none.
+     */
+    accountCorrelationConfig?: string | null;
+    /**
+     * The configuration of the express source setup form of the connector. Null when the connector has no express setup.
+     */
+    expressSetupConfig?: { [key: string]: any; } | null;
+    /**
+     * The datasets from the sp-connect connector specification, when present. Always null for connectors that are not sp-connect connectors.
+     */
+    datasets?: Array<ConnectorDetailDatasetsInner> | null;
+    /**
+     * The resources from the sp-connect connector specification, when present. Null for most connectors.
+     */
+    resources?: Array<{ [key: string]: any; }> | null;
 }
 export enum ConnectorDetailStatusEnum {
     Deprecated = 'DEPRECATED',

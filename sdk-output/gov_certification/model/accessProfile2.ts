@@ -30,7 +30,7 @@ export interface AccessProfile2 {
     /**
      * Information about the Access Profile
      */
-    description?: string;
+    description?: string | null;
     /**
      * Date the Access Profile was created
      */

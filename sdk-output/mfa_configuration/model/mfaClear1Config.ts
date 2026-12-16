@@ -12,22 +12,22 @@ import { Mfaclear1knownuserkeyflowconfig } from './mfaclear1knownuserkeyflowconf
 
 
 /**
- * Configuration of the CLEAR1 MFA method. At least one of `knownUserKeyFlowConfig` or `establishedIdentityFlowConfig` must be configured.
+ * Configuration of the CLEAR1 MFA method. At least one of `knownUserKeyFlowConfig` or `establishIdentityFlowConfig` must be configured.
  */
 export interface MfaClear1Config { 
     /**
-     * Mfa method name
+     * Mfa method name. Null when the CLEAR1 method was never configured.
      */
-    mfaMethod: string;
+    mfaMethod: string | null;
     /**
      * If MFA method is enabled.
      */
     enabled?: boolean;
     /**
-     * The API key for authenticating requests to the CLEAR1 provider. This field is always required, regardless of whether the MFA method is enabled. This value is masked in responses.
+     * **Secret.** The API key for authenticating requests to the CLEAR1 provider. This field is always required in a PUT request, regardless of whether the MFA method is enabled. Responses mask this value. A GET response contains null when the CLEAR1 method was never configured.
      */
-    apiKey: string;
+    apiKey: string | null;
     knownUserKeyFlowConfig?: Mfaclear1knownuserkeyflowconfig | null;
-    establishedIdentityFlowConfig?: Mfaclear1establishedidentityflowconfig | null;
+    establishIdentityFlowConfig?: Mfaclear1establishedidentityflowconfig | null;
 }
 

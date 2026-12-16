@@ -23,11 +23,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **(optional)** `string` | The entitlement id | [default to undefined]
 **name** | **(optional)** `string` | The entitlement name | [default to undefined]
-**attribute** | **(optional)** `string` | The entitlement attribute name | [default to undefined]
+**attribute** | **(optional)** `string` | The entitlement attribute name. It can be null for entitlements that have no attribute name. | [default to undefined]
 **value** | **(optional)** `string` | The value of the entitlement | [default to undefined]
 **sourceSchemaObjectType** | **(optional)** `string` | The object type of the entitlement from the source schema | [default to undefined]
 **description** | **(optional)** `string` | The description of the entitlement | [default to undefined]
-**privilegeLevel** | **(optional)** `EntitlementV2PrivilegeLevel` |  | [default to undefined]
+**privilegeLevel** | **(optional)** `EntitlementPrivilegeLevel` | Privilege level of the entitlement. It is null when no privilege level is set. | [default to undefined]
 **tags** | **(optional)** `Array<string>` | List of tags assigned to the entitlement | [default to undefined]
 **cloudGoverned** | **(optional)** `boolean` | True if the entitlement is cloud governed | [default to false]
 **requestable** | **(optional)** `boolean` | True if the entitlement is able to be directly requested | [default to false]

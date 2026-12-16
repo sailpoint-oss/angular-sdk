@@ -23,6 +23,10 @@ export interface RoleInsightsEntitlement {
      */
     description?: string | null;
     /**
+     * The privilege level of the entitlement.
+     */
+    privilegeLevel?: string | null;
+    /**
      * Source or the application for the entitlement
      */
     source?: string;

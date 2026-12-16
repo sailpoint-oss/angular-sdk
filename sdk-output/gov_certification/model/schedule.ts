@@ -15,17 +15,17 @@ export interface Schedule {
      * Determines the overall schedule cadence. In general, all time period fields smaller than the chosen type can be configured. For example, a DAILY schedule can have \'hours\' set, but not \'days\'; a WEEKLY schedule can have both \'hours\' and \'days\' set.
      */
     type: ScheduleTypeEnum;
-    months?: Selector;
+    months?: Selector | null;
     days?: Selector;
     hours?: Selector;
     /**
      * Specifies the time after which this schedule will no longer occur.
      */
-    expiration?: string;
+    expiration?: string | null;
     /**
      * The time zone to use when running the schedule. For instance, if the schedule is scheduled to run at 1AM, and this field is set to \"CST\", the schedule will run at 1AM CST.
      */
-    timeZoneId?: string;
+    timeZoneId?: string | null;
 }
 export enum ScheduleTypeEnum {
     Daily = 'DAILY',

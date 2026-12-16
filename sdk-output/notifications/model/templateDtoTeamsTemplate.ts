@@ -25,9 +25,9 @@ export interface TemplateDtoTeamsTemplate {
      */
     text?: string;
     /**
-     * JSON string of the Teams adaptive card
+     * JSON string (a Velocity template) of the Teams adaptive card
      */
-    messageJSON?: string | null;
+    messageJson?: string | null;
     /**
      * Whether this is a subscription notification
      */

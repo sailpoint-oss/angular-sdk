@@ -184,7 +184,7 @@ The service takes one object that holds every parameter. Its type is `GetLaunche
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-**filters** | `string` | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **description**: *sw*  **disabled**: *eq*  **name**: *sw* | [optional] [default to undefined]
+**filters** | `string` | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **disabled**: *eq*  **name**: *sw* | [optional] [default to undefined]
 **next** | `string` | Pagination marker | [optional] [default to undefined]
 **limit** | `number` | Number of Launchers to return | [optional] [default to 10]
 
@@ -208,7 +208,7 @@ export class ExampleComponent {
   private readonly api = inject(LaunchersService);
 
   getLaunchersV1(): void {
-    const filters: string = ; // Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **description**: *sw*  **disabled**: *eq*  **name**: *sw* (optional)
+    const filters: string = ; // Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **disabled**: *eq*  **name**: *sw* (optional)
     const next: string = ; // Pagination marker (optional)
     const limit: number = ; // Number of Launchers to return (optional)
     this.api.getLaunchersV1({  }).subscribe({

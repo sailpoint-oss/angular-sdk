@@ -161,9 +161,9 @@ export class AccessRequestsService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public approveBulkAccessRequestV1(requestParameters: ApproveBulkAccessRequestV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public approveBulkAccessRequestV1(requestParameters: ApproveBulkAccessRequestV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public approveBulkAccessRequestV1(requestParameters: ApproveBulkAccessRequestV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public approveBulkAccessRequestV1(requestParameters: ApproveBulkAccessRequestV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public approveBulkAccessRequestV1(requestParameters: ApproveBulkAccessRequestV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public approveBulkAccessRequestV1(requestParameters: ApproveBulkAccessRequestV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public approveBulkAccessRequestV1(requestParameters: ApproveBulkAccessRequestV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const bulkApproveAccessRequest = requestParameters?.bulkApproveAccessRequest;
         if (bulkApproveAccessRequest === null || bulkApproveAccessRequest === undefined) {
@@ -205,7 +205,7 @@ export class AccessRequestsService extends BaseService {
         }
 
         let localVarPath = `/access-request-approvals/v1/bulk-approve`;
-        return this.httpClient.request<object>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: bulkApproveAccessRequest,
@@ -226,9 +226,9 @@ export class AccessRequestsService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public cancelAccessRequestInBulkV1(requestParameters: CancelAccessRequestInBulkV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public cancelAccessRequestInBulkV1(requestParameters: CancelAccessRequestInBulkV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public cancelAccessRequestInBulkV1(requestParameters: CancelAccessRequestInBulkV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public cancelAccessRequestInBulkV1(requestParameters: CancelAccessRequestInBulkV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public cancelAccessRequestInBulkV1(requestParameters: CancelAccessRequestInBulkV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public cancelAccessRequestInBulkV1(requestParameters: CancelAccessRequestInBulkV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public cancelAccessRequestInBulkV1(requestParameters: CancelAccessRequestInBulkV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const bulkCancelAccessRequest = requestParameters?.bulkCancelAccessRequest;
         if (bulkCancelAccessRequest === null || bulkCancelAccessRequest === undefined) {
@@ -270,7 +270,7 @@ export class AccessRequestsService extends BaseService {
         }
 
         let localVarPath = `/access-requests/v1/bulk-cancel`;
-        return this.httpClient.request<object>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: bulkCancelAccessRequest,
@@ -291,9 +291,9 @@ export class AccessRequestsService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public cancelAccessRequestV1(requestParameters: CancelAccessRequestV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public cancelAccessRequestV1(requestParameters: CancelAccessRequestV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public cancelAccessRequestV1(requestParameters: CancelAccessRequestV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public cancelAccessRequestV1(requestParameters: CancelAccessRequestV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public cancelAccessRequestV1(requestParameters: CancelAccessRequestV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public cancelAccessRequestV1(requestParameters: CancelAccessRequestV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public cancelAccessRequestV1(requestParameters: CancelAccessRequestV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const cancelAccessRequest = requestParameters?.cancelAccessRequest;
         if (cancelAccessRequest === null || cancelAccessRequest === undefined) {
@@ -335,7 +335,7 @@ export class AccessRequestsService extends BaseService {
         }
 
         let localVarPath = `/access-requests/v1/cancel`;
-        return this.httpClient.request<object>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: cancelAccessRequest,
@@ -625,7 +625,7 @@ export class AccessRequestsService extends BaseService {
             }
         }
 
-        let localVarPath = `/revocable-objects/v1`;
+        let localVarPath = `/revocable-objects/v1/identityId/${this.configuration.encodeParam({name: "identityId", value: identityId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/entitlementId/${this.configuration.encodeParam({name: "entitlementId", value: entitlementId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
         return this.httpClient.request<IdentityEntitlementDetails>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
@@ -813,7 +813,7 @@ export class AccessRequestsService extends BaseService {
 
     /**
      * Get accounts selections for identity
-     * Use this API to fetch account information for an identity against the items in an access request.  Used to fetch accountSelection for the AccessRequest prior to submitting for async processing.  __Machine identities__  * Must use &#x60;requestedForWithRequestedItems&#x60; with &#x60;identityType: MACHINE&#x60; on each entry.  * Fields &#x60;requestedFor&#x60; / &#x60;requestedItems&#x60; are not supported and should be omitted.  * Only &#x60;ENTITLEMENT&#x60; items are supported.  * Mixed human and machine identities in one request are not supported.  * Response identities use &#x60;type: MACHINE_IDENTITY&#x60;. Use the returned account &#x60;accountUuid&#x60; / &#x60;nativeIdentity&#x60; values when submitting the access request; invalid or mismatched account details are rejected on create.  * If the machine has no account on a requested source, the item may be returned with &#x60;accountsSelectionBlocked: true&#x60; and &#x60;accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE&#x60; (empty accounts on the response in that blocked case is expected).  * Same licensing, &#x60;machineIdentityAccessRequestEnabled&#x60;, and request-on-behalf-of rules as create access request apply. 
+     * Use this API to fetch account information for an identity against the items in an access request.  Used to fetch accountSelection for the AccessRequest prior to submitting for async processing.  __Machine identities__  * Must use &#x60;requestedForWithRequestedItems&#x60; with &#x60;identityType: MACHINE&#x60; on each entry.  * Fields &#x60;requestedFor&#x60; / &#x60;requestedItems&#x60; are not supported and should be omitted.  * Only &#x60;ENTITLEMENT&#x60; items are supported.  * Mixed human and machine identities in one request are not supported.  * Response identities use &#x60;type: MACHINE_IDENTITY&#x60;. Use the returned account &#x60;accountUuid&#x60; / &#x60;nativeIdentity&#x60; values when submitting the access request; invalid or mismatched account details are rejected on create.  * If the machine has no account on a requested source, the item may be returned with &#x60;accountsSelectionBlockedForItem: true&#x60; and &#x60;accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE&#x60; (empty accounts on the response in that blocked case is expected).  * Same licensing, &#x60;machineIdentityAccessRequestEnabled&#x60;, and request-on-behalf-of rules as create access request apply. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

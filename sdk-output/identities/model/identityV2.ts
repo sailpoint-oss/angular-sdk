@@ -7,8 +7,10 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { IdentityV2LifecycleState } from './identityV2LifecycleState';
+import { LifecycleStateDto } from './lifecycleStateDto';
+import { IdentityV2IdentityProfile } from './identityV2IdentityProfile';
 import { IdentityV2Manager } from './identityV2Manager';
+import { IdentityV2Source } from './identityV2Source';
 import { IdentityV2PrivilegeLevel } from './identityV2PrivilegeLevel';
 
 
@@ -69,7 +71,10 @@ export interface IdentityV2 {
      */
     disabled?: boolean;
     manager?: IdentityV2Manager | null;
-    lifecycleState?: IdentityV2LifecycleState;
+    /**
+     * Lifecycle state name and whether that state was set manually.
+     */
+    lifecycleState?: LifecycleStateDto | null;
     /**
      * Creation date of the identity.
      */
@@ -87,5 +92,95 @@ export interface IdentityV2 {
      */
     lastRefresh?: string | null;
     privilegeLevel?: IdentityV2PrivilegeLevel | null;
+    /**
+     * First name of the identity.
+     */
+    firstName?: string | null;
+    /**
+     * Last name of the identity.
+     */
+    lastName?: string | null;
+    /**
+     * Display name of the identity.
+     */
+    displayName?: string | null;
+    /**
+     * Primary email address of the identity.
+     */
+    email?: string | null;
+    /**
+     * Phone number of the identity.
+     */
+    phone?: string | null;
+    /**
+     * Status of the identity in SailPoint.
+     */
+    status?: string | null;
+    /**
+     * Employee number of the identity.
+     */
+    employeeNumber?: string | null;
+    /**
+     * Number of access items assigned to the identity.
+     */
+    accessCount?: number | null;
+    /**
+     * Number of entitlements assigned to the identity.
+     */
+    entitlementCount?: number | null;
+    /**
+     * Number of tags on the identity.
+     */
+    tagsCount?: number | null;
+    /**
+     * Number of roles assigned to the identity.
+     */
+    roleCount?: number | null;
+    /**
+     * Number of accounts of the identity.
+     */
+    accountCount?: number | null;
+    /**
+     * Number of access profiles assigned to the identity.
+     */
+    accessProfileCount?: number | null;
+    identityProfile?: IdentityV2IdentityProfile | null;
+    source?: IdentityV2Source | null;
+    /**
+     * Objects that the identity owns, grouped by object type (for example sources, entitlements, accessProfiles, roles, apps, governanceGroups). Each group is a list of references.
+     */
+    owns?: { [key: string]: any; } | null;
+    /**
+     * Map of the identity attributes of the identity.
+     */
+    attributes?: { [key: string]: any; } | null;
+    /**
+     * Tags on the identity.
+     */
+    tags?: Array<string> | null;
+    /**
+     * Name of the pod of the tenant.
+     */
+    pod?: string | null;
+    /**
+     * Name of the tenant.
+     */
+    org?: string | null;
+    /**
+     * IDs of the segments that the identity is in.
+     */
+    visibleSegments?: Array<string> | null;
+    /**
+     * Access items (roles, access profiles, entitlements) assigned to the identity.
+     */
+    access?: Array<{ [key: string]: any; }> | null;
+    /**
+     * Accounts of the identity.
+     */
+    accounts?: Array<{ [key: string]: any; }> | null;
+    /**
+     * Applications that the identity has access to.
+     */
+    apps?: Array<{ [key: string]: any; }> | null;
 }
 

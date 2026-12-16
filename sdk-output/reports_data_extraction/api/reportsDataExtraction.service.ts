@@ -50,8 +50,8 @@ export interface GetReportResultV1RequestParams {
 export interface GetReportV1RequestParams {
     /** Unique identifier of the task result which handled report */
     taskResultId: string;
-    /** Output format of the requested report file */
-    fileFormat: 'csv' | 'pdf';
+    /** Output format of the requested report file. The default is &#x60;csv&#x60;. */
+    fileFormat?: 'csv' | 'pdf';
     /** preferred Report file name, by default will be used report name from task result. */
     name?: string;
     /** Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId. */
@@ -195,18 +195,15 @@ export class ReportsDataExtractionService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getReportV1(requestParameters: GetReportV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/csv' | 'application/pdf' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Blob>;
-    public getReportV1(requestParameters: GetReportV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/csv' | 'application/pdf' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Blob>>;
-    public getReportV1(requestParameters: GetReportV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/csv' | 'application/pdf' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Blob>>;
-    public getReportV1(requestParameters: GetReportV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/csv' | 'application/pdf' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+    public getReportV1(requestParameters: GetReportV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/csv' | 'application/pdf' | 'application/zip' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Blob>;
+    public getReportV1(requestParameters: GetReportV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/csv' | 'application/pdf' | 'application/zip' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Blob>>;
+    public getReportV1(requestParameters: GetReportV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/csv' | 'application/pdf' | 'application/zip' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Blob>>;
+    public getReportV1(requestParameters: GetReportV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/csv' | 'application/pdf' | 'application/zip' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const taskResultId = requestParameters?.taskResultId;
         if (taskResultId === null || taskResultId === undefined) {
             throw new Error('Required parameter taskResultId was null or undefined when calling getReportV1.');
         }
         const fileFormat = requestParameters?.fileFormat;
-        if (fileFormat === null || fileFormat === undefined) {
-            throw new Error('Required parameter fileFormat was null or undefined when calling getReportV1.');
-        }
         const name = requestParameters?.name;
         const auditable = requestParameters?.auditable;
 
@@ -223,6 +220,7 @@ export class ReportsDataExtractionService extends BaseService {
         const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
             'application/csv',
             'application/pdf',
+            'application/zip',
             'application/json'
         ]);
         if (localVarHttpHeaderAcceptSelected !== undefined) {

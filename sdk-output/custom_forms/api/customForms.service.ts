@@ -37,8 +37,6 @@ import { FormInstanceResponse } from '../model/formInstanceResponse';
 // @ts-ignore
 import { ImportFormDefinitionsV1202Response } from '../model/importFormDefinitionsV1202Response';
 // @ts-ignore
-import { ImportFormDefinitionsV1RequestInner } from '../model/importFormDefinitionsV1RequestInner';
-// @ts-ignore
 import { ListFormDefinitionsByTenantResponse } from '../model/listFormDefinitionsByTenantResponse';
 // @ts-ignore
 import { ListFormElementDataByElementIDResponse } from '../model/listFormElementDataByElementIDResponse';
@@ -47,9 +45,13 @@ import { ListFormInstancesByTenantResponse } from '../model/listFormInstancesByT
 // @ts-ignore
 import { ListPredefinedSelectOptionsResponse } from '../model/listPredefinedSelectOptionsResponse';
 // @ts-ignore
+import { Operation2 } from '../model/operation2';
+// @ts-ignore
 import { PreviewDataSourceResponse } from '../model/previewDataSourceResponse';
 // @ts-ignore
 import { SearchFormDefinitionsByTenantV1400Response } from '../model/searchFormDefinitionsByTenantV1400Response';
+// @ts-ignore
+import { SearchFormDefinitionsByTenantV1401Response } from '../model/searchFormDefinitionsByTenantV1401Response';
 
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -123,21 +125,21 @@ export interface GetFormInstanceFileV1RequestParams {
 
 export interface ImportFormDefinitionsV1RequestParams {
     /** Body is the request payload to import form definitions */
-    body?: Array<ImportFormDefinitionsV1RequestInner>;
+    body?: Array<ExportFormDefinitionsByTenantV1200ResponseInner>;
 }
 
 export interface PatchFormDefinitionV1RequestParams {
     /** Form definition ID */
     formDefinitionID: string;
     /** Body is the request payload to patch a form definition, check: https://jsonpatch.com */
-    body?: Array<{ [key: string]: object; }>;
+    body?: Array<Operation2>;
 }
 
 export interface PatchFormInstanceV1RequestParams {
     /** Form instance ID */
     formInstanceID: string;
     /** Body is the request payload to patch a form instance, check: https://jsonpatch.com */
-    body?: Array<{ [key: string]: object; }>;
+    body?: Array<Operation2>;
 }
 
 export interface SearchFormDefinitionsByTenantV1RequestParams {
@@ -466,9 +468,9 @@ export class CustomFormsService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public deleteFormDefinitionV1(requestParameters: DeleteFormDefinitionV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public deleteFormDefinitionV1(requestParameters: DeleteFormDefinitionV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public deleteFormDefinitionV1(requestParameters: DeleteFormDefinitionV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public deleteFormDefinitionV1(requestParameters: DeleteFormDefinitionV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public deleteFormDefinitionV1(requestParameters: DeleteFormDefinitionV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public deleteFormDefinitionV1(requestParameters: DeleteFormDefinitionV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public deleteFormDefinitionV1(requestParameters: DeleteFormDefinitionV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const formDefinitionID = requestParameters?.formDefinitionID;
         if (formDefinitionID === null || formDefinitionID === undefined) {
@@ -501,7 +503,7 @@ export class CustomFormsService extends BaseService {
         }
 
         let localVarPath = `/form-definitions/v1/${this.configuration.encodeParam({name: "formDefinitionID", value: formDefinitionID, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
-        return this.httpClient.request<object>('delete', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('delete', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,

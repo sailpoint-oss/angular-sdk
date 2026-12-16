@@ -230,7 +230,7 @@ export class ManagedClustersService extends BaseService {
 
     /**
      * Get managed cluster log configuration
-     * Get a managed cluster\&#39;s log configuration.
+     * Get a managed cluster\&#39;s log configuration. The API returns 204 when the cluster has no log configuration. If no managed cluster with the given ID exists, the API returns 400 (not 404).
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -406,7 +406,7 @@ export class ManagedClustersService extends BaseService {
 
     /**
      * Update managed cluster log configuration
-     * Update a managed cluster\&#39;s log configuration. You may only specify one of &#x60;durationMinutes&#x60; or &#x60;expiration&#x60;, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for &#x60;durationMinutes&#x60; is 240.
+     * Update a managed cluster\&#39;s log configuration. You may only specify one of &#x60;durationMinutes&#x60; or &#x60;expiration&#x60;, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for &#x60;durationMinutes&#x60; is 240. If no managed cluster with the given ID exists, the API returns 400 (not 404).
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

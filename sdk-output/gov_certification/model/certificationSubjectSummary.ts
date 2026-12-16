@@ -40,7 +40,7 @@ export interface CertificationSubjectSummary {
     /**
      * The name of the subject\'s manager
      */
-    subjectManagerName?: string;
+    subjectManagerName?: string | null;
     /**
      * The state of identity/subject
      */

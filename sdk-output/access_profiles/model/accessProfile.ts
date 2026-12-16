@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { AccessProfilePrivilegeLevel } from './accessProfilePrivilegeLevel';
 import { AccessProfileSourceRef } from './accessProfileSourceRef';
 import { AdditionalOwnerRef } from './additionalOwnerRef';
 import { OwnerReference } from './ownerReference';
@@ -67,5 +68,9 @@ export interface AccessProfile {
      * List of additional owner references beyond the primary owner. Each entry may be an identity (IDENTITY) or a governance group (GOVERNANCE_GROUP).
      */
     additionalOwners?: Array<AdditionalOwnerRef> | null;
+    /**
+     * Effective privilege level of the access profile, calculated from the entitlements it contains. Read-only. It is null when the privilege level has not been calculated.
+     */
+    readonly privilegeLevel?: AccessProfilePrivilegeLevel | null;
 }
 

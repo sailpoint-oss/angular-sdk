@@ -24,12 +24,12 @@ export interface Workflow {
      * Description of what the workflow accomplishes
      */
     description?: string;
-    definition?: WorkflowDefinition;
+    definition?: WorkflowDefinition | null;
     /**
      * Enable or disable the workflow.  Workflows cannot be created in an enabled state.
      */
     enabled?: boolean;
-    trigger?: WorkflowTrigger;
+    trigger?: WorkflowTrigger | null;
     /**
      * Workflow ID. This is a UUID generated upon creation.
      */
@@ -51,6 +51,18 @@ export interface Workflow {
      */
     modified?: string;
     modifiedBy?: WorkflowModifiedBy;
+    /**
+     * The number of times this workflow has been executed today. Only returned by the list endpoint, unless `includeExecCount` is `false`.
+     */
+    dailyExecutionCount?: number;
+    /**
+     * The daily execution count at which a runaway-workflow warning is raised. Only returned by the list endpoint, unless `includeExecCount` is `false`.
+     */
+    dailyExecutionCountWarningThreshold?: number;
+    /**
+     * The daily execution count at which the workflow is stopped. Only returned by the list endpoint, unless `includeExecCount` is `false`.
+     */
+    dailyExecutionCountLimitThreshold?: number;
     creator?: WorkflowAllOfCreator;
 }
 

@@ -19,7 +19,7 @@ import { ReviewableEntitlement } from './reviewableEntitlement';
 export interface AccessSummary { 
     access?: AccessSummaryAccess;
     entitlement?: ReviewableEntitlement | null;
-    accessProfile?: ReviewableAccessProfile;
+    accessProfile?: ReviewableAccessProfile | null;
     role?: ReviewableRole | null;
 }
 

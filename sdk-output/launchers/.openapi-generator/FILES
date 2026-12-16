@@ -6,6 +6,7 @@ GetLaunchersV1200Response.md
 GetLaunchersV1401Response.md
 GetLaunchersV1429Response.md
 Launcher.md
+LauncherError.md
 LauncherOwner.md
 LauncherReference.md
 LauncherRequest.md
@@ -15,6 +16,7 @@ LaunchersServicedeveloperSite_code_examples.yaml
 LocaleOrigin.md
 README.md
 StartLauncherV1200Response.md
+StartLauncherV1401Response.md
 api.base.service.ts
 api.module.ts
 api/api.ts
@@ -31,6 +33,7 @@ model/getLaunchersV1200Response.ts
 model/getLaunchersV1401Response.ts
 model/getLaunchersV1429Response.ts
 model/launcher.ts
+model/launcherError.ts
 model/launcherOwner.ts
 model/launcherReference.ts
 model/launcherRequest.ts
@@ -38,6 +41,7 @@ model/launcherRequestReference.ts
 model/localeOrigin.ts
 model/models.ts
 model/startLauncherV1200Response.ts
+model/startLauncherV1401Response.ts
 ng-package.json
 package.json
 param.ts

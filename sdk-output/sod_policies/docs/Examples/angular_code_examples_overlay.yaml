@@ -65,6 +65,7 @@
                 "id" : "2c9180a46faadee4016fb4e018c20639",
                 "name" : "Mitigating Control 1"
               } ],
+              "approvalGuidance" : "Approve only when the requester has a documented business need for both access items.",
               "type" : "GENERAL",
               "secondaryOwnerRefs" : [ {
                 "type" : "IDENTITY",
@@ -72,12 +73,18 @@
                 "name" : "Support"
               } ],
               "tags" : [ "TAG1", "TAG2" ],
+              "creatorRef" : {
+                "name" : "William Wilson",
+                "id" : "2c91808568c529c60168cca6f90c1313",
+                "type" : "IDENTITY"
+              },
               "name" : "policy-xyz",
               "modified" : "2020-01-01T00:00:00Z",
               "policyQuery" : "@access(id:0f11f2a4-7c94-4bf3-a2bd-742580fe3bdg) AND @access(id:0f11f2a4-7c94-4bf3-a2bd-742580fe3bdf)",
               "compensatingControls" : "Have a manager review the transaction decisions for their \"out of compliance\" employee",
               "id" : "0f11f2a4-7c94-4bf3-a2bd-742580fe3bde",
               "state" : "ENFORCED",
+              "preventSetting" : "ALLOW_WITH_JUSTIFICATION",
               "externalPolicyReference" : "XYZ policy"
             }; // SodPolicy
             this.api.createSodPolicyV1({ sodPolicy: sodPolicy }).subscribe({
@@ -456,6 +463,7 @@
                 "id" : "2c9180a46faadee4016fb4e018c20639",
                 "name" : "Mitigating Control 1"
               } ],
+              "approvalGuidance" : "Approve only when the requester has a documented business need for both access items.",
               "type" : "GENERAL",
               "secondaryOwnerRefs" : [ {
                 "type" : "IDENTITY",
@@ -463,12 +471,18 @@
                 "name" : "Support"
               } ],
               "tags" : [ "TAG1", "TAG2" ],
+              "creatorRef" : {
+                "name" : "William Wilson",
+                "id" : "2c91808568c529c60168cca6f90c1313",
+                "type" : "IDENTITY"
+              },
               "name" : "policy-xyz",
               "modified" : "2020-01-01T00:00:00Z",
               "policyQuery" : "@access(id:0f11f2a4-7c94-4bf3-a2bd-742580fe3bdg) AND @access(id:0f11f2a4-7c94-4bf3-a2bd-742580fe3bdf)",
               "compensatingControls" : "Have a manager review the transaction decisions for their \"out of compliance\" employee",
               "id" : "0f11f2a4-7c94-4bf3-a2bd-742580fe3bde",
               "state" : "ENFORCED",
+              "preventSetting" : "ALLOW_WITH_JUSTIFICATION",
               "externalPolicyReference" : "XYZ policy"
             }; // SodPolicy
             this.api.putSodPolicyV1({ id: id, sodPolicy: sodPolicy }).subscribe({

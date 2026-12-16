@@ -32,4 +32,7 @@ Name | Type | Description | Notes
 **lastModifiedBy** | **(optional)** `string` | The ID of the user who last modified the parameter. Empty when identity is not known. | [default to undefined]
 **privateFieldsLastModifiedAt** | **(optional)** `string` | ISO8606 format datetime of the time the secret fields were changed on the parameter. | [default to undefined]
 **privateFieldsLastModifiedBy** | **(optional)** `string` | The ID of the user who last modified the private fields. Empty when identity is not known. | [default to undefined]
+**enabled** | **(optional)** `boolean` | Whether the parameter is enabled and can be used by consumers. | [default to false]
+**hasReferences** | **(optional)** `boolean` | Whether one or more consumers (for example, sources) reference the parameter. | [default to false]
+**owner** | **(optional)** `ParameterStorageParameterOwner` |  | [default to undefined]
 

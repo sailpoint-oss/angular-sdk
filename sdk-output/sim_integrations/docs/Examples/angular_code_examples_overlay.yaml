@@ -111,7 +111,7 @@
       source: |
         import { Component, inject } from '@angular/core';
         import { SIMIntegrationsService } from '@sailpoint/angular-sdk/sim_integrations';
-        import { JsonPatch } from '@sailpoint/angular-sdk/sim_integrations';
+        import { JsonPatchOperation } from '@sailpoint/angular-sdk/sim_integrations';
 
         @Component({ selector: 'app-example', template: '' })
         export class ExampleComponent {
@@ -119,19 +119,13 @@
 
           patchBeforeProvisioningRuleV1(): void {
             const id: string = '12345'; // string
-            const jsonPatch: JsonPatch = {
-              "operations" : [ {
-                "op" : "replace",
-                "path" : "/description",
-                "value" : "New description"
-              }, {
-                "op" : "replace",
-                "path" : "/description",
-                "value" : "New description"
-              } ]
-            }; // JsonPatch
+            const jsonPatchOperation: Array<JsonPatchOperation> = {
+              "op" : "replace",
+              "path" : "/description",
+              "value" : "New description"
+            }; // Array<JsonPatchOperation>
             const xSailPointExperimental: string = 'true'; // string
-            this.api.patchBeforeProvisioningRuleV1({ id: id, jsonPatch: jsonPatch }).subscribe({
+            this.api.patchBeforeProvisioningRuleV1({ id: id, jsonPatchOperation: jsonPatchOperation }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
             });
@@ -145,7 +139,7 @@
       source: |
         import { Component, inject } from '@angular/core';
         import { SIMIntegrationsService } from '@sailpoint/angular-sdk/sim_integrations';
-        import { JsonPatch } from '@sailpoint/angular-sdk/sim_integrations';
+        import { JsonPatchOperation } from '@sailpoint/angular-sdk/sim_integrations';
 
         @Component({ selector: 'app-example', template: '' })
         export class ExampleComponent {
@@ -153,19 +147,13 @@
 
           patchSIMAttributesV1(): void {
             const id: string = '12345'; // string
-            const jsonPatch: JsonPatch = {
-              "operations" : [ {
-                "op" : "replace",
-                "path" : "/description",
-                "value" : "New description"
-              }, {
-                "op" : "replace",
-                "path" : "/description",
-                "value" : "New description"
-              } ]
-            }; // JsonPatch
+            const jsonPatchOperation: Array<JsonPatchOperation> = {
+              "op" : "replace",
+              "path" : "/description",
+              "value" : "New description"
+            }; // Array<JsonPatchOperation>
             const xSailPointExperimental: string = 'true'; // string
-            this.api.patchSIMAttributesV1({ id: id, jsonPatch: jsonPatch }).subscribe({
+            this.api.patchSIMAttributesV1({ id: id, jsonPatchOperation: jsonPatchOperation }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
             });

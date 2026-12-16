@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { DeployedProcess } from './deployedProcess';
 import { ManagedClientHealthIndicatorsBodyHealthIndicators } from './managedClientHealthIndicatorsBodyHealthIndicators';
 
 
@@ -21,15 +22,15 @@ export interface ManagedClientHealthIndicatorsBody {
     /**
      * Unique identifier for the health report
      */
-    id: string;
+    id: string | null;
     /**
      * Cluster ID the health report belongs to
      */
-    clusterId: string;
+    clusterId: string | null;
     /**
      * API user ID sending the health data
      */
-    apiUser: string;
+    apiUser: string | null;
     /**
      * ETag value for CCG version control
      */
@@ -45,23 +46,23 @@ export interface ManagedClientHealthIndicatorsBody {
     /**
      * Hostname of the Managed Client
      */
-    hostname: string;
+    hostname: string | null;
     /**
      * Internal IP address of the Managed Client
      */
-    internal_ip?: string;
+    internal_ip?: string | null;
     /**
      * Epoch timestamp (in millis) when last seen
      */
-    lastSeen?: string;
+    lastSeen?: string | null;
     /**
      * Seconds since last seen
      */
-    sinceSeen?: string;
+    sinceSeen?: string | null;
     /**
      * Milliseconds since last seen
      */
-    sinceSeenMillis?: string;
+    sinceSeenMillis?: string | null;
     /**
      * Indicates if this is a local development instance
      */
@@ -85,7 +86,7 @@ export interface ManagedClientHealthIndicatorsBody {
     /**
      * Product type (e.g., idn)
      */
-    product: string;
+    product: string | null;
     /**
      * VA version installed on the client
      */
@@ -93,44 +94,54 @@ export interface ManagedClientHealthIndicatorsBody {
     /**
      * Version of the platform on which VA is running
      */
-    platform_version: string;
+    platform_version: string | null;
     /**
      * Operating system version
      */
-    os_version: string;
+    os_version: string | null;
     /**
      * Operating system type
      */
-    os_type: string;
+    os_type: string | null;
     /**
      * Virtualization platform used
      */
-    hypervisor: string;
+    hypervisor: string | null;
     /**
-     * Consolidated health indicator status
+     * Consolidated health indicator status. Null when the client has reported no health indicators.
      */
-    consolidatedHealthIndicatorsStatus: ManagedClientHealthIndicatorsBodyConsolidatedHealthIndicatorsStatusEnum;
+    consolidatedHealthIndicatorsStatus: ManagedClientHealthIndicatorsBodyConsolidatedHealthIndicatorsStatusEnum | null;
     /**
      * The last CCG version for which notification was sent
      */
-    lastNotifiedCcgVersion?: string;
+    lastNotifiedCcgVersion?: string | null;
     /**
-     * Information about deployed processes
+     * Information about deployed processes. Null when the client has reported none.
      */
-    deployed_processes?: string | null;
-    health_indicators: ManagedClientHealthIndicatorsBodyHealthIndicators;
+    deployedProcesses?: Array<DeployedProcess> | null;
+    health_indicators: ManagedClientHealthIndicatorsBodyHealthIndicators | null;
 }
 export enum ManagedClientHealthIndicatorsBodyStatusEnum {
     Normal = 'NORMAL',
     Undefined = 'UNDEFINED',
+    NotConfigured = 'NOT_CONFIGURED',
+    NoClients = 'NO_CLIENTS',
+    Configuring = 'CONFIGURING',
     Warning = 'WARNING',
     Error = 'ERROR',
-    Failed = 'FAILED'
+    Failed = 'FAILED',
+    Busy = 'BUSY'
 };
 export enum ManagedClientHealthIndicatorsBodyConsolidatedHealthIndicatorsStatusEnum {
     Normal = 'NORMAL',
+    Undefined = 'UNDEFINED',
+    NotConfigured = 'NOT_CONFIGURED',
+    NoClients = 'NO_CLIENTS',
+    Configuring = 'CONFIGURING',
     Warning = 'WARNING',
-    Error = 'ERROR'
+    Error = 'ERROR',
+    Failed = 'FAILED',
+    Busy = 'BUSY'
 };
 
 

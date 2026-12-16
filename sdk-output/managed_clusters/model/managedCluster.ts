@@ -51,9 +51,9 @@ export interface ManagedCluster {
     redis?: ManagedClusterRedis;
     clientType: ManagedClientType | null;
     /**
-     * CCG version used by the ManagedCluster
+     * CCG version used by the ManagedCluster. Null for a new cluster that has no clients yet.
      */
-    ccgVersion: string;
+    ccgVersion: string | null;
     /**
      * boolean flag indicating whether or not the cluster configuration is pinned
      */
@@ -64,9 +64,9 @@ export interface ManagedCluster {
      */
     operational?: boolean;
     /**
-     * Cluster status
+     * Cluster status. Null for a new cluster that has no clients yet.
      */
-    status?: ManagedClusterStatusEnum;
+    status?: ManagedClusterStatusEnum | null;
     /**
      * Public key certificate
      */
@@ -81,9 +81,9 @@ export interface ManagedCluster {
     publicKey?: string | null;
     encryptionConfiguration?: ManagedClusterEncryptionConfig;
     /**
-     * Key describing any immediate cluster alerts
+     * Key describing any immediate cluster alerts. Null for a new cluster that has no clients yet.
      */
-    alertKey?: string;
+    alertKey?: string | null;
     /**
      * List of clients in a cluster
      */

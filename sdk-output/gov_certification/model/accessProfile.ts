@@ -23,7 +23,7 @@ export interface AccessProfile {
     /**
      * Information about the Access Profile
      */
-    description?: string;
+    description?: string | null;
     /**
      * Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the access profile contains any entitlements that are privileged. Retained for backward compatibility.
      * @deprecated
@@ -36,7 +36,7 @@ export interface AccessProfile {
     /**
      * The date at which a user\'s access expires
      */
-    endDate?: string;
+    endDate?: string | null;
     owner?: IdentityReference;
     /**
      * The name of the source for which this entitlement belongs
@@ -53,11 +53,11 @@ export interface AccessProfile {
     /**
      * Date the Access Profile was created.
      */
-    created?: string;
+    created?: string | null;
     /**
      * Date the Access Profile was last modified.
      */
-    modified?: string;
+    modified?: string | null;
     /**
      * A list of entitlement references associated to this access profile.
      */

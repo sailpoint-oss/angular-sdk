@@ -37,7 +37,8 @@
 
           createConnectorCustomizerVersionV1(): void {
             const id: string = 'b07dc46a-1498-4de8-bfbb-259a68e70c8a'; // string
-            this.api.createConnectorCustomizerVersionV1({ id: id }).subscribe({
+            const body: Blob = Custom MIME type example not yet supported: application/zip; // Blob
+            this.api.createConnectorCustomizerVersionV1({ id: id, body: body }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
             });

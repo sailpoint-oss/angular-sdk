@@ -7,11 +7,11 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { LocalizedMessage } from './localizedMessage';
+import { CompleteInvocationInputLocalizedError } from './completeInvocationInputLocalizedError';
 
 
 export interface CompleteInvocationInput { 
-    localizedError?: LocalizedMessage | null;
+    localizedError?: CompleteInvocationInputLocalizedError | null;
     /**
      * Trigger output that completed the invocation. Its schema is defined in the trigger definition.
      */

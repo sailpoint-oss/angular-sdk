@@ -17,6 +17,7 @@
               "access" : {
                 "ownerName" : "ownerName",
                 "name" : "name",
+                "commonAccessType" : "UNSET",
                 "description" : "description",
                 "id" : "id",
                 "type" : "ACCESS_PROFILE",
@@ -72,10 +73,10 @@
           private readonly api = inject(IAICommonAccessService);
 
           updateCommonAccessStatusInBulkV1(): void {
-            const commonAccessIDStatus: Array<CommonAccessIDStatus> = {
+            const commonAccessIDStatus: CommonAccessIDStatus = {
               "confirmedIds" : [ "046b6c7f-0b8a-43b9-b35d-6489e6daee91", "046b6c7f-0b8a-43b9-b35d-6489e6daee91" ],
               "deniedIds" : [ "046b6c7f-0b8a-43b9-b35d-6489e6daee91", "046b6c7f-0b8a-43b9-b35d-6489e6daee91" ]
-            }; // Array<CommonAccessIDStatus>
+            }; // CommonAccessIDStatus
             const xSailPointExperimental: string = 'true'; // string
             this.api.updateCommonAccessStatusInBulkV1({ commonAccessIDStatus: commonAccessIDStatus }).subscribe({
               next: (result) => console.log(result),

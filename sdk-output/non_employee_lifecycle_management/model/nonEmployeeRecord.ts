@@ -57,10 +57,10 @@ export interface NonEmployeeRecord {
     /**
      * When the request was last modified.
      */
-    modified?: string;
+    modified?: string | null;
     /**
      * When the request was created.
      */
-    created?: string;
+    created?: string | null;
 }
 

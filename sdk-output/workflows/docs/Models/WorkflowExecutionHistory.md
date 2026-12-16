@@ -21,7 +21,7 @@ import { WorkflowExecutionHistory } from '@sailpoint/angular-sdk/workflows';
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**definition** | **(optional)** `object` |  | [default to undefined]
-**history** | **(optional)** `object` |  | [default to undefined]
-**trigger** | **(optional)** `object` |  | [default to undefined]
+**definition** | **(optional)** `WorkflowDefinition` |  | [default to undefined]
+**history** | **(optional)** `Array<WorkflowExecutionEvent>` | List of workflow execution events for the given workflow execution | [default to undefined]
+**trigger** | **(optional)** `WorkflowTrigger` |  | [default to undefined]
 

@@ -31,9 +31,9 @@ export interface RequestabilityForRole {
     requireEndDate?: boolean;
     maxPermittedAccessDuration?: AccessDuration | null;
     /**
-     * List describing the steps in approving the request
+     * List describing the steps in approving the request. It can be null in responses from the v2 (Search Lite) APIs when there are no approval schemes.
      */
-    approvalSchemes?: Array<ApprovalSchemeForRole>;
+    approvalSchemes?: Array<ApprovalSchemeForRole> | null;
     dimensionSchema?: DimensionSchema;
     /**
      * The ID of the form definition used for the access request. If specified, the form is presented to the requester during the access request process.

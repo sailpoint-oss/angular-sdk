@@ -27,10 +27,14 @@ export interface HierarchicalRightSet {
      */
     description?: string | null;
     /**
-     * The category of the RightSet.
+     * The category of the RightSet. Null when the RightSet has no category.
      */
-    category?: string;
+    category?: string | null;
     nestedConfig?: NestedConfig;
+    /**
+     * The total number of descendant RightSets of this RightSet.
+     */
+    totalChildrenCount?: number;
     /**
      * List of child HierarchicalRightSets.
      */

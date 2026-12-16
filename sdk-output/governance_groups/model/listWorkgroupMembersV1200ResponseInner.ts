@@ -28,7 +28,7 @@ export interface ListWorkgroupMembersV1200ResponseInner {
     /**
      * Workgroup member identity email.
      */
-    email?: string;
+    email?: string | null;
 }
 export enum ListWorkgroupMembersV1200ResponseInnerTypeEnum {
     Identity = 'IDENTITY'

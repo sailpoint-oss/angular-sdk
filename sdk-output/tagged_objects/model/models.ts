@@ -1,6 +1,5 @@
 export * from './bulkAddTaggedObject';
 export * from './bulkRemoveTaggedObject';
-export * from './bulkTaggedObjectResponse';
 export * from './errorMessageDto';
 export * from './errorResponseDto';
 export * from './listTaggedObjectsV1401Response';

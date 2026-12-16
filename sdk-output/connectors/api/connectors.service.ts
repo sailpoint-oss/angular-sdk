@@ -202,7 +202,7 @@ export class ConnectorsService extends BaseService {
 
     /**
      * Delete connector by script name
-     * Delete a custom connector that using its script name.
+     * Delete a custom connector using its script name. The delete is idempotent: if no connector with this script name exists, the API returns 204 and deletes nothing.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

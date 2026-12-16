@@ -28,6 +28,7 @@
                 "id" : "2c91809773dee32014e13e122092014e",
                 "type" : "ENTITLEMENT"
               } ],
+              "privilegeLevel" : "",
               "created" : "2021-03-01T22:32:58.104Z",
               "description" : "Collection of entitlements to read/write the employee database",
               "source" : {
@@ -166,9 +167,7 @@
                 "id" : "2c91809773dee32014e13e122092014e",
                 "type" : "ENTITLEMENT"
               } ],
-              "privilegeLevel" : {
-                "effective" : "MEDIUM"
-              },
+              "privilegeLevel" : "",
               "created" : "2021-03-01T22:32:58.104Z",
               "description" : "Collection of entitlements to read/write the employee database",
               "source" : {
@@ -346,7 +345,7 @@
             });
           }
         }
-- path: /access-profiles/v2/bulk-delete
+- path: /access-profiles/v2/access-profile-bulk-delete
   method: post
   xCodeSample:
     - lang: Angular

@@ -42,7 +42,7 @@
           }
         }
 - path: /identity-attributes/v1/bulk-delete
-  method: delete
+  method: post
   xCodeSample:
     - lang: Angular
       label: SDK_tools/sdk/angular/identity_attributes/methods/identity-attributes#delete-identity-attributes-in-bulk-v1
@@ -57,7 +57,8 @@
 
           deleteIdentityAttributesInBulkV1(): void {
             const identityAttributeNames: IdentityAttributeNames = {
-              "ids" : [ "name", "displayName" ]
+              "ids" : [ "name", "displayName" ],
+              "ensureNotUsedInCorrelation" : false
             }; // IdentityAttributeNames
             this.api.deleteIdentityAttributesInBulkV1({ identityAttributeNames: identityAttributeNames }).subscribe({
               next: (result) => console.log(result),

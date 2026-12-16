@@ -36,7 +36,7 @@ export interface AttributeDTO {
      */
     type?: string;
     /**
-     * An array of object types this attributes values can be applied to. Possible values are \"all\" or \"entitlement\". Value \"all\" means this attribute can be used with all object types that are supported.
+     * An array of object types this attributes values can be applied to. Possible values are \"general\" or \"entitlement\". Value \"general\" means this attribute can be used with all object types that are supported. The values \"role\" and \"accessProfile\" are also accepted when they are enabled for the tenant. Create accepts exactly one object type.
      */
     objectTypes?: Array<string> | null;
     /**

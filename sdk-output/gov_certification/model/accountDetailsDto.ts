@@ -42,7 +42,7 @@ export interface AccountDetailsDto {
     /**
      * A description of the account
      */
-    description?: string;
+    description?: string | null;
     /**
      * Indicates if the account is currently disabled
      */
@@ -66,7 +66,7 @@ export interface AccountDetailsDto {
     /**
      * The unique ID of the account as determined by the account schema
      */
-    uuid?: string;
+    uuid?: string | null;
     /**
      * Indicates if the account has been manually correlated to an identity
      */
@@ -76,11 +76,11 @@ export interface AccountDetailsDto {
      */
     hasEntitlements?: boolean;
     identity?: BaseReferenceDto;
-    sourceOwner?: BaseReferenceDto;
+    sourceOwner?: BaseReferenceDto | null;
     /**
-     * A string list containing the owning source\'s features
+     * A comma-separated list of the features of the owning source. It is null when the source has no features.
      */
-    features?: string;
+    features?: string | null;
     /**
      * Creation date of the Object
      */

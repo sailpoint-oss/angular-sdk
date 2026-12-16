@@ -12,20 +12,10 @@
 /**
  * The data type of the value field
  */
-export interface OutlierValueType { 
-    /**
-     * The data type of the value field
-     */
-    name?: OutlierValueTypeNameEnum;
-    /**
-     * The position of the value type
-     */
-    ordinal?: number;
-}
-export enum OutlierValueTypeNameEnum {
+export enum OutlierValueType {
+
     Integer = 'INTEGER',
+
     Float = 'FLOAT'
-};
-
-
+}
 

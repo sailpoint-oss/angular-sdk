@@ -7,6 +7,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { DeployedProcess } from './deployedProcess';
+import { HealthIndicatorCategory } from './healthIndicatorCategory';
 
 
 /**
@@ -60,9 +62,9 @@ export interface ManagedClient {
      */
     readonly status?: ManagedClientStatusEnum | null;
     /**
-     * Type of the ManagedClient (VA, CCG)
+     * Type of the ManagedClient (VA, CCG). Null when the client was created without a type.
      */
-    type: string;
+    type: string | null;
     /**
      * Cluster Type of the ManagedClient
      */
@@ -91,6 +93,22 @@ export interface ManagedClient {
      * The provisioning status of the ManagedClient
      */
     readonly provisionStatus?: ManagedClientProvisionStatusEnum | null;
+    /**
+     * Health indicators reported by the Managed Client, grouped by category (for example `container`, `memory` or `cpu`). Null when the client has reported no health indicators.
+     */
+    readonly healthIndicators?: { [key: string]: HealthIndicatorCategory; } | null;
+    /**
+     * The consolidated status of all health indicators of the Managed Client. Null when there are no health indicators.
+     */
+    readonly consolidatedHealthIndicatorsStatus?: ManagedClientConsolidatedHealthIndicatorsStatusEnum | null;
+    /**
+     * Indicates whether the Managed Client runs CPOS (the containerized platform).
+     */
+    readonly cpos?: boolean;
+    /**
+     * The processes deployed on the Managed Client. Null when the client has reported none.
+     */
+    readonly deployedProcesses?: Array<DeployedProcess> | null;
 }
 export enum ManagedClientStatusEnum {
     Normal = 'NORMAL',
@@ -113,6 +131,17 @@ export enum ManagedClientClusterTypeEnum {
 export enum ManagedClientProvisionStatusEnum {
     Provisioned = 'PROVISIONED',
     Draft = 'DRAFT'
+};
+export enum ManagedClientConsolidatedHealthIndicatorsStatusEnum {
+    Normal = 'NORMAL',
+    Undefined = 'UNDEFINED',
+    NotConfigured = 'NOT_CONFIGURED',
+    NoClients = 'NO_CLIENTS',
+    Configuring = 'CONFIGURING',
+    Warning = 'WARNING',
+    Error = 'ERROR',
+    Failed = 'FAILED',
+    Busy = 'BUSY'
 };
 
 

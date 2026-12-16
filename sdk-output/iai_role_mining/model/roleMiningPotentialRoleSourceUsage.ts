@@ -21,7 +21,7 @@ export interface RoleMiningPotentialRoleSourceUsage {
     /**
      * Email address for the identity
      */
-    email?: string;
+    email?: string | null;
     /**
      * The number of days there has been usage of the source by the identity.
      */

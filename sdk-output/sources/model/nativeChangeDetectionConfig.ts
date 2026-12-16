@@ -22,6 +22,10 @@ export interface NativeChangeDetectionConfig {
      */
     operations?: Array<NativeChangeDetectionConfigOperationsEnum>;
     /**
+     * A flag indicating that attribute values are compared case-sensitively when Native Change Detection looks for changes.
+     */
+    caseSensitive?: boolean;
+    /**
      * A flag indicating that all entitlements participate in Native Change Detection.
      */
     allEntitlements?: boolean;

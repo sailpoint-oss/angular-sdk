@@ -21,7 +21,7 @@ export interface CampaignSearchBasedParams {
     /**
      * The scope for the campaign. If the searchType is `Identity`, then one of `query` or `identityIds` must be set.
      */
-    query?: string;
+    query?: string | null;
     /**
      * A direct list of identities to include in this campaign. If the searchType is `Identity`, then one of `query` or `identityIds` must be set.
      */

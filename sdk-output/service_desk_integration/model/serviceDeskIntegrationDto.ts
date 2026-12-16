@@ -38,7 +38,10 @@ export interface ServiceDeskIntegrationDto {
      * Service Desk integration types:  - ServiceNowSDIM - ServiceNow 
      */
     type: string;
-    ownerRef?: OwnerDto;
+    /**
+     * Owner of the Service Desk integration. This is null when the integration has no owner.
+     */
+    ownerRef?: OwnerDto | null;
     clusterRef?: SourceClusterDto;
     /**
      * Deprecated. Use clusterRef instead. Cluster ID for the Service Desk integration.
@@ -56,5 +59,9 @@ export interface ServiceDeskIntegrationDto {
      */
     attributes: { [key: string]: any; };
     beforeProvisioningRule?: BeforeProvisioningRuleDto;
+    /**
+     * Indicates whether a credential provider is used for this Service Desk integration.
+     */
+    credentialProviderEnabled?: boolean;
 }
 

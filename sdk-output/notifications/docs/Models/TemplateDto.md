@@ -37,4 +37,5 @@ Name | Type | Description | Notes
 **modified** | **(optional)** `string` | The time when this template was last modified. This is auto-generated. | [default to undefined]
 **slackTemplate** | **(optional)** `TemplateDtoSlackTemplate` |  | [default to undefined]
 **teamsTemplate** | **(optional)** `TemplateDtoTeamsTemplate` |  | [default to undefined]
+**inboxTemplate** | **(optional)**  | The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version. | [default to undefined]
 

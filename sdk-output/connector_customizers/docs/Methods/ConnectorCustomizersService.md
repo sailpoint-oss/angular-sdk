@@ -77,8 +77,6 @@ export class ExampleComponent {
 Creates a connector customizer version
 Creates a new version for the customizer.
 
-**This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/create-connector-customizer-version-v-1)
 
 ### Parameters
@@ -89,6 +87,7 @@ The service takes one object that holds every parameter. Its type is `CreateConn
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **id** | `string` | The id of the connector customizer. |  [default to undefined]
+**body** | `Blob` | A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime. | 
 
 ### Return type
 
@@ -96,7 +95,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/zip
 - **Accept**: application/json
 
 ### Example
@@ -111,7 +110,8 @@ export class ExampleComponent {
 
   createConnectorCustomizerVersionV1(): void {
     const id: string = ; // The id of the connector customizer.
-    this.api.createConnectorCustomizerVersionV1({ id: id }).subscribe({
+    const body: Blob = ; // A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.
+    this.api.createConnectorCustomizerVersionV1({ id: id, body: body }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
     });

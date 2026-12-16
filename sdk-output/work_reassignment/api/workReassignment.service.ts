@@ -66,6 +66,10 @@ export interface GetEvaluateReassignmentConfigurationV1RequestParams {
     configType: ConfigTypeEnum;
     /** Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - &#x60;SELF_REVIEW_DELEGATION&#x60;: This will exclude delegations of self-review reassignments */
     exclusionFilters?: Array<string>;
+    /** ID of the identity that requested the work item (for example, the requester of an access request). Required together with &#x60;requestedFor&#x60; unless &#x60;exclusionFilters&#x60; contains &#x60;SELF_REVIEW_DELEGATION&#x60;; otherwise the API returns 400. */
+    requestedBy?: string;
+    /** ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with &#x60;requestedBy&#x60; unless &#x60;exclusionFilters&#x60; contains &#x60;SELF_REVIEW_DELEGATION&#x60;; otherwise the API returns 400. */
+    requestedFor?: string;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }
@@ -261,9 +265,9 @@ export class WorkReassignmentService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getEvaluateReassignmentConfigurationV1(requestParameters: GetEvaluateReassignmentConfigurationV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<EvaluateResponse>>;
-    public getEvaluateReassignmentConfigurationV1(requestParameters: GetEvaluateReassignmentConfigurationV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<EvaluateResponse>>>;
-    public getEvaluateReassignmentConfigurationV1(requestParameters: GetEvaluateReassignmentConfigurationV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<EvaluateResponse>>>;
+    public getEvaluateReassignmentConfigurationV1(requestParameters: GetEvaluateReassignmentConfigurationV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<EvaluateResponse>;
+    public getEvaluateReassignmentConfigurationV1(requestParameters: GetEvaluateReassignmentConfigurationV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<EvaluateResponse>>;
+    public getEvaluateReassignmentConfigurationV1(requestParameters: GetEvaluateReassignmentConfigurationV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<EvaluateResponse>>;
     public getEvaluateReassignmentConfigurationV1(requestParameters: GetEvaluateReassignmentConfigurationV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const identityId = requestParameters?.identityId;
         if (identityId === null || identityId === undefined) {
@@ -274,6 +278,8 @@ export class WorkReassignmentService extends BaseService {
             throw new Error('Required parameter configType was null or undefined when calling getEvaluateReassignmentConfigurationV1.');
         }
         const exclusionFilters = requestParameters?.exclusionFilters;
+        const requestedBy = requestParameters?.requestedBy;
+        const requestedFor = requestParameters?.requestedFor;
         const xSailPointExperimental = requestParameters?.xSailPointExperimental;
 
         let localVarQueryParameters = new HttpParams({encoder: this.encoder});
@@ -283,6 +289,10 @@ export class WorkReassignmentService extends BaseService {
                   <any>element, 'exclusionFilters');
             })
         }
+        localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
+          <any>requestedBy, 'requestedBy');
+        localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
+          <any>requestedFor, 'requestedFor');
 
         let localVarHeaders = this.defaultHeaders;
         if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
@@ -313,7 +323,7 @@ export class WorkReassignmentService extends BaseService {
         }
 
         let localVarPath = `/reassignment-configurations/v1/${this.configuration.encodeParam({name: "identityId", value: identityId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/evaluate/${this.configuration.encodeParam({name: "configType", value: configType, in: "path", style: "simple", explode: false, dataType: "ConfigTypeEnum", dataFormat: undefined})}`;
-        return this.httpClient.request<Array<EvaluateResponse>>('get', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<EvaluateResponse>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 params: localVarQueryParameters,

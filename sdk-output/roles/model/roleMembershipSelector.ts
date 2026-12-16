@@ -16,7 +16,10 @@ import { RoleMembershipSelectorType } from './roleMembershipSelectorType';
  * When present, specifies that the Role is to be granted to Identities which either satisfy specific criteria or which are members of a given list of Identities.
  */
 export interface RoleMembershipSelector { 
-    type?: RoleMembershipSelectorType;
+    /**
+     * Type of the Role\'s membership selector. It can be null in responses from the v2 (Search Lite) APIs when the role has no membership selector.
+     */
+    type?: RoleMembershipSelectorType | null;
     criteria?: RoleCriteriaLevel1 | null;
     /**
      * Defines role membership as being exclusive to the specified Identities, when type is IDENTITY_LIST.

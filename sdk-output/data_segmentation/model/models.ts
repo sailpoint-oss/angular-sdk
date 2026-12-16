@@ -4,6 +4,7 @@ export * from './errorMessageDto';
 export * from './errorResponseDto';
 export * from './expression';
 export * from './expressionChildrenInner';
+export * from './expressionMetadata';
 export * from './getDataSegmentIdentityMembershipV1401Response';
 export * from './getDataSegmentIdentityMembershipV1429Response';
 export * from './localeOrigin';

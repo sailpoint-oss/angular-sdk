@@ -732,7 +732,7 @@ export class TriggersService extends BaseService {
 
     /**
      * Update a subscription
-     * This API updates a trigger subscription in IdentityNow, using a full object representation. In other words, the existing   Subscription is completely replaced. The following fields are immutable:     * id    * triggerId     Attempts to modify these fields result in 400.
+     * This API updates a trigger subscription in IdentityNow, using a full object representation. In other words, the existing   Subscription is completely replaced. The following fields are immutable:     * id    * triggerId     The request body must include the subscription\&#39;s current &#x60;triggerId&#x60; and its &#x60;type&#x60;. If the &#x60;triggerId&#x60; is   missing, or it differs from the trigger ID of the existing subscription, the request fails with 400.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

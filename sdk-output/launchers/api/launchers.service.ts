@@ -27,9 +27,13 @@ import { GetLaunchersV1429Response } from '../model/getLaunchersV1429Response';
 // @ts-ignore
 import { Launcher } from '../model/launcher';
 // @ts-ignore
+import { LauncherError } from '../model/launcherError';
+// @ts-ignore
 import { LauncherRequest } from '../model/launcherRequest';
 // @ts-ignore
 import { StartLauncherV1200Response } from '../model/startLauncherV1200Response';
+// @ts-ignore
+import { StartLauncherV1401Response } from '../model/startLauncherV1401Response';
 
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -53,7 +57,7 @@ export interface GetLauncherV1RequestParams {
 }
 
 export interface GetLaunchersV1RequestParams {
-    /** Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **description**: *sw*  **disabled**: *eq*  **name**: *sw* */
+    /** Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **disabled**: *eq*  **name**: *sw* */
     filters?: string;
     /** Pagination marker */
     next?: string;

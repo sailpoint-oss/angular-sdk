@@ -729,6 +729,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **limit** | `number` | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to 250]
 **offset** | `number` | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to 0]
+**includeExecCount** | `boolean` | Whether to return the daily execution counters of each workflow (&#x60;dailyExecutionCount&#x60;, &#x60;dailyExecutionCountWarningThreshold&#x60; and &#x60;dailyExecutionCountLimitThreshold&#x60;). Any value other than &#x60;false&#x60; returns them. | [optional] [default to true]
 
 ### Return type
 
@@ -752,6 +753,7 @@ export class ExampleComponent {
   listWorkflowsV1(): void {
     const limit: number = ; // Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional)
     const offset: number = ; // Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional)
+    const includeExecCount: boolean = ; // Whether to return the daily execution counters of each workflow (&#x60;dailyExecutionCount&#x60;, &#x60;dailyExecutionCountWarningThreshold&#x60; and &#x60;dailyExecutionCountLimitThreshold&#x60;). Any value other than &#x60;false&#x60; returns them. (optional)
     this.api.listWorkflowsV1({  }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),

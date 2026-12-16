@@ -18,8 +18,8 @@ import { ScheduleDays } from './scheduleDays';
  */
 export interface Schedule { 
     type: ScheduleType;
-    months?: ScheduleMonths;
-    days?: ScheduleDays;
+    months?: ScheduleMonths | null;
+    days?: ScheduleDays | null;
     hours: ScheduleHours;
     /**
      * A date-time in ISO-8601 format

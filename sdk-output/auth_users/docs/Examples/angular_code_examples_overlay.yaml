@@ -13,6 +13,7 @@
 
           getAuthUserV1(): void {
             const id: string = 'ef38f94347e94562b5bb8424a56397d8'; // string
+            const detailLevel: string = 'full'; // string
             this.api.getAuthUserV1({ id: id }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),

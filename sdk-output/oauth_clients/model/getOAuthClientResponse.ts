@@ -9,7 +9,6 @@
  */
 import { ClientType } from './clientType';
 import { GrantType } from './grantType';
-import { AccessType } from './accessType';
 
 
 export interface GetOAuthClientResponse { 
@@ -26,9 +25,9 @@ export interface GetOAuthClientResponse {
      */
     homepageUrl: string | null;
     /**
-     * A human-readable name for the API Client
+     * A human-readable name for the API Client. Null for API Clients that were created without a name.
      */
-    name: string;
+    name: string | null;
     /**
      * A description of the API Client
      */
@@ -48,8 +47,11 @@ export interface GetOAuthClientResponse {
     /**
      * A list of OAuth 2.0 grant types this API Client can be used with
      */
-    grantTypes: Array<GrantType>;
-    accessType: AccessType;
+    grantTypes: Array<GrantType> | null;
+    /**
+     * The access type (online or offline) of this API Client. Null for API Clients that were created without an access type.
+     */
+    accessType: GetOAuthClientResponseAccessTypeEnum | null;
     type: ClientType;
     /**
      * An indicator of whether the API Client can be used for requests internal to IDN
@@ -76,16 +78,35 @@ export interface GetOAuthClientResponse {
      */
     modified: string;
     secret?: string | null;
-    metadata?: string | null;
+    /**
+     * Additional metadata of the API Client, as key-value pairs. Null when the API Client has no metadata.
+     */
+    metadata?: { [key: string]: any; } | null;
     /**
      * The date and time, down to the millisecond, when this API Client was last used to generate an access token. This timestamp does not get updated on every API Client usage, but only once a day. This property can be useful for identifying which API Clients are no longer actively used and can be removed.
      */
     lastUsed?: string | null;
     /**
+     * An indicator of whether users must give consent before the API Client can act for them in the authorization_code flow
+     */
+    consentRequired?: boolean;
+    /**
+     * Consent notification settings of the API Client. The API returns null when no consent notification is configured.
+     */
+    consentNotification?: any | null;
+    /**
+     * ID of the vendor integration that the API Client belongs to. Null when the API Client does not belong to a vendor integration.
+     */
+    integrationId?: string | null;
+    /**
      * Scopes of the API Client.
      */
     scope: Array<string> | null;
 }
+export enum GetOAuthClientResponseAccessTypeEnum {
+    Online = 'ONLINE',
+    Offline = 'OFFLINE'
+};
 
 
 

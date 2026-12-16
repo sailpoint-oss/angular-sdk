@@ -22,11 +22,11 @@ export interface WorkflowBody {
      * Description of what the workflow accomplishes
      */
     description?: string;
-    definition?: WorkflowDefinition;
+    definition?: WorkflowDefinition | null;
     /**
      * Enable or disable the workflow.  Workflows cannot be created in an enabled state.
      */
     enabled?: boolean;
-    trigger?: WorkflowTrigger;
+    trigger?: WorkflowTrigger | null;
 }
 

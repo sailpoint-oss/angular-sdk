@@ -49,8 +49,8 @@ export interface MachineIdentity {
      */
     sourceId?: string;
     /**
-     * The UUID associated to the machine identity directly aggregated from a source
+     * The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually.
      */
-    uuid?: string;
+    uuid?: string | null;
 }
 

@@ -29,4 +29,5 @@ Name | Type | Description | Notes
 **directConnect** | **(optional)** `boolean` | true if the source is a direct connect source | [default to false]
 **connectorMetadata** | **(optional)**  | A map containing metadata pertinent to the connector | [default to undefined]
 **status** | **(optional)** `string` | The connector status | [default to undefined]
+**licenses** | **(optional)** `Array<{ [key: string]: string; }>` | License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`). | [default to undefined]
 

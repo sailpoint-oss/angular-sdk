@@ -33,6 +33,10 @@ export interface RoleMiningEntitlement {
      */
     popularityInOrg?: number;
     /**
+     * The privilege level of the entitlement.
+     */
+    privilegeLevel?: string | null;
+    /**
      * The ID of the source/application.
      */
     sourceId?: string;

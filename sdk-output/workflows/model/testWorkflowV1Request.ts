@@ -7,12 +7,14 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { TestWorkflowV1RequestOptions } from './testWorkflowV1RequestOptions';
 
 
 export interface TestWorkflowV1Request { 
     /**
-     * The test input for the workflow.
+     * The test input for the workflow. It should resemble the payload that the trigger sends. It is optional; without it, the workflow runs with no trigger input.
      */
-    input: object;
+    input?: object;
+    options?: TestWorkflowV1RequestOptions;
 }
 

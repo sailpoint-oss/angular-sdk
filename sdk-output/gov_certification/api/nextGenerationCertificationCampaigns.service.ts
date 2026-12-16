@@ -1283,9 +1283,9 @@ export class NextGenerationCertificationCampaignsService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public deleteGovCertificationCampaignsV1(requestParameters: DeleteGovCertificationCampaignsV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public deleteGovCertificationCampaignsV1(requestParameters: DeleteGovCertificationCampaignsV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public deleteGovCertificationCampaignsV1(requestParameters: DeleteGovCertificationCampaignsV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public deleteGovCertificationCampaignsV1(requestParameters: DeleteGovCertificationCampaignsV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public deleteGovCertificationCampaignsV1(requestParameters: DeleteGovCertificationCampaignsV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public deleteGovCertificationCampaignsV1(requestParameters: DeleteGovCertificationCampaignsV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public deleteGovCertificationCampaignsV1(requestParameters: DeleteGovCertificationCampaignsV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const campaignsDeleteRequest = requestParameters?.campaignsDeleteRequest;
         if (campaignsDeleteRequest === null || campaignsDeleteRequest === undefined) {
@@ -1331,7 +1331,7 @@ export class NextGenerationCertificationCampaignsService extends BaseService {
         }
 
         let localVarPath = `/certification-campaigns/v1/campaigns/delete`;
-        return this.httpClient.request<object>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: campaignsDeleteRequest,

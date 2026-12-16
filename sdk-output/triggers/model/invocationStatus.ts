@@ -37,7 +37,7 @@ export interface InvocationStatus {
     /**
      * Invocation completed timestamp; empty fields imply invocation is in-flight or not completed. ISO-8601 in UTC.
      */
-    completed?: string;
+    completed?: string | null;
     startInvocationInput: StartInvocationInput;
     completeInvocationInput?: CompleteInvocationInput;
 }

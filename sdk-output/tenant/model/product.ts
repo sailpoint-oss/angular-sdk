@@ -16,9 +16,9 @@ export interface Product {
      */
     productName?: string;
     /**
-     * URL of the Product
+     * URL of the Product. Null for products that have no user interface URL.
      */
-    url?: string;
+    url?: string | null;
     /**
      * An identifier for a specific product-tenant combination
      */
@@ -30,16 +30,16 @@ export interface Product {
     /**
      * Right needed for the Product
      */
-    productRight?: string;
+    productRight?: string | null;
     /**
      * API URL of the Product
      */
     apiUrl?: string | null;
     licenses?: Array<License>;
     /**
-     * Additional attributes for a product
+     * Additional attributes for a product. Null when the product has no attributes.
      */
-    attributes?: { [key: string]: any; };
+    attributes?: { [key: string]: any; } | null;
     /**
      * Zone
      */

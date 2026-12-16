@@ -37,7 +37,7 @@ import { ListIdentityProfilesV1429Response } from '../model/listIdentityProfiles
 // @ts-ignore
 import { ObjectImportResult } from '../model/objectImportResult';
 // @ts-ignore
-import { TaskResultSimplified } from '../model/taskResultSimplified';
+import { TaskResultReference } from '../model/taskResultReference';
 
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -194,14 +194,14 @@ export class IdentityProfilesService extends BaseService {
 
     /**
      * Delete identity profile
-     * Delete an identity profile by ID. On success, this endpoint will return a reference to the bulk delete task result.
+     * Delete an identity profile by ID. On success, this endpoint will return a reference to the bulk delete task result.  The request does not check that the identity profile exists. An unknown ID also returns 202 with a task reference, and the task deletes nothing. While an identity task is in progress, the request returns 400.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public deleteIdentityProfileV1(requestParameters: DeleteIdentityProfileV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<TaskResultSimplified>;
-    public deleteIdentityProfileV1(requestParameters: DeleteIdentityProfileV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<TaskResultSimplified>>;
-    public deleteIdentityProfileV1(requestParameters: DeleteIdentityProfileV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<TaskResultSimplified>>;
+    public deleteIdentityProfileV1(requestParameters: DeleteIdentityProfileV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<TaskResultReference>;
+    public deleteIdentityProfileV1(requestParameters: DeleteIdentityProfileV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<TaskResultReference>>;
+    public deleteIdentityProfileV1(requestParameters: DeleteIdentityProfileV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<TaskResultReference>>;
     public deleteIdentityProfileV1(requestParameters: DeleteIdentityProfileV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const identityProfileId = requestParameters?.identityProfileId;
         if (identityProfileId === null || identityProfileId === undefined) {
@@ -234,7 +234,7 @@ export class IdentityProfilesService extends BaseService {
         }
 
         let localVarPath = `/identity-profiles/v1/${this.configuration.encodeParam({name: "identityProfileId", value: identityProfileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
-        return this.httpClient.request<TaskResultSimplified>('delete', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<TaskResultReference>('delete', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,
@@ -254,9 +254,9 @@ export class IdentityProfilesService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public deleteIdentityProfilesV1(requestParameters: DeleteIdentityProfilesV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<TaskResultSimplified>;
-    public deleteIdentityProfilesV1(requestParameters: DeleteIdentityProfilesV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<TaskResultSimplified>>;
-    public deleteIdentityProfilesV1(requestParameters: DeleteIdentityProfilesV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<TaskResultSimplified>>;
+    public deleteIdentityProfilesV1(requestParameters: DeleteIdentityProfilesV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<TaskResultReference>;
+    public deleteIdentityProfilesV1(requestParameters: DeleteIdentityProfilesV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<TaskResultReference>>;
+    public deleteIdentityProfilesV1(requestParameters: DeleteIdentityProfilesV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<TaskResultReference>>;
     public deleteIdentityProfilesV1(requestParameters: DeleteIdentityProfilesV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const requestBody = requestParameters?.requestBody;
         if (requestBody === null || requestBody === undefined) {
@@ -298,7 +298,7 @@ export class IdentityProfilesService extends BaseService {
         }
 
         let localVarPath = `/identity-profiles/v1/bulk-delete`;
-        return this.httpClient.request<TaskResultSimplified>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<TaskResultReference>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: requestBody,
@@ -697,9 +697,9 @@ export class IdentityProfilesService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public syncIdentityProfileV1(requestParameters: SyncIdentityProfileV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public syncIdentityProfileV1(requestParameters: SyncIdentityProfileV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public syncIdentityProfileV1(requestParameters: SyncIdentityProfileV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public syncIdentityProfileV1(requestParameters: SyncIdentityProfileV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public syncIdentityProfileV1(requestParameters: SyncIdentityProfileV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public syncIdentityProfileV1(requestParameters: SyncIdentityProfileV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public syncIdentityProfileV1(requestParameters: SyncIdentityProfileV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const identityProfileId = requestParameters?.identityProfileId;
         if (identityProfileId === null || identityProfileId === undefined) {
@@ -732,7 +732,7 @@ export class IdentityProfilesService extends BaseService {
         }
 
         let localVarPath = `/identity-profiles/v1/${this.configuration.encodeParam({name: "identityProfileId", value: identityProfileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/process-identities`;
-        return this.httpClient.request<object>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,

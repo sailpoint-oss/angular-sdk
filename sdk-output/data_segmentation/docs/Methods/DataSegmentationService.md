@@ -24,7 +24,7 @@ Method | HTTP request | Description
 [**get-data-segmentation-enabled-for-user-v1**](#get-data-segmentation-enabled-for-user-v1) | **GET** `/data-segments/v1/user-enabled/{identityId}` | Is segmentation enabled by identity
 [**list-data-segments-v1**](#list-data-segments-v1) | **GET** `/data-segments/v1` | Get segments
 [**patch-data-segment-v1**](#patch-data-segment-v1) | **PATCH** `/data-segments/v1/{segmentId}` | Update segment
-[**publish-data-segment-v1**](#publish-data-segment-v1) | **POST** `/data-segments/v1/{segmentId}` | Publish segment by id
+[**publish-data-segment-v1**](#publish-data-segment-v1) | **POST** `/data-segments/v1/publish` | Publish segments
 
 
 ## create-data-segment-v1
@@ -201,6 +201,7 @@ The service takes one object that holds every parameter. Its type is `GetDataSeg
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **segmentId** | `string` | The segment ID to retrieve. |  [default to undefined]
+**published** | `boolean` | This determines which version of the segment to return: the published version (&#x60;true&#x60;) or the unpublished draft (&#x60;false&#x60;). A segment that was never published has only a draft, so it returns 404 unless this is &#x60;false&#x60;. | [optional] [default to true]
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
 ### Return type
@@ -224,6 +225,7 @@ export class ExampleComponent {
 
   getDataSegmentV1(): void {
     const segmentId: string = ; // The segment ID to retrieve.
+    const published: boolean = ; // This determines which version of the segment to return: the published version (&#x60;true&#x60;) or the unpublished draft (&#x60;false&#x60;). A segment that was never published has only a draft, so it returns 404 unless this is &#x60;false&#x60;. (optional)
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
     this.api.getDataSegmentV1({ segmentId: segmentId }).subscribe({
       next: (result) => console.log(result),
@@ -305,10 +307,10 @@ Name | Type | Description  | Notes
 **enabled** | `boolean` | This boolean indicates whether the segment is currently active. Inactive segments have no effect. | [optional] [default to true]
 **unique** | `boolean` | This returns only one record if set to true and that would be the published record if exists. | [optional] [default to false]
 **published** | `boolean` | This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published | [optional] [default to true]
-**limit** | `number` | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to 250]
+**limit** | `number` | Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to 50]
 **offset** | `number` | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to 0]
 **count** | `boolean` | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count&#x3D;true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [optional] [default to false]
-**filters** | `string` | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw* | [optional] [default to undefined]
+**filters** | `string` | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le* | [optional] [default to undefined]
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
 ### Return type
@@ -334,10 +336,10 @@ export class ExampleComponent {
     const enabled: boolean = ; // This boolean indicates whether the segment is currently active. Inactive segments have no effect. (optional)
     const unique: boolean = ; // This returns only one record if set to true and that would be the published record if exists. (optional)
     const published: boolean = ; // This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published (optional)
-    const limit: number = ; // Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional)
+    const limit: number = ; // Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional)
     const offset: number = ; // Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional)
     const count: boolean = ; // If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count&#x3D;true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional)
-    const filters: string = ; // Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw* (optional)
+    const filters: string = ; // Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le* (optional)
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
     this.api.listDataSegmentsV1({  }).subscribe({
       next: (result) => console.log(result),
@@ -406,7 +408,7 @@ export class ExampleComponent {
 :::warning experimental
 This API is currently in an experimental state. The API is subject to change based on feedback and further testing. You must include the X-SailPoint-Experimental header and set it to `true` to use this endpoint.
 :::
-Publish segment by id
+Publish segments
 This will publish the segment so that it starts applying the segmentation to the desired users if enabled
 
 [API Spec](https://developer.sailpoint.com/docs/api/publish-data-segment-v-1)
@@ -418,9 +420,8 @@ The service takes one object that holds every parameter. Its type is `PublishDat
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-**segmentId** | `string` | The segmentId. |  [default to undefined]
-**requestBody** | `Array<string>` | A list of segment ids that you wish to publish | 
-**publishAll** | `boolean` | This flag decides whether you want to publish all unpublished or a list of specific segment ids | [optional] [default to true]
+**requestBody** | `Array<string>` | A list of segment ids that you wish to publish. Send an empty list when &#x60;PublishAll&#x60; is &#x60;true&#x60;. | 
+**publishAll** | `boolean` | This flag decides whether you want to publish all unpublished segments (&#x60;true&#x60;) or only the segment IDs in the request body (&#x60;false&#x60;). When it is &#x60;true&#x60;, the request body must be an empty list. When it is &#x60;false&#x60;, the request body must hold at least one segment ID. | [optional] [default to false]
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
 ### Return type
@@ -443,11 +444,10 @@ export class ExampleComponent {
   private readonly api = inject(DataSegmentationService);
 
   publishDataSegmentV1(): void {
-    const segmentId: string = ; // The segmentId.
-    const requestBody: Array<string> = ; // A list of segment ids that you wish to publish
-    const publishAll: boolean = ; // This flag decides whether you want to publish all unpublished or a list of specific segment ids (optional)
+    const requestBody: Array<string> = ; // A list of segment ids that you wish to publish. Send an empty list when &#x60;PublishAll&#x60; is &#x60;true&#x60;.
+    const publishAll: boolean = ; // This flag decides whether you want to publish all unpublished segments (&#x60;true&#x60;) or only the segment IDs in the request body (&#x60;false&#x60;). When it is &#x60;true&#x60;, the request body must be an empty list. When it is &#x60;false&#x60;, the request body must hold at least one segment ID. (optional)
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
-    this.api.publishDataSegmentV1({ segmentId: segmentId, requestBody: requestBody }).subscribe({
+    this.api.publishDataSegmentV1({ requestBody: requestBody }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
     });

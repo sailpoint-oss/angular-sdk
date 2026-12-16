@@ -22,13 +22,13 @@ export interface BulkApproveEntitlementRecommendationResult {
      */
     status?: BulkApproveEntitlementRecommendationResultStatusEnum;
     /**
-     * The reason for failure if status is FAILURE; null on success.
+     * The reason for failure if status is FAILED; null on success.
      */
     failedReason?: string | null;
 }
 export enum BulkApproveEntitlementRecommendationResultStatusEnum {
     Success = 'SUCCESS',
-    Failure = 'FAILURE'
+    Failed = 'FAILED'
 };
 
 

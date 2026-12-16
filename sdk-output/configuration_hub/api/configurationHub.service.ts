@@ -31,7 +31,7 @@ import { GetObjectMappingsV1401Response } from '../model/getObjectMappingsV1401R
 // @ts-ignore
 import { GetObjectMappingsV1429Response } from '../model/getObjectMappingsV1429Response';
 // @ts-ignore
-import { JsonPatch } from '../model/jsonPatch';
+import { JsonPatchOperation } from '../model/jsonPatchOperation';
 // @ts-ignore
 import { ListDeploysV1200Response } from '../model/listDeploysV1200Response';
 // @ts-ignore
@@ -156,7 +156,7 @@ export interface UpdateScheduledActionV1RequestParams {
     /** The ID of the scheduled action. */
     id: string;
     /** The JSON Patch document containing the changes to apply to the scheduled action. */
-    jsonPatch: JsonPatch;
+    jsonPatchOperation: Array<JsonPatchOperation>;
 }
 
 
@@ -171,7 +171,7 @@ export class ConfigurationHubService extends BaseService {
 
     /**
      * Create a deploy
-     * This API performs a deploy based on an existing daft.  **This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
+     * This API performs a deploy based on an existing daft.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -439,7 +439,7 @@ export class ConfigurationHubService extends BaseService {
 
     /**
      * Upload a configuration
-     * This API uploads a JSON configuration file into a tenant.  Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.  Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+     * This API uploads a JSON configuration file into a tenant.  Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.  Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -634,7 +634,7 @@ export class ConfigurationHubService extends BaseService {
 
     /**
      * Deletes an object mapping
-     * This deletes an existing object mapping. Source org should be \&quot;default\&quot; when deleting an object mapping that is not associated to any particular org. The request will need the following security scope: - sp:config-object-mapping:manage
+     * This deletes an existing object mapping. Source org should be \&quot;default\&quot; when deleting an object mapping that is not associated to any particular org. The request will need the following security scope: - sp:config-object-mapping:manage  If no object mapping with the given ID exists, the API returns 400 with detail code \&quot;400.1.409 Reference conflict\&quot; (not 404). The API returns 404 when no connection to the source org exists.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -1321,9 +1321,9 @@ export class ConfigurationHubService extends BaseService {
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling updateScheduledActionV1.');
         }
-        const jsonPatch = requestParameters?.jsonPatch;
-        if (jsonPatch === null || jsonPatch === undefined) {
-            throw new Error('Required parameter jsonPatch was null or undefined when calling updateScheduledActionV1.');
+        const jsonPatchOperation = requestParameters?.jsonPatchOperation;
+        if (jsonPatchOperation === null || jsonPatchOperation === undefined) {
+            throw new Error('Required parameter jsonPatchOperation was null or undefined when calling updateScheduledActionV1.');
         }
 
         let localVarHeaders = this.defaultHeaders;
@@ -1342,7 +1342,7 @@ export class ConfigurationHubService extends BaseService {
 
         // to determine the Content-Type header
         const consumes: string[] = [
-            'application/json-patch+json'
+            'application/json'
         ];
         const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
         if (httpContentTypeSelected !== undefined) {
@@ -1364,7 +1364,7 @@ export class ConfigurationHubService extends BaseService {
         return this.httpClient.request<ScheduledActionResponse>('patch', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
-                body: jsonPatch,
+                body: jsonPatchOperation,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,

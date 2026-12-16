@@ -1070,7 +1070,7 @@ export class NonEmployeeLifecycleManagementService extends BaseService {
             }
         }
 
-        let localVarPath = `/non-employee-sources/v1/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/schema-attributes-template/download`;
+        let localVarPath = `/non-employee-sources/v1/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/schema-attribute-template/download`;
         return this.httpClient.request<any>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,

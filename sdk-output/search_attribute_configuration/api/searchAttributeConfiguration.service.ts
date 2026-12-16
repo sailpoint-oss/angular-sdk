@@ -77,9 +77,9 @@ export class SearchAttributeConfigurationService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public createSearchAttributeConfigV1(requestParameters: CreateSearchAttributeConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public createSearchAttributeConfigV1(requestParameters: CreateSearchAttributeConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public createSearchAttributeConfigV1(requestParameters: CreateSearchAttributeConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public createSearchAttributeConfigV1(requestParameters: CreateSearchAttributeConfigV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public createSearchAttributeConfigV1(requestParameters: CreateSearchAttributeConfigV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public createSearchAttributeConfigV1(requestParameters: CreateSearchAttributeConfigV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
     public createSearchAttributeConfigV1(requestParameters: CreateSearchAttributeConfigV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const searchAttributeConfig = requestParameters?.searchAttributeConfig;
         if (searchAttributeConfig === null || searchAttributeConfig === undefined) {
@@ -121,7 +121,7 @@ export class SearchAttributeConfigurationService extends BaseService {
         }
 
         let localVarPath = `/accounts/v1/search-attribute-config`;
-        return this.httpClient.request<object>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: searchAttributeConfig,

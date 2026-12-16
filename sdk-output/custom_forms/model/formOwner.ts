@@ -19,9 +19,13 @@ export interface FormOwner {
      */
     id?: string;
     /**
-     * Name of the form\'s owner.
+     * Name of the form\'s owner. Only used by the export and import endpoints, where the owner is a reference with type, id and name.
      */
     name?: string;
+    /**
+     * Name of the form\'s owner, read from the identity service. It is returned in responses and ignored in requests.
+     */
+    readonly fullName?: string;
 }
 export enum FormOwnerTypeEnum {
     Identity = 'IDENTITY'

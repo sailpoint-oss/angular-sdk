@@ -251,7 +251,7 @@ The service takes one object that holds every parameter. Its type is `PatchBefor
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **id** | `string` | SIM integration id |  [default to undefined]
-**jsonPatch** | `JsonPatch` | The JsonPatch object that describes the changes of SIM beforeProvisioningRule. | 
+**jsonPatchOperation** | `Array<JsonPatchOperation>` | The JsonPatch object that describes the changes of SIM beforeProvisioningRule. | 
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
 ### Return type
@@ -268,7 +268,7 @@ Name | Type | Description  | Notes
 ```typescript
 import { Component, inject } from '@angular/core';
 import { SIMIntegrationsService } from '@sailpoint/angular-sdk/sim_integrations';
-import { JsonPatch } from '@sailpoint/angular-sdk/sim_integrations';
+import { JsonPatchOperation } from '@sailpoint/angular-sdk/sim_integrations';
 
 @Component({ selector: 'app-example', template: '' })
 export class ExampleComponent {
@@ -276,9 +276,9 @@ export class ExampleComponent {
 
   patchBeforeProvisioningRuleV1(): void {
     const id: string = ; // SIM integration id
-    const jsonPatch: JsonPatch = ; // The JsonPatch object that describes the changes of SIM beforeProvisioningRule.
+    const jsonPatchOperation: Array<JsonPatchOperation> = ; // The JsonPatch object that describes the changes of SIM beforeProvisioningRule.
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
-    this.api.patchBeforeProvisioningRuleV1({ id: id, jsonPatch: jsonPatch }).subscribe({
+    this.api.patchBeforeProvisioningRuleV1({ id: id, jsonPatchOperation: jsonPatchOperation }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
     });
@@ -305,7 +305,7 @@ The service takes one object that holds every parameter. Its type is `PatchSIMAt
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **id** | `string` | SIM integration id |  [default to undefined]
-**jsonPatch** | `JsonPatch` | The JsonPatch object that describes the changes of SIM | 
+**jsonPatchOperation** | `Array<JsonPatchOperation>` | The JsonPatch object that describes the changes of SIM | 
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
 ### Return type
@@ -322,7 +322,7 @@ Name | Type | Description  | Notes
 ```typescript
 import { Component, inject } from '@angular/core';
 import { SIMIntegrationsService } from '@sailpoint/angular-sdk/sim_integrations';
-import { JsonPatch } from '@sailpoint/angular-sdk/sim_integrations';
+import { JsonPatchOperation } from '@sailpoint/angular-sdk/sim_integrations';
 
 @Component({ selector: 'app-example', template: '' })
 export class ExampleComponent {
@@ -330,9 +330,9 @@ export class ExampleComponent {
 
   patchSIMAttributesV1(): void {
     const id: string = ; // SIM integration id
-    const jsonPatch: JsonPatch = ; // The JsonPatch object that describes the changes of SIM
+    const jsonPatchOperation: Array<JsonPatchOperation> = ; // The JsonPatch object that describes the changes of SIM
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
-    this.api.patchSIMAttributesV1({ id: id, jsonPatch: jsonPatch }).subscribe({
+    this.api.patchSIMAttributesV1({ id: id, jsonPatchOperation: jsonPatchOperation }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
     });

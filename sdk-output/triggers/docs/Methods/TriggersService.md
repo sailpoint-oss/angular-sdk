@@ -523,7 +523,8 @@ This API updates a trigger subscription in IdentityNow, using a full object repr
   * triggerId
 
 
-  Attempts to modify these fields result in 400.
+  The request body must include the subscription's current `triggerId` and its `type`. If the `triggerId` is
+  missing, or it differs from the trigger ID of the existing subscription, the request fails with 400.
 
 [API Spec](https://developer.sailpoint.com/docs/api/update-subscription-v-1)
 

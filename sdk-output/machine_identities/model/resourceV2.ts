@@ -10,7 +10,7 @@
 
 
 /**
- * The source resource a machine identity is derived from.
+ * The source resource a machine identity is derived from. Null when the machine identity is not derived from a source resource, for example when it was created manually.
  */
 export interface ResourceV2 { 
     /**

@@ -76,6 +76,7 @@
 
           updateRecommendationsConfigV1(): void {
             const recommendationConfigDto: RecommendationConfigDto = {
+              "revokeOverDaysNotUsed" : 90,
               "recommenderFeatures" : [ "jobTitle", "location", "peer_group", "department", "active" ],
               "peerGroupPercentageThreshold" : 0.5,
               "runAutoSelectOnce" : false,

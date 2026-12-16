@@ -1,7 +1,9 @@
 export * from './accessCriteria';
 export * from './accessCriteriaCriteriaListInner';
 export * from './arrayInner';
+export * from './baseReferenceDto';
 export * from './conflictingAccessCriteria';
+export * from './dtoType';
 export * from './errorMessageDto';
 export * from './errorResponseDto';
 export * from './jsonPatchOperation';
@@ -20,6 +22,7 @@ export * from './selector';
 export * from './selectorType';
 export * from './sodPolicy';
 export * from './sodPolicyAllowedControlsInner';
+export * from './sodPolicyCreatorRef';
 export * from './sodPolicyOwnerRef';
 export * from './sodPolicySchedule';
 export * from './sodPolicySecondaryOwnerRefsInner';

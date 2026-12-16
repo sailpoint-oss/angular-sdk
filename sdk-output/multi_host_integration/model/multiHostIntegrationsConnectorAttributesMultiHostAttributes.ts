@@ -16,11 +16,11 @@ export interface MultiHostIntegrationsConnectorAttributesMultiHostAttributes {
     /**
      * Password.
      */
-    password?: string;
+    password?: string | null;
     /**
      * Connector file.
      */
-    connector_files?: string;
+    connector_files?: string | null;
     /**
      * Authentication type.
      */
@@ -28,6 +28,6 @@ export interface MultiHostIntegrationsConnectorAttributesMultiHostAttributes {
     /**
      * Username.
      */
-    user?: string;
+    user?: string | null;
 }
 

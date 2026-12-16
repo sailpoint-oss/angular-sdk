@@ -2,7 +2,10 @@
 .openapi-generator-ignore
 ArrayInner.md
 CreateExternalExecuteWorkflowV1200Response.md
+CreateExternalExecuteWorkflowV1401Response.md
+CreateExternalExecuteWorkflowV1401ResponseAnyOf.md
 CreateExternalExecuteWorkflowV1Request.md
+CreateWorkflowV1400Response.md
 CreateWorkflowV1Request.md
 ErrorMessageDto.md
 ErrorResponseDto.md
@@ -17,6 +20,8 @@ TestExternalExecuteWorkflowV1200Response.md
 TestExternalExecuteWorkflowV1Request.md
 TestWorkflowV1200Response.md
 TestWorkflowV1Request.md
+TestWorkflowV1RequestOptions.md
+TestWorkflowV1RequestOptionsSimulatedValue.md
 Workflow.md
 WorkflowAllOfCreator.md
 WorkflowBody.md
@@ -30,9 +35,12 @@ WorkflowLibraryActionExampleOutput.md
 WorkflowLibraryFormFields.md
 WorkflowLibraryOperator.md
 WorkflowLibraryTrigger.md
+WorkflowLibraryTriggerOutputTranslationRulesValue.md
+WorkflowLibraryTriggerRequiredActionsInner.md
 WorkflowModifiedBy.md
 WorkflowOAuthClient.md
 WorkflowTrigger.md
+WorkflowValidationError.md
 WorkflowsService.md
 WorkflowsServicedeveloperSite_code_examples.yaml
 api.base.service.ts
@@ -47,7 +55,10 @@ git_push.sh
 index.ts
 model/arrayInner.ts
 model/createExternalExecuteWorkflowV1200Response.ts
+model/createExternalExecuteWorkflowV1401Response.ts
+model/createExternalExecuteWorkflowV1401ResponseAnyOf.ts
 model/createExternalExecuteWorkflowV1Request.ts
+model/createWorkflowV1400Response.ts
 model/createWorkflowV1Request.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts
@@ -62,6 +73,8 @@ model/testExternalExecuteWorkflowV1200Response.ts
 model/testExternalExecuteWorkflowV1Request.ts
 model/testWorkflowV1200Response.ts
 model/testWorkflowV1Request.ts
+model/testWorkflowV1RequestOptions.ts
+model/testWorkflowV1RequestOptionsSimulatedValue.ts
 model/workflow.ts
 model/workflowAllOfCreator.ts
 model/workflowBody.ts
@@ -75,9 +88,12 @@ model/workflowLibraryActionExampleOutput.ts
 model/workflowLibraryFormFields.ts
 model/workflowLibraryOperator.ts
 model/workflowLibraryTrigger.ts
+model/workflowLibraryTriggerOutputTranslationRulesValue.ts
+model/workflowLibraryTriggerRequiredActionsInner.ts
 model/workflowModifiedBy.ts
 model/workflowOAuthClient.ts
 model/workflowTrigger.ts
+model/workflowValidationError.ts
 ng-package.json
 package.json
 param.ts

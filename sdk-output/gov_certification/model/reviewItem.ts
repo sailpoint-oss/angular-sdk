@@ -32,26 +32,30 @@ export interface ReviewItem {
     /**
      * The end date proposed as part of decision to sunset a user\'s access
      */
-    proposedEndDate?: string;
+    proposedEndDate?: string | null;
     /**
      * Comments for this review item
      */
-    comments?: string;
+    comments?: string | null;
     reviewData?: ReviewData;
     certificationSubjectSummary?: CertificationSubjectSummary;
-    actor?: IdentityReference;
+    actor?: IdentityReference | null;
     /**
-     * The name of the account to which this access profile belongs
+     * The name of the account to which this access profile belongs. It can be null.
      */
-    accountName?: string;
+    accountName?: string | null;
     /**
-     * The name of the source for which this access profile belongs
+     * The name of the source for which this access profile belongs. It can be null.
      */
-    sourceName?: string;
+    sourceName?: string | null;
     /**
      * Indicates whether the review item requires a reauthentication for the approver
      */
     reauthRequired?: boolean;
+    /**
+     * The effective privilege level of the access being reviewed. Possible values are HIGH, MEDIUM, LOW and NONE. Replaces the deprecated `privileged` flag of the reviewed access. Null when the privilege level is not known.
+     */
+    effectivePrivilege?: string | null;
 }
 
 

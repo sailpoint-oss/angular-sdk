@@ -6,6 +6,8 @@ ErrorMessageDto.md
 ErrorResponseDto.md
 IdentityAttributeConfig.md
 IdentityAttributePreview.md
+IdentityAttributePreviewPreviousValue.md
+IdentityAttributePreviewValue.md
 IdentityAttributeTransform.md
 IdentityExceptionReportReference.md
 IdentityPreviewRequest.md
@@ -27,7 +29,7 @@ LocaleOrigin.md
 ObjectImportResult.md
 README.md
 SpConfigMessage.md
-TaskResultSimplified.md
+TaskResultReference.md
 TransformDefinition.md
 api.base.service.ts
 api.module.ts
@@ -45,6 +47,8 @@ model/errorMessageDto.ts
 model/errorResponseDto.ts
 model/identityAttributeConfig.ts
 model/identityAttributePreview.ts
+model/identityAttributePreviewPreviousValue.ts
+model/identityAttributePreviewValue.ts
 model/identityAttributeTransform.ts
 model/identityExceptionReportReference.ts
 model/identityPreviewRequest.ts
@@ -64,7 +68,7 @@ model/localeOrigin.ts
 model/models.ts
 model/objectImportResult.ts
 model/spConfigMessage.ts
-model/taskResultSimplified.ts
+model/taskResultReference.ts
 model/transformDefinition.ts
 ng-package.json
 package.json

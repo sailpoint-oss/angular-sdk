@@ -1,4 +1,4 @@
-- path: /historical-identities/v1/{id}/compare/
+- path: /historical-identities/v1/{id}/compare/{accessType}
   method: get
   xCodeSample:
     - lang: Angular
@@ -71,7 +71,7 @@
           getHistoricalIdentityEventsV1(): void {
             const id: string = '8c190e6787aa4ed9a90bd9d5344523fb'; // string
             const from: string = '2024-03-01T13:00:00Z'; // string
-            const eventTypes: Array<string> = ["AccessAddedEvent","AccessRemovedEvent"]; // Array<string>
+            const eventTypes: Array<string> = ["AccessItemAssociated","AccessItemRemoved"]; // Array<string>
             const accessItemTypes: Array<string> = ["entitlement","account"]; // Array<string>
             const limit: number = 250; // number
             const offset: number = 0; // number

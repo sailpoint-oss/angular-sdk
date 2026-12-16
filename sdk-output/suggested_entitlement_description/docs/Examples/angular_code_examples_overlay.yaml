@@ -225,7 +225,7 @@
             });
           }
         }
-- path: /suggested-entitlement-descriptions/v1
+- path: /suggested-entitlement-descriptions/v1/{id}
   method: patch
   xCodeSample:
     - lang: Angular
@@ -296,9 +296,9 @@
           private readonly api = inject(SuggestedEntitlementDescriptionService);
 
           submitSedApprovalV1(): void {
-            const sedApproval: Array<SedApproval> = {
-              "items" : "016629d1-1d25-463f-97f3-c6686846650"
-            }; // Array<SedApproval>
+            const sedApproval: SedApproval = {
+              "items" : [ "016629d1-1d25-463f-97f3-c66868466502" ]
+            }; // SedApproval
             this.api.submitSedApprovalV1({ sedApproval: sedApproval }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),

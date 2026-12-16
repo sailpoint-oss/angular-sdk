@@ -8,6 +8,7 @@
  * Do not edit the class manually.
  */
 import { Intelmachineidentityowners } from './intelmachineidentityowners';
+import { Intelnhichangehistory } from './intelnhichangehistory';
 import { Intelmachinederived } from './intelmachinederived';
 import { Intelnhirisksignals } from './intelnhirisksignals';
 import { IntelAccessHistory } from './intelAccessHistory';

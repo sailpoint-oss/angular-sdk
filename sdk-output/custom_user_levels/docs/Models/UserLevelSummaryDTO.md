@@ -31,9 +31,10 @@ Name | Type | Description | Notes
 **translatedName** | **(optional)** `string` | The translated name of the UserLevel. | [default to undefined]
 **translatedGrant** | **(optional)** `string` | The translated grant message for the UserLevel. | [default to undefined]
 **translatedRemove** | **(optional)** `string` | The translated remove message for the UserLevel. | [default to undefined]
-**owner** | **(optional)** `PublicIdentity` |  | [default to undefined]
+**owner** | **(optional)** `OwnerReference` |  | [default to undefined]
 **status** | **(optional)** `string` | The status of the UserLevel. | [default to undefined]
 **created** | **(optional)** `string` | The creation timestamp of the UserLevel. | [default to undefined]
 **modified** | **(optional)** `string` | The last modification timestamp of the UserLevel. | [default to undefined]
-**associatedIdentitiesCount** | **(optional)** `number` | The count of associated identities for the UserLevel. | [default to undefined]
+**identityCount** | **(optional)** `number` | The number of identities that have the UserLevel. | [default to undefined]
+**translatedDescription** | **(optional)** `string` | The translated description of the UserLevel. | [default to undefined]
 

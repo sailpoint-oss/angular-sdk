@@ -20,8 +20,8 @@ export interface RevocabilityForRole {
      */
     denialCommentsRequired?: boolean | null;
     /**
-     * List describing the steps in approving the revocation request
+     * List describing the steps in approving the revocation request. It can be null in responses from the v2 (Search Lite) APIs when there are no approval schemes.
      */
-    approvalSchemes?: Array<ApprovalSchemeForRole>;
+    approvalSchemes?: Array<ApprovalSchemeForRole> | null;
 }
 

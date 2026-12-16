@@ -22,7 +22,7 @@ export interface LoadEntitlementTask {
     /**
      * The name of the task
      */
-    uniqueName?: string;
+    name?: string;
     /**
      * The description of the task
      */
@@ -35,6 +35,34 @@ export interface LoadEntitlementTask {
      * The creation date of the task
      */
     created?: string;
+    /**
+     * The date when the task was started. This is null when the task has not started.
+     */
+    launched?: string | null;
+    /**
+     * The date when the task completed. This is null when the task has not completed.
+     */
+    completed?: string | null;
+    /**
+     * Name of the parent task. This is null when the task has no parent.
+     */
+    parentName?: string | null;
+    /**
+     * Current state of the task. This is null when no progress is reported.
+     */
+    progress?: string | null;
+    /**
+     * Completion status of the task (for example SUCCESS or ERROR). This is null when the task has not completed.
+     */
+    completionStatus?: string | null;
+    /**
+     * Messages of the task, usually warnings or errors.
+     */
+    messages?: Array<{ [key: string]: any; }> | null;
+    /**
+     * Extra attributes of the task.
+     */
+    attributes?: { [key: string]: any; } | null;
     /**
      * Return values from the task
      */

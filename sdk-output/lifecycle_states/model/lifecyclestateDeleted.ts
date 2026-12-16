@@ -22,9 +22,9 @@ export interface LifecyclestateDeleted {
      */
     id?: string;
     /**
-     * Deleted lifecycle state\'s display name.
+     * Deleted lifecycle state\'s display name. Can be null, for example for a task result reference.
      */
-    name?: string;
+    name?: string | null;
 }
 export enum LifecyclestateDeletedTypeEnum {
     LifecycleState = 'LIFECYCLE_STATE',

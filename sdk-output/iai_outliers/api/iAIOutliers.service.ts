@@ -25,6 +25,8 @@ import { GetIdentityOutlierSnapshotsV1429Response } from '../model/getIdentityOu
 // @ts-ignore
 import { LatestOutlierSummary } from '../model/latestOutlierSummary';
 // @ts-ignore
+import { ListOutliersContributingFeatureAccessItemsV1404Response } from '../model/listOutliersContributingFeatureAccessItemsV1404Response';
+// @ts-ignore
 import { Outlier } from '../model/outlier';
 // @ts-ignore
 import { OutlierContributingFeature } from '../model/outlierContributingFeature';

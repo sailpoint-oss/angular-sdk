@@ -10,7 +10,7 @@
 
 
 /**
- * Primary owner of a machine identity exposed by the public list endpoint.
+ * Primary owner of a machine identity exposed by the public list endpoint. Null when no primary owner is configured or when your tenant does not return enriched public machine identity data.
  */
 export interface PublicMachineIdentityOwner { 
     /**

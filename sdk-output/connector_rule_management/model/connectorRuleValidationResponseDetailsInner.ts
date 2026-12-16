@@ -24,6 +24,6 @@ export interface ConnectorRuleValidationResponseDetailsInner {
     /**
      * a description of the issue in the code
      */
-    messsage?: string;
+    message: string;
 }
 

@@ -24,18 +24,18 @@ export interface ConnectorCustomizerUpdateResponse {
     /**
      * Connector customizer tenant id.
      */
-    tenantID?: string;
+    tenantId?: string;
     /**
      * Date-time when the connector customizer was created.
      */
     created?: string;
     /**
-     * Connector customizer image version.
+     * Connector customizer image version. Omitted when the customizer has no version yet.
      */
     imageVersion?: number;
     /**
-     * Connector customizer image id.
+     * Connector customizer image ID. Omitted when the customizer has no version yet.
      */
-    imageID?: string;
+    imageId?: string;
 }
 

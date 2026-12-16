@@ -21,6 +21,6 @@ export interface EntitlementReference {
     /**
      * Information about the entitlement
      */
-    description?: string;
+    description?: string | null;
 }
 

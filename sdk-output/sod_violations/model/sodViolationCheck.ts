@@ -18,8 +18,8 @@ export interface SodViolationCheck {
      */
     requestId: string;
     /**
-     * The date-time when this request was created.
+     * The date-time when the service received this violation check request.
      */
-    readonly created?: string;
+    readonly timestamp?: string;
 }
 

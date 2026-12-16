@@ -15,9 +15,9 @@ export interface AccessProfileApprovalScheme {
      */
     approverType?: AccessProfileApprovalSchemeApproverTypeEnum;
     /**
-     * ID of the specific approver, used only when approverType is GOVERNANCE_GROUP
+     * ID of the specific approver, used only when approverType is GOVERNANCE_GROUP. Null for the other approver types.
      */
-    approverId?: string;
+    approverId?: string | null;
 }
 export enum AccessProfileApprovalSchemeApproverTypeEnum {
     AppOwner = 'APP_OWNER',

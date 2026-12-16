@@ -42,7 +42,7 @@ Name | Type | Description | Notes
 **removeDateUpdateRequested** | **(optional)** `boolean` | If true, then the request is to change the remove date or sunset date. | [default to false]
 **currentRemoveDate** | **(optional)** `string` | The remove date or sunset date that was assigned at the time of the request. | [default to undefined]
 **startDate** | **(optional)** `string` | The date the role or access profile or entitlement is/will assigned to the specified identity. | [default to undefined]
-**startUpdateRequested** | **(optional)** `boolean` | If true, then the request is to change the start date or sunrise date. | [default to false]
+**startDateUpdateRequested** | **(optional)** `boolean` | If true, then the request is to change the start date or sunrise date. | [default to false]
 **currentStartDate** | **(optional)** `string` | The start date or sunrise date that was assigned at the time of the request. | [default to undefined]
 **sodViolationContext** | **(optional)** `SodViolationContextCheckCompleted` |  | [default to undefined]
 **clientMetadata** | **(optional)**  | Arbitrary key-value pairs, if any were included in the corresponding access request item | [default to undefined]
@@ -51,4 +51,6 @@ Name | Type | Description | Notes
 **maxPermittedAccessDuration** | **(optional)** `PendingApprovalMaxPermittedAccessDuration` |  | [default to undefined]
 **jitDetails** | **(optional)** `Array<EntitlementStateSnapshotJitDetail>` | JIT (Just-In-Time) details for the requested access item, if applicable. | [default to undefined]
 **form** | **(optional)** `PendingApprovalForm` |  | [default to undefined]
+**privileged** | **(optional)** `string` | Indicates whether the requested access item is privileged, if known. | [default to undefined]
+**assignmentContext** | **(optional)** `PendingApprovalAssignmentContext` |  | [default to undefined]
 

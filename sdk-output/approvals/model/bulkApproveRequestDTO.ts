@@ -14,13 +14,13 @@
  */
 export interface BulkApproveRequestDTO { 
     /**
-     * Array of Approval IDs to be bulk approved
+     * Array of Approval IDs (UUIDs) to be bulk approved. At least one ID is required (400 otherwise).
      */
-    approvalIds?: Array<string>;
+    approvalIds: Array<string>;
     /**
-     * Optional comment to include with the bulk approval request
+     * Comment to include with the bulk approval request. Required; an empty or blank comment is rejected with 400.
      */
-    comment?: string;
+    comment: string;
     /**
      * Additional attributes to include with the bulk approval request
      */

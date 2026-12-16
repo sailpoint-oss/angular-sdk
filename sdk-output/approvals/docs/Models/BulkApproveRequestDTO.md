@@ -21,7 +21,7 @@ import { BulkApproveRequestDTO } from '@sailpoint/angular-sdk/approvals';
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**approvalIds** | **(optional)** `Array<string>` | Array of Approval IDs to be bulk approved | [default to undefined]
-**comment** | **(optional)** `string` | Optional comment to include with the bulk approval request | [default to undefined]
+**approvalIds** | `Array<string>` | Array of Approval IDs (UUIDs) to be bulk approved. At least one ID is required (400 otherwise). | [default to undefined]
+**comment** | `string` | Comment to include with the bulk approval request. Required; an empty or blank comment is rejected with 400. | [default to undefined]
 **additionalAttributes** | **(optional)**  | Additional attributes to include with the bulk approval request | [default to undefined]
 

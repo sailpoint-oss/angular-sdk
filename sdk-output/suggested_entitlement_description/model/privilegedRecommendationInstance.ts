@@ -18,6 +18,14 @@ export interface PrivilegedRecommendationInstance {
      */
     id?: string;
     /**
+     * The ID of the entitlement.
+     */
+    entitlementId?: string | null;
+    /**
+     * The name of the entitlement.
+     */
+    entitlementName?: string | null;
+    /**
      * The entitlement attribute name.
      */
     attribute?: string;
@@ -53,5 +61,13 @@ export interface PrivilegedRecommendationInstance {
      * The timestamp when this instance was recommended.
      */
     recommendedAt?: string;
+    /**
+     * The ID of the identity that owns the source of the entitlement.
+     */
+    sourceOwnerId?: string | null;
+    /**
+     * The name of the owner of the entitlement. It is null when the entitlement has no owner.
+     */
+    entitlementOwnerName?: string | null;
 }
 

@@ -22,9 +22,9 @@ export interface SodRecipient {
      */
     id?: string;
     /**
-     * SOD policy recipient\'s display name.
+     * SOD policy recipient\'s display name. Can be `null` in schedule responses, because the schedule endpoints do not always resolve the display name.
      */
-    name?: string;
+    name?: string | null;
 }
 export enum SodRecipientTypeEnum {
     Identity = 'IDENTITY'

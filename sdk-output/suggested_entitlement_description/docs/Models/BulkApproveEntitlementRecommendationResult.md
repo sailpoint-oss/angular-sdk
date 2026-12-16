@@ -23,5 +23,5 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **(optional)** `string` | The unique identifier of the processed recommendation record. | [default to undefined]
 **status** | **(optional)** `string` | The outcome of the approval for this item. | [default to undefined]
-**failedReason** | **(optional)** `string` | The reason for failure if status is FAILURE; null on success. | [default to undefined]
+**failedReason** | **(optional)** `string` | The reason for failure if status is FAILED; null on success. | [default to undefined]
 

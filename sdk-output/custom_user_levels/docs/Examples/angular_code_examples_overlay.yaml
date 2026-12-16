@@ -220,7 +220,7 @@
       source: |
         import { Component, inject } from '@angular/core';
         import { CustomUserLevelsService } from '@sailpoint/angular-sdk/custom_user_levels';
-        import { JsonPatch } from '@sailpoint/angular-sdk/custom_user_levels';
+        import { JsonPatchOperation } from '@sailpoint/angular-sdk/custom_user_levels';
 
         @Component({ selector: 'app-example', template: '' })
         export class ExampleComponent {
@@ -228,19 +228,13 @@
 
           updateUserLevelV1(): void {
             const id: string = '6e110911-5984-491b-be74-2707980a46a7'; // string
-            const jsonPatch: JsonPatch = {
-              "operations" : [ {
-                "op" : "replace",
-                "path" : "/description",
-                "value" : "New description"
-              }, {
-                "op" : "replace",
-                "path" : "/description",
-                "value" : "New description"
-              } ]
-            }; // JsonPatch
+            const jsonPatchOperation: Array<JsonPatchOperation> = {
+              "op" : "replace",
+              "path" : "/description",
+              "value" : "New description"
+            }; // Array<JsonPatchOperation>
             const xSailPointExperimental: string = 'true'; // string
-            this.api.updateUserLevelV1({ id: id, jsonPatch: jsonPatch }).subscribe({
+            this.api.updateUserLevelV1({ id: id, jsonPatchOperation: jsonPatchOperation }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
             });

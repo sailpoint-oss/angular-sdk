@@ -8,9 +8,11 @@
  * Do not edit the class manually.
  */
 import { WorkflowLibraryAction } from './workflowLibraryAction';
+import { WorkflowLibraryTriggerOutputTranslationRulesValue } from './workflowLibraryTriggerOutputTranslationRulesValue';
 import { WorkflowLibraryOperator } from './workflowLibraryOperator';
 import { WorkflowLibraryTrigger } from './workflowLibraryTrigger';
 import { WorkflowLibraryFormFields } from './workflowLibraryFormFields';
+import { WorkflowLibraryTriggerRequiredActionsInner } from './workflowLibraryTriggerRequiredActionsInner';
 import { WorkflowLibraryActionExampleOutput } from './workflowLibraryActionExampleOutput';
 
 
@@ -55,6 +57,22 @@ export interface ListCompleteWorkflowLibraryV1200ResponseInner {
      * Example trigger payload if applicable
      */
     inputExample?: object | null;
+    /**
+     * JSON schema of the trigger payload, if the trigger defines one.
+     */
+    inputSchema?: { [key: string]: any; };
+    /**
+     * Example of the output that an `INTERNAL` trigger expects from the workflow, if applicable.
+     */
+    outputExample?: { [key: string]: any; };
+    /**
+     * For `INTERNAL` triggers, maps each output field of the trigger to the action and the path in the action\'s output that it is taken from.
+     */
+    outputTranslationRules?: { [key: string]: WorkflowLibraryTriggerOutputTranslationRulesValue; };
+    /**
+     * For `INTERNAL` triggers, the actions that the workflow must contain.
+     */
+    requiredActions?: Array<WorkflowLibraryTriggerRequiredActionsInner>;
     /**
      * Modes that the trigger uses, however no filterMode means the trigger is not filtered
      */

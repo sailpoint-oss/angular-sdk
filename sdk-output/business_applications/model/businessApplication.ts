@@ -7,11 +7,10 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { BusinessApplicationSource } from './businessApplicationSource';
 import { SanctionedStatus } from './sanctionedStatus';
-import { BusinessApplicationOwner } from './businessApplicationOwner';
 import { BusinessApplicationSignature } from './businessApplicationSignature';
 import { BusinessApplicationOrigin } from './businessApplicationOrigin';
+import { BaseReferenceDto } from './baseReferenceDto';
 import { BusinessApplicationAdditionalOwnersInner } from './businessApplicationAdditionalOwnersInner';
 
 
@@ -39,7 +38,7 @@ export interface BusinessApplication {
      * Signatures used to automatically correlate machine identities to this Business Application. Modifying this field requires the custom Business Application feature to be enabled.
      */
     signatures?: Array<BusinessApplicationSignature>;
-    owner?: BusinessApplicationOwner | null;
+    owner?: BaseReferenceDto | null;
     /**
      * Additional (secondary) owners of the Business Application.
      */
@@ -49,7 +48,7 @@ export interface BusinessApplication {
      */
     sanctionedStatus?: SanctionedStatus;
     readonly origin?: BusinessApplicationOrigin;
-    source?: BusinessApplicationSource | null;
+    source?: BaseReferenceDto | null;
     /**
      * Time the Business Application was created.
      */

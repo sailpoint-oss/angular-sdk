@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { AuthUserCapabilityDetailsInner } from './authUserCapabilityDetailsInner';
 
 
 export interface AuthUser { 
@@ -82,6 +83,14 @@ export interface AuthUser {
      * Array of the auth user\'s capabilities.
      */
     capabilities?: Array<AuthUserCapabilitiesEnum> | null;
+    /**
+     * Details of the auth user\'s capabilities, sorted by capability ID. The API returns this list only when the request has the query parameter `detailLevel=full` and the feature is enabled for the tenant. Otherwise it is null.
+     */
+    capabilityDetails?: Array<AuthUserCapabilityDetailsInner> | null;
+    /**
+     * Indicates whether the auth user is enabled.
+     */
+    enabled?: boolean;
 }
 export enum AuthUserCapabilitiesEnum {
     CertAdmin = 'CERT_ADMIN',

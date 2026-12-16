@@ -84,7 +84,7 @@
 
           getParameterReferencesV1(): void {
             const id: string = '58de858b-83d9-4563-9e15-7393594c684a'; // string
-            const sorters: string = 'consumerId,name'; // string
+            const sorters: string = 'id,name'; // string
             const limit: number = 250; // number
             const offset: number = 0; // number
             this.api.getParameterReferencesV1({ id: id }).subscribe({

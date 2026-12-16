@@ -23,6 +23,10 @@ export interface RoleMiningPotentialRoleExportResponse {
      * ID used to reference this export
      */
     exportId?: string;
+    /**
+     * The progress of this export, in percent.
+     */
+    progress?: number;
     status?: RoleMiningPotentialRoleExportState;
 }
 

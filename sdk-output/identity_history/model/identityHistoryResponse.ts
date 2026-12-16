@@ -23,9 +23,13 @@ export interface IdentityHistoryResponse {
      */
     snapshot?: string;
     /**
-     * the date when the identity was deleted
+     * the date when the identity was deleted. Null when the identity is not deleted.
      */
-    deletedDate?: string;
+    deletedDate?: string | null;
+    /**
+     * The date of the latest event of the identity. Null when the identity has no events, or when this date is not enabled for the tenant.
+     */
+    latestEventSnapshotDate?: string | null;
     /**
      * A map containing the count of each access item
      */

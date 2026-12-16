@@ -21,7 +21,7 @@ export interface AccessProfileUpdateItem {
     /**
      *  The HTTP response status code returned for an individual Access Profile that is requested for update during a bulk update operation.  > 201   - Access profile is updated successfully.  > 404   - Access profile not found. 
      */
-    status: string;
+    status: number;
     /**
      * Human readable status description and containing additional context information about success or failures etc. 
      */

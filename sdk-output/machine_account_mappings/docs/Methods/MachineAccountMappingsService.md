@@ -39,7 +39,7 @@ The service takes one object that holds every parameter. Its type is `CreateMach
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **sourceId** | `string` | Source ID. |  [default to undefined]
-**attributeMappings** | `AttributeMappings` |  | 
+**attributeMappings** | `Array<AttributeMappings>` | The list of machine account attribute mappings for the source. | 
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
 ### Return type
@@ -64,7 +64,7 @@ export class ExampleComponent {
 
   createMachineAccountMappingsV1(): void {
     const sourceId: string = ; // Source ID.
-    const attributeMappings: AttributeMappings = ; // 
+    const attributeMappings: Array<AttributeMappings> = ; // The list of machine account attribute mappings for the source.
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
     this.api.createMachineAccountMappingsV1({ sourceId: sourceId, attributeMappings: attributeMappings }).subscribe({
       next: (result) => console.log(result),
@@ -200,7 +200,7 @@ The service takes one object that holds every parameter. Its type is `SetMachine
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **sourceId** | `string` | Source ID. |  [default to undefined]
-**attributeMappings** | `AttributeMappings` |  | 
+**attributeMappings** | `Array<AttributeMappings>` | The list of machine account attribute mappings for the source. | 
 **xSailPointExperimental** | `string` | Use this header to enable this experimental API. | [optional] [default to &#39;true&#39;]
 
 ### Return type
@@ -225,7 +225,7 @@ export class ExampleComponent {
 
   setMachineAccountMappingsV1(): void {
     const sourceId: string = ; // Source ID.
-    const attributeMappings: AttributeMappings = ; // 
+    const attributeMappings: Array<AttributeMappings> = ; // The list of machine account attribute mappings for the source.
     const xSailPointExperimental: string = ; // Use this header to enable this experimental API. (optional)
     this.api.setMachineAccountMappingsV1({ sourceId: sourceId, attributeMappings: attributeMappings }).subscribe({
       next: (result) => console.log(result),

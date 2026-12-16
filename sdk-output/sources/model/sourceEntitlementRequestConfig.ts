@@ -8,7 +8,7 @@
  * Do not edit the class manually.
  */
 import { SourceEntitlementAccessRequestConfig } from './sourceEntitlementAccessRequestConfig';
-import { SourceEntitlementRevocationRequestConfig } from './sourceEntitlementRevocationRequestConfig';
+import { SourceEntitlementRequestConfigRevocationRequestConfig } from './sourceEntitlementRequestConfigRevocationRequestConfig';
 
 
 /**
@@ -16,6 +16,6 @@ import { SourceEntitlementRevocationRequestConfig } from './sourceEntitlementRev
  */
 export interface SourceEntitlementRequestConfig { 
     accessRequestConfig?: SourceEntitlementAccessRequestConfig;
-    revocationRequestConfig?: SourceEntitlementRevocationRequestConfig;
+    revocationRequestConfig?: SourceEntitlementRequestConfigRevocationRequestConfig | null;
 }
 

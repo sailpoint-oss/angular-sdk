@@ -22,7 +22,7 @@ Method | HTTP request | Description
 [**create-access-request-v1**](#create-access-request-v1) | **POST** `/access-requests/v1` | Submit access request
 [**get-access-request-config-v1**](#get-access-request-config-v1) | **GET** `/access-request-config/v1` | Get access request configuration
 [**get-access-request-config-v2**](#get-access-request-config-v2) | **GET** `/access-request-config/v2` | Get access request configuration
-[**get-entitlement-details-for-identity-v1**](#get-entitlement-details-for-identity-v1) | **GET** `/revocable-objects/v1` | Identity entitlement details
+[**get-entitlement-details-for-identity-v1**](#get-entitlement-details-for-identity-v1) | **GET** `/revocable-objects/v1/identityId/{identityId}/entitlementId/{entitlementId}` | Identity entitlement details
 [**list-access-request-status-v1**](#list-access-request-status-v1) | **GET** `/access-request-status/v1` | Access request status
 [**list-administrators-access-request-status-v1**](#list-administrators-access-request-status-v1) | **GET** `/access-request-administration/v1` | Access request status for administrators
 [**load-account-selections-v1**](#load-account-selections-v1) | **POST** `/access-requests/v1/accounts-selection` | Get accounts selections for identity
@@ -47,7 +47,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<object>`
+`Observable<void>` (empty response body)
 
 ### HTTP request headers
 
@@ -95,7 +95,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<object>`
+`Observable<void>` (empty response body)
 
 ### HTTP request headers
 
@@ -143,7 +143,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<object>`
+`Observable<void>` (empty response body)
 
 ### HTTP request headers
 
@@ -652,7 +652,7 @@ __Machine identities__
 values when submitting the access request; invalid or mismatched account details are rejected on create.
 
 * If the machine has no account on a requested source, the item may be returned with
-`accountsSelectionBlocked: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the
+`accountsSelectionBlockedForItem: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the
 response in that blocked case is expected).
 
 * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request

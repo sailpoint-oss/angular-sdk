@@ -21,7 +21,7 @@ export interface ServiceProviderConfiguration {
     /**
      * This allows basic login with the parameter prompt=true. This is often toggled on when debugging SAML authentication setup. When false, only org admins with MFA-enabled can bypass the IDP.
      */
-    bypassIdp?: boolean;
+    bypassIDP?: boolean;
     /**
      * This indicates whether or not the SAML configuration is valid.
      */

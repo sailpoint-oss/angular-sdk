@@ -19,6 +19,10 @@ export interface RecommendationConfigDto {
      */
     peerGroupPercentageThreshold?: number;
     /**
+     * The number of days that an entitlement can stay unused before the recommendation calculation recommends that it is revoked.
+     */
+    revokeOverDaysNotUsed?: number | null;
+    /**
      * If true, rulesRecommenderConfig will be refreshed with new programatically selected attribute and threshold values on the next pipeline run
      */
     runAutoSelectOnce?: boolean;

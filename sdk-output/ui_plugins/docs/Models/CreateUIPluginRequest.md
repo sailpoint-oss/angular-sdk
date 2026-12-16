@@ -21,7 +21,7 @@ import { CreateUIPluginRequest } from '@sailpoint/angular-sdk/ui_plugins';
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**alias** | `string` | Human-readable deterministic alias unique per tenant. Letters, numbers, dashes only; no leading/trailing/consecutive dashes. Normalized to lowercase on write. | [default to undefined]
+**alias** | `string` | Human-readable deterministic alias unique per tenant. Lowercase letters, numbers and dashes only; no leading/trailing/consecutive dashes. The service rejects uppercase letters with 400. | [default to undefined]
 **name** |  | Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`. | [default to undefined]
 **description** |  | Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`. | [default to undefined]
 **apiScopes** | **(optional)** `Array<string>` | OAuth scopes the plugin requests at registration. Defaults to `[]`. | [default to undefined]

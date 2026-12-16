@@ -26,7 +26,7 @@ export interface ExportPayload {
     /**
      * Additional options targeting specific objects related to each item in the includeTypes field
      */
-    objectOptions?: { [key: string]: ObjectExportImportOptions; };
+    objectOptions?: { [key: string]: ObjectExportImportOptions; } | null;
 }
 export enum ExportPayloadExcludeTypesEnum {
     AccessProfile = 'ACCESS_PROFILE',

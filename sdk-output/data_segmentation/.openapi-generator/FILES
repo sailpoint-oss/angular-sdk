@@ -8,6 +8,7 @@ ErrorMessageDto.md
 ErrorResponseDto.md
 Expression.md
 ExpressionChildrenInner.md
+ExpressionMetadata.md
 GetDataSegmentIdentityMembershipV1401Response.md
 GetDataSegmentIdentityMembershipV1429Response.md
 LocaleOrigin.md
@@ -36,6 +37,7 @@ model/errorMessageDto.ts
 model/errorResponseDto.ts
 model/expression.ts
 model/expressionChildrenInner.ts
+model/expressionMetadata.ts
 model/getDataSegmentIdentityMembershipV1401Response.ts
 model/getDataSegmentIdentityMembershipV1429Response.ts
 model/localeOrigin.ts

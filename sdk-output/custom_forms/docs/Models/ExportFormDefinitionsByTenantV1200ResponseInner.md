@@ -22,6 +22,6 @@ import { ExportFormDefinitionsByTenantV1200ResponseInner } from '@sailpoint/angu
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **object** | **(optional)** `FormDefinitionResponse` |  | [default to undefined]
-**self** | **(optional)** `ExportFormDefinitionsByTenantV1200ResponseInnerSelf` |  | [default to undefined]
+**self** | **(optional)** `FormDefinitionSelfImportExportDto` |  | [default to undefined]
 **version** | **(optional)** `number` |  | [default to undefined]
 

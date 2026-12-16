@@ -23,6 +23,10 @@ export interface RoleCriteriaLevel2 {
      */
     stringValue?: string | null;
     /**
+     * List of values to test the Identity attribute, Account attribute, or Entitlement specified in the key w/r/t the specified operation. Use either this field or stringValue for a leaf node, not both. More than one value is allowed only with the EQUALS operation, and the criteria then matches any of the values. It is null when stringValue is used and for AND and OR nodes.
+     */
+    values?: Array<string> | null;
+    /**
      * Array of child criteria. Required if the operation is AND or OR, otherwise it must be left null. A maximum of three levels of criteria are supported, including leaf nodes. Additionally, AND nodes can only be children or OR nodes and vice-versa.
      */
     children?: Array<RoleCriteriaLevel3> | null;

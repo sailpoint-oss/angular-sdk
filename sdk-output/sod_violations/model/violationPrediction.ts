@@ -18,5 +18,9 @@ export interface ViolationPrediction {
      * List of Violation Contexts
      */
     violationContexts?: Array<ViolationContext>;
+    /**
+     * The preventive setting that applies to the predicted violations. It tells the caller how to handle the access request, for example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. The value is `NONE` when no preventive setting applies, for example when no violation is predicted.
+     */
+    preventSetting?: string;
 }
 

@@ -8,43 +8,63 @@
  * Do not edit the class manually.
  */
 import { ApprovalConfigTimeoutConfig } from './approvalConfigTimeoutConfig';
+import { ApprovalConfigSlackConfig } from './approvalConfigSlackConfig';
 import { ApprovalConfigFallbackApprover } from './approvalConfigFallbackApprover';
 import { ApprovalConfigReminderConfig } from './approvalConfigReminderConfig';
 import { ApprovalConfigEscalationConfig } from './approvalConfigEscalationConfig';
+import { ApprovalConfigEmailConfig } from './approvalConfigEmailConfig';
 import { ApprovalConfigSerialChainInner } from './approvalConfigSerialChainInner';
 import { ApprovalConfigCronTimezone } from './approvalConfigCronTimezone';
+import { ApprovalConfigTeamsConfig } from './approvalConfigTeamsConfig';
 
 
 /**
  * Approval config Object
  */
 export interface ApprovalConfig { 
-    reminderConfig?: ApprovalConfigReminderConfig;
-    escalationConfig?: ApprovalConfigEscalationConfig;
-    timeoutConfig?: ApprovalConfigTimeoutConfig;
-    cronTimezone?: ApprovalConfigCronTimezone;
+    /**
+     * ID of the object that this configuration applies to. It depends on `scope`: the approval ID, the domain object ID (role, access profile, entitlement or other object), the approval type, or the tenant ID. Returned in lower case.
+     */
+    id?: string;
+    /**
+     * Level that this configuration applies to. Configurations put with scope ROLE, ACCESS_PROFILE or ENTITLEMENT are stored and returned as DOMAIN_OBJECT.
+     */
+    scope?: ApprovalConfigScopeEnum;
+    reminderConfig?: ApprovalConfigReminderConfig | null;
+    escalationConfig?: ApprovalConfigEscalationConfig | null;
+    timeoutConfig?: ApprovalConfigTimeoutConfig | null;
+    cronTimezone?: ApprovalConfigCronTimezone | null;
     /**
      * If the approval request has an approvalCriteria of SERIAL this chain will be used to determine the assignment order.
      */
-    serialChain?: Array<ApprovalConfigSerialChainInner>;
+    serialChain?: Array<ApprovalConfigSerialChainInner> | null;
     /**
      * Determines whether a comment is required when approving or rejecting the approval request.
      */
-    requiresComment?: ApprovalConfigRequiresCommentEnum;
-    fallbackApprover?: ApprovalConfigFallbackApprover;
+    requiresComment?: ApprovalConfigRequiresCommentEnum | null;
+    fallbackApprover?: ApprovalConfigFallbackApprover | null;
     /**
-     * Specifies how to treat the identity type \"MANAGER_OF\" when the requestee is a machine identity.
+     * Specifies how to treat the identity type \"MANAGER_OF\" when the requestee is a machine identity. If it is not set, the default is MANAGER_OF_REQUESTER.
      */
-    machineIdentityManagerAssignment?: ApprovalConfigMachineIdentityManagerAssignmentEnum;
+    machineIdentityManagerAssignment?: ApprovalConfigMachineIdentityManagerAssignmentEnum | null;
     /**
      * When true, all approvals will be created with the status \"PASSED\" effectively skipping the approval process. Note this field should only be used for Machine Account or Machine related approvals.
      */
-    circumventApprovalProcess?: boolean;
+    circumventApprovalProcess?: boolean | null;
     /**
      * OFF will prevent the approval request from being assigned to the requester or requestee by assigning it to their manager instead. DIRECT when the requester != requestee this will cause steps assigned directly to the requester to be auto-approved. INDIRECT when the requester != requestee this will cause steps assigned to the requester or a group containing the requester to be auto-approved. SELF_REQUEST will cause steps assigned to the requester or a group containing the requester to be auto-approved whether or not the requester is the same as the requestee. This field will only be effective if requestedTarget.reauthRequired is set to false, otherwise the approval will have to be manually approved.
      */
-    autoApprove?: ApprovalConfigAutoApproveEnum;
+    autoApprove?: ApprovalConfigAutoApproveEnum | null;
+    emailConfig?: ApprovalConfigEmailConfig | null;
+    teamsConfig?: ApprovalConfigTeamsConfig | null;
+    slackConfig?: ApprovalConfigSlackConfig | null;
 }
+export enum ApprovalConfigScopeEnum {
+    ApprovalRequest = 'APPROVAL_REQUEST',
+    DomainObject = 'DOMAIN_OBJECT',
+    ApprovalType = 'APPROVAL_TYPE',
+    Tenant = 'TENANT'
+};
 export enum ApprovalConfigRequiresCommentEnum {
     Approval = 'APPROVAL',
     Rejection = 'REJECTION',

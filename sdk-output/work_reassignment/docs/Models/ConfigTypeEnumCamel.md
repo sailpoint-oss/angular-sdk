@@ -26,4 +26,6 @@ import { ConfigTypeEnumCamel } from '@sailpoint/angular-sdk/work_reassignment';
 
 * `ManualTasks` (value: `'manualTasks'`)
 
+* `GenericApprovals` (value: `'genericApprovals'`)
+
 

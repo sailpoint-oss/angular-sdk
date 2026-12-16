@@ -12,6 +12,7 @@ import { SanctionedStatus } from './sanctionedStatus';
 import { ResourceV2 } from './resourceV2';
 import { MachineIdentityOwnersV2 } from './machineIdentityOwnersV2';
 import { MachineIdentityV2Source } from './machineIdentityV2Source';
+import { MachineIdentityV2PendingLifecycleAction } from './machineIdentityV2PendingLifecycleAction';
 import { MachineIdentityV2Risk } from './machineIdentityV2Risk';
 import { UserEntitlementV2 } from './userEntitlementV2';
 
@@ -42,9 +43,9 @@ export interface MachineidentityV2 {
      */
     attributes?: { [key: string]: any; };
     /**
-     * A map of attributes sourced from the connector during aggregation.
+     * A map of attributes sourced from the connector during aggregation. Null when connector attributes are not returned separately from `attributes`, or when the machine identity was created manually.
      */
-    connectorAttributes?: { [key: string]: any; };
+    connectorAttributes?: { [key: string]: any; } | null;
     /**
      * Indicates if the machine identity has been manually edited.
      */
@@ -53,7 +54,7 @@ export interface MachineidentityV2 {
      * Indicates if the machine identity has been manually created.
      */
     manuallyCreated?: boolean;
-    owners?: MachineIdentityOwnersV2;
+    owners?: MachineIdentityOwnersV2 | null;
     /**
      * The subtype value associated to the machine identity.
      */
@@ -63,30 +64,30 @@ export interface MachineidentityV2 {
      */
     sourceId?: string;
     /**
-     * The UUID associated to the machine identity directly aggregated from a source.
+     * The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually.
      */
-    uuid?: string;
+    uuid?: string | null;
     /**
      * The native identity associated to the machine identity directly aggregated from a source.
      */
     nativeIdentity?: string;
     /**
-     * The dataset id associated to the source from which the identity was retrieved.
+     * The dataset id associated to the source from which the identity was retrieved. Null for machine identities that were created manually.
      */
-    datasetId?: string;
+    datasetId?: string | null;
     /**
-     * The environment the machine identity belongs to.
+     * The environment the machine identity belongs to. Null when the environment is not known.
      */
-    environment?: string;
+    environment?: string | null;
     /**
-     * Indicates whether the machine identity still exists on the source.
+     * Indicates whether the machine identity still exists on the source. Manually created machine identities return `FALSE`.
      */
-    existsOnSource?: string;
+    readonly existsOnSource?: Machineidentityv2ExistsOnSourceEnum | null;
     /**
      * Operational status read from stored attributes.status; null when absent.
      */
     status?: string | null;
-    resource?: ResourceV2;
+    resource?: ResourceV2 | null;
     source?: MachineIdentityV2Source;
     /**
      * The user entitlements associated to the machine identity.
@@ -100,7 +101,7 @@ export interface MachineidentityV2 {
      * Derived sanctioned status from linked Business Applications; `UNKNOWN` when no refs are present. Available when Business Applications is enabled for the tenant; null when it is not enabled. Read-only on create and patch input.
      */
     readonly effectiveSanctionedStatus?: SanctionedStatus | null;
-    risk?: MachineIdentityV2Risk;
+    risk?: MachineIdentityV2Risk | null;
     /**
      * Entro back-reference. Present when Entro enrichment is enabled for the tenant. Null means the identity is not Entro-correlated. Read-only; written only by aggregation. Not returned on older machine-identity versions.
      */
@@ -117,7 +118,41 @@ export interface MachineidentityV2 {
      * Entro suspicious session count. Null means not Entro-correlated and is not the same as 0. Read-only; written only by aggregation.
      */
     readonly suspiciousSessionCount?: number | null;
+    pendingLifecycleAction?: MachineIdentityV2PendingLifecycleAction;
+    /**
+     * Indicates whether the agent plugin is installed. Null when the value is not known. Read-only; written only by aggregation.
+     */
+    readonly isPluginInstalled?: boolean | null;
+    /**
+     * The kind of endpoint agent. Set only for AI agents; null for other subtypes and when the source does not report a known kind.
+     */
+    readonly kind?: Machineidentityv2KindEnum | null;
+    /**
+     * Install time of an `installation` AI agent, in RFC 3339 format, as reported by the source. Null for other agents and subtypes.
+     */
+    readonly installedAt?: string | null;
+    /**
+     * Start time of a `process` AI agent, in RFC 3339 format, as reported by the source. Null for other agents and subtypes.
+     */
+    readonly startedAt?: string | null;
+    /**
+     * Last time the AI agent was seen on the endpoint, in UTC. Set only for AI agents; null when the source does not report it.
+     */
+    readonly lastSeen?: string | null;
+    /**
+     * Privilege level of the machine identity. Null when no privilege level is known.
+     */
+    readonly privilegeLevel?: string | null;
 }
+export enum Machineidentityv2ExistsOnSourceEnum {
+    True = 'TRUE',
+    False = 'FALSE',
+    NotApplicable = 'NOT_APPLICABLE'
+};
+export enum Machineidentityv2KindEnum {
+    Installation = 'installation',
+    Process = 'process'
+};
 
 
 

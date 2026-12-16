@@ -22,13 +22,13 @@ import { Product } from '@sailpoint/angular-sdk/tenant';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **productName** | **(optional)** `string` | Name of the Product | [default to undefined]
-**url** | **(optional)** `string` | URL of the Product | [default to undefined]
+**url** | **(optional)** `string` | URL of the Product. Null for products that have no user interface URL. | [default to undefined]
 **productTenantId** | **(optional)** `string` | An identifier for a specific product-tenant combination | [default to undefined]
 **productRegion** | **(optional)** `string` | Product region | [default to undefined]
 **productRight** | **(optional)** `string` | Right needed for the Product | [default to undefined]
 **apiUrl** | **(optional)** `string` | API URL of the Product | [default to undefined]
 **licenses** | **(optional)** `Array<License>` |  | [default to undefined]
-**attributes** | **(optional)**  | Additional attributes for a product | [default to undefined]
+**attributes** | **(optional)**  | Additional attributes for a product. Null when the product has no attributes. | [default to undefined]
 **zone** | **(optional)** `string` | Zone | [default to undefined]
 **status** | **(optional)** `string` | Status of the product | [default to undefined]
 **statusDateTime** | **(optional)** `string` | Status datetime | [default to undefined]

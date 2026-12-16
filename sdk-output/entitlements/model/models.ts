@@ -15,7 +15,6 @@ export * from './entitlementSourceResetBaseReferenceDto';
 export * from './entitlementV2';
 export * from './entitlementV2AccessModelMetadata';
 export * from './entitlementV2Owner';
-export * from './entitlementV2PrivilegeLevel';
 export * from './entitlementV2Source';
 export * from './entitlementmetadatabulkupdatebyfilterrequest';
 export * from './entitlementmetadatabulkupdatebyidrequest';

@@ -36,5 +36,13 @@ export interface ApprovalItemDetails {
      */
     value?: string | null;
     state?: WorkItemState;
+    /**
+     * Comment that the reviewer added when deciding this approval item. Null when there is no comment.
+     */
+    reviewerComment?: string | null;
+    /**
+     * When the reviewer added the comment. Null when there is no comment.
+     */
+    reviewerCommentDate?: string | null;
 }
 

@@ -7,16 +7,16 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { ManagerCorrelationMapping } from './managerCorrelationMapping';
 
 
-export interface SourceManagerCorrelationMapping { 
-    /**
-     * Name of the attribute to use for manager correlation. The value found on the account attribute will be used to lookup the manager\'s identity.
-     */
-    accountAttributeName?: string;
-    /**
-     * Name of the identity attribute to search when trying to find a manager using the value from the accountAttribute.
-     */
-    identityAttributeName?: string;
-}
+/**
+ * Filter object used during manager correlation to match incoming manager values to an existing manager\'s account/identity. This is null when the source has no manager correlation mapping. 
+ */
+/**
+ * @type SourceManagerCorrelationMapping
+ * Filter object used during manager correlation to match incoming manager values to an existing manager\'s account/identity. This is null when the source has no manager correlation mapping. 
+ * @export
+ */
+export type SourceManagerCorrelationMapping = ManagerCorrelationMapping;
 

@@ -12,16 +12,16 @@ import { MultiHostIntegrationsConnectorAttributesMultiHostAttributes } from './m
 
 
 /**
- * Connector specific configuration. This configuration will differ for Multi-Host Integration type.
+ * Connector specific configuration. This configuration will differ for Multi-Host Integration type. On create, the service copies the attributes of the connector template into this map, so values can be strings, numbers, booleans, arrays, objects or null (for example `maxAllowedSources` is the string \"250\").
  */
 export interface MultiHostIntegrationsConnectorAttributes { 
-  [key: string]: string | any;
+  [key: string]: any | any;
 
 
     /**
-     * Maximum sources allowed count of a Multi-Host Integration
+     * Maximum sources allowed count of a Multi-Host Integration, as a string from the connector template.
      */
-    maxAllowedSources?: number;
+    maxAllowedSources?: string;
     /**
      * Last upload sources count of a Multi-Host Integration
      */
@@ -32,14 +32,30 @@ export interface MultiHostIntegrationsConnectorAttributes {
      */
     multihost_status?: MultiHostIntegrationsConnectorAttributesMultihostStatusEnum;
     /**
-     * Show account schema
+     * Show account schema. The connector template sets this as the string \"true\" or \"false\".
      */
-    showAccountSchema?: boolean;
+    showAccountSchema?: MultiHostIntegrationsConnectorAttributesShowAccountSchemaEnum;
     /**
-     * Show entitlement schema
+     * Show entitlement schema. The connector template sets this as the string \"true\" or \"false\".
      */
-    showEntitlementSchema?: boolean;
+    showEntitlementSchema?: MultiHostIntegrationsConnectorAttributesShowEntitlementSchemaEnum;
     multiHostAttributes?: MultiHostIntegrationsConnectorAttributesMultiHostAttributes;
+    /**
+     * Names of the connector attributes that are multi-valued.
+     */
+    multiValuedAttributes?: Array<string> | null;
+    /**
+     * Names of the connector attributes that each source in the Multi-Host Integration can set.
+     */
+    sourceListAttributes?: Array<string> | null;
+    /**
+     * Percentage threshold from the connector template that specifies when to skip the delete phase.
+     */
+    deleteThresholdPercentage?: number | null;
+    /**
+     * Name of the before provisioning rule from the connector template. Null when there is none.
+     */
+    beforeProvisioningRule?: string | null;
 }
 export enum MultiHostIntegrationsConnectorAttributesMultihostStatusEnum {
     Ready = 'ready',
@@ -50,6 +66,14 @@ export enum MultiHostIntegrationsConnectorAttributesMultihostStatusEnum {
     AggregationScheduleInProgress = 'aggregationScheduleInProgress',
     DeleteInProgress = 'deleteInProgress',
     DeleteFailed = 'deleteFailed'
+};
+export enum MultiHostIntegrationsConnectorAttributesShowAccountSchemaEnum {
+    True = 'true',
+    False = 'false'
+};
+export enum MultiHostIntegrationsConnectorAttributesShowEntitlementSchemaEnum {
+    True = 'true',
+    False = 'false'
 };
 
 

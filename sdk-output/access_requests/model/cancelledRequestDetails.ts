@@ -7,7 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { OwnerDto } from './ownerDto';
+import { IdentityReferenceWithEmail } from './identityReferenceWithEmail';
 
 
 /**
@@ -18,7 +18,7 @@ export interface CancelledRequestDetails {
      * Comment made by the owner when cancelling the associated request.
      */
     comment?: string;
-    owner?: OwnerDto;
+    owner?: IdentityReferenceWithEmail;
     /**
      * Date comment was added by the owner when cancelling the associated request.
      */

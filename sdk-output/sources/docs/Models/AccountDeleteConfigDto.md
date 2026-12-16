@@ -22,5 +22,5 @@ import { AccountDeleteConfigDto } from '@sailpoint/angular-sdk/sources';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **approvalRequired** | **(optional)** `boolean` | Specifies if an account deletion request requires approval. | [default to false]
-**approvalConfig** | **(optional)** `ApprovalConfig` |  | [default to undefined]
+**approvalConfig** | **(optional)** `AccountDeleteConfigDtoApprovalConfig` |  | [default to undefined]
 

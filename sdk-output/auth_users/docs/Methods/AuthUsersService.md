@@ -38,6 +38,7 @@ The service takes one object that holds every parameter. Its type is `GetAuthUse
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **id** | `string` | Identity ID |  [default to undefined]
+**detailLevel** | `string` | Use &#x60;full&#x60; to also get &#x60;capabilityDetails&#x60; in the response. This works only when the feature is enabled for the tenant. Other values are ignored. | [optional] [default to undefined]
 
 ### Return type
 
@@ -60,6 +61,7 @@ export class ExampleComponent {
 
   getAuthUserV1(): void {
     const id: string = ; // Identity ID
+    const detailLevel: string = ; // Use &#x60;full&#x60; to also get &#x60;capabilityDetails&#x60; in the response. This works only when the feature is enabled for the tenant. Other values are ignored. (optional)
     this.api.getAuthUserV1({ id: id }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),

@@ -9,12 +9,8 @@
  */
 import { IntelAccessAccountWire } from './intelAccessAccountWire';
 import { Intelmachineaccountwire } from './intelmachineaccountwire';
-import { IntelAccountsSlice } from './intelAccountsSlice';
 
 
-/**
- * @type GetIntelIdentityAccountsV1200Response
- * @export
- */
-export type GetIntelIdentityAccountsV1200Response = Array<Intelmachineaccountwire> | IntelAccountsSlice;
+export interface GetIntelIdentityAccountsV1200Response { 
+}
 

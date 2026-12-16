@@ -45,5 +45,16 @@ export interface CampaignTemplate {
      */
     deadlineDuration?: string | null;
     campaign: Campaign2;
+    /**
+     * Migration status of a legacy campaign template. Only returned for legacy templates that have not been migrated to the new certification service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED. Read-only.
+     */
+    readonly migrationStatus?: CampaignTemplateMigrationStatusEnum;
 }
+export enum CampaignTemplateMigrationStatusEnum {
+    MigrationFailed = 'MIGRATION_FAILED',
+    Migrated = 'MIGRATED',
+    ToBeMigrated = 'TO_BE_MIGRATED'
+};
+
+
 

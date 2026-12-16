@@ -7,20 +7,24 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { RequestedAccountRef } from './requestedAccountRef';
 import { AccessRequestType } from './accessRequestType';
 import { AccessItemRequester } from './accessItemRequester';
+import { ProvisioningDetails } from './provisioningDetails';
+import { CancelledRequestDetails } from './cancelledRequestDetails';
+import { CommentDto } from './commentDto';
 import { ErrorMessageDto } from './errorMessageDto';
 import { RequestedItemStatusRequestedFor } from './requestedItemStatusRequestedFor';
-import { RequestedItemStatusSodViolationContext } from './requestedItemStatusSodViolationContext';
+import { RequestedItemStatusAccessRequestPolicyCheckDetails } from './requestedItemStatusAccessRequestPolicyCheckDetails';
+import { EntitlementStateSnapshotJitDetail } from './entitlementStateSnapshotJitDetail';
 import { AccessRequestPhases } from './accessRequestPhases';
-import { RequestedItemStatusPreApprovalTriggerDetails } from './requestedItemStatusPreApprovalTriggerDetails';
 import { RequestedItemStatusForm } from './requestedItemStatusForm';
-import { RequestedItemStatusProvisioningDetails } from './requestedItemStatusProvisioningDetails';
-import { RequestedItemStatusRequesterComment } from './requestedItemStatusRequesterComment';
+import { SodViolationContextCheckCompleted } from './sodViolationContextCheckCompleted';
+import { AccessRequestContext } from './accessRequestContext';
 import { ManualWorkItemDetails } from './manualWorkItemDetails';
-import { RequestedItemStatusCancelledRequestDetails } from './requestedItemStatusCancelledRequestDetails';
 import { RequestedItemStatusRequestState } from './requestedItemStatusRequestState';
 import { ApprovalStatusDto } from './approvalStatusDto';
+import { PreApprovalTriggerDetails } from './preApprovalTriggerDetails';
 
 
 export interface AccessRequestAdminItemStatus { 
@@ -36,7 +40,7 @@ export interface AccessRequestAdminItemStatus {
      * Type of requested object.
      */
     type?: AccessRequestAdminItemStatusTypeEnum | null;
-    cancelledRequestDetails?: RequestedItemStatusCancelledRequestDetails;
+    cancelledRequestDetails?: CancelledRequestDetails | null;
     /**
      * List of localized error messages, if any, encountered during the approval/provisioning process.
      */
@@ -73,10 +77,10 @@ export interface AccessRequestAdminItemStatus {
      * Type of identity the access was requested for. Requests without a stored identity type are returned as `HUMAN`. 
      */
     identityType?: AccessRequestAdminItemStatusIdentityTypeEnum;
-    requesterComment?: RequestedItemStatusRequesterComment;
-    sodViolationContext?: RequestedItemStatusSodViolationContext;
-    provisioningDetails?: RequestedItemStatusProvisioningDetails;
-    preApprovalTriggerDetails?: RequestedItemStatusPreApprovalTriggerDetails;
+    requesterComment?: CommentDto | null;
+    sodViolationContext?: SodViolationContextCheckCompleted | null;
+    provisioningDetails?: ProvisioningDetails | null;
+    preApprovalTriggerDetails?: PreApprovalTriggerDetails | null;
     /**
      * A list of Phases that the Access Request has gone through in order, to help determine the status of the request.
      */
@@ -110,6 +114,32 @@ export interface AccessRequestAdminItemStatus {
      */
     clientMetadata?: { [key: string]: string; } | null;
     form?: RequestedItemStatusForm;
+    /**
+     * ID of the separation of duties (SoD) violation record of this request item, if any.
+     */
+    sodViolationId?: string | null;
+    /**
+     * Separation of duties (SoD) policies that this request item violates, if any.
+     */
+    sodPoliciesViolated?: Array<{ [key: string]: any; }> | null;
+    accessRequestPolicyCheckDetails?: RequestedItemStatusAccessRequestPolicyCheckDetails | null;
+    accessRequestContext?: AccessRequestContext | null;
+    /**
+     * Indicates whether the requested access item is privileged, if known.
+     */
+    privileged?: string | null;
+    /**
+     * The accounts selected for the access to be provisioned on, in case the requested-for identity has multiple accounts on one or more sources.
+     */
+    requestedAccounts?: Array<RequestedAccountRef> | null;
+    /**
+     * The privilege level of the requested access item, if applicable.
+     */
+    privilegeLevel?: string | null;
+    /**
+     * JIT (Just-In-Time) details for the requested access item, if applicable.
+     */
+    jitDetails?: Array<EntitlementStateSnapshotJitDetail> | null;
 }
 export enum AccessRequestAdminItemStatusTypeEnum {
     AccessProfile = 'ACCESS_PROFILE',

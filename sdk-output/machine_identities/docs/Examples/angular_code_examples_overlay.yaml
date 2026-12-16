@@ -73,7 +73,11 @@
             const machineidentityv2: MachineidentityV2 = {
               "sourceId" : "6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa",
               "entroId" : "117923dfeaaf4a1ab09b6252ea369e44",
+              "isPluginInstalled" : true,
+              "privilegeLevel" : "HIGH",
+              "installedAt" : "2026-05-01T10:15:30Z",
               "description" : "Service account for nightly batch jobs",
+              "startedAt" : "2026-05-01T10:15:30Z",
               "owners" : {
                 "secondary" : [ {
                   "id" : "2c9180858082150f0180893dbaf44202",
@@ -85,6 +89,11 @@
                   "id" : "2c91808568c529c60168cca6f90c1313",
                   "type" : "IDENTITY"
                 }
+              },
+              "pendingLifecycleAction" : {
+                "requestId" : "8fc9a1e8-3f17-4a69-983f-bc9ca202f675",
+                "action" : "BLOCK",
+                "status" : "PROVISIONING"
               },
               "source" : {
                 "name" : "William Wilson",
@@ -135,9 +144,11 @@
               "connectorAttributes" : {
                 "objectguid" : "abc-123"
               },
+              "kind" : "installation",
               "nativeIdentity" : "abc:123:dddd",
               "effectiveSanctionedStatus" : "SANCTIONED",
               "environment" : "PRODUCTION",
+              "lastSeen" : "2026-05-02T08:00:00Z",
               "name" : "aName",
               "attributes" : {
                 "privilegeLevel" : "HIGH",
@@ -417,7 +428,7 @@
 
           getMachineIdentityDailyCountsV1(): void {
             const days: number = 30; // number
-            const entityType: string = 'machine_identity'; // 'machine_identity' | 'machine_account' | 'capability' | 'credential' | 'browser_profile'
+            const entityType: string = 'machine_identity'; // 'machine_identity' | 'machine_account' | 'capability' | 'credential' | 'credential_secret'
             const subType: string = 'AI Agent'; // string
             const xSailPointExperimental: string = 'true'; // string
             this.api.getMachineIdentityDailyCountsV1({  }).subscribe({

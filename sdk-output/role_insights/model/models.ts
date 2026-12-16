@@ -2,6 +2,7 @@ export * from './createRoleInsightRequestsV1401Response';
 export * from './createRoleInsightRequestsV1429Response';
 export * from './errorMessageDto';
 export * from './errorResponseDto';
+export * from './iAIErrorResponseDto';
 export * from './localeOrigin';
 export * from './roleInsight';
 export * from './roleInsightsEntitlement';

@@ -26,14 +26,18 @@ export interface PreferencesDto {
     /**
      * Modified date of preference.
      */
-    readonly modified?: string;
+    readonly modified?: string | null;
+    /**
+     * Returned by the set preferences endpoint. It is null.
+     */
+    readonly value?: string | null;
     /**
      * Optional CC recipients for email notifications for this key. Requires EMAIL to be included in `mediums`. Maximum of five entries. The same recipient cannot appear in both `ccList` and `bccList`.
      */
-    ccList?: Array<CcBccPreferenceEntry>;
+    ccList?: Array<CcBccPreferenceEntry> | null;
     /**
      * Optional BCC recipients for email notifications for this key. Requires EMAIL to be included in `mediums`. Maximum of five entries. The same recipient cannot appear in both `ccList` and `bccList`.
      */
-    bccList?: Array<CcBccPreferenceEntry>;
+    bccList?: Array<CcBccPreferenceEntry> | null;
 }
 

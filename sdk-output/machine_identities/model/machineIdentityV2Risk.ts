@@ -10,23 +10,24 @@
 
 
 /**
- * Risk data for the machine identity; null when no risk data has landed yet.
+ * Risk data for the machine identity; null when no risk data has landed yet. A machine identity that is not classified yet returns `severity` `UNKNOWN` with a null `score`.
  */
 export interface MachineIdentityV2Risk { 
     /**
-     * Normalised risk score 0.0-100.0.
+     * Normalised risk score 0.0-100.0. Null when the machine identity is not classified yet.
      */
-    score?: number;
+    score?: number | null;
     /**
-     * Risk severity bucket.
+     * Risk severity bucket. `UNKNOWN` when the machine identity is not classified yet.
      */
-    severity?: MachineIdentityV2RiskSeverityEnum;
+    severity?: MachineIdentityV2RiskSeverityEnum | null;
 }
 export enum MachineIdentityV2RiskSeverityEnum {
     Critical = 'CRITICAL',
     High = 'HIGH',
     Medium = 'MEDIUM',
-    Low = 'LOW'
+    Low = 'LOW',
+    Unknown = 'UNKNOWN'
 };
 
 

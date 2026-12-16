@@ -1,6 +1,7 @@
 .gitignore
 .openapi-generator-ignore
 ArrayInner.md
+DeployedProcess.md
 ErrorMessageDto.md
 ErrorResponseDto.md
 GetManagedClientsV1401Response.md
@@ -32,6 +33,7 @@ encoder.ts
 git_push.sh
 index.ts
 model/arrayInner.ts
+model/deployedProcess.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts
 model/getManagedClientsV1401Response.ts

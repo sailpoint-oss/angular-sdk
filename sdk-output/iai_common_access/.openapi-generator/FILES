@@ -13,6 +13,7 @@ ErrorResponseDto.md
 GetCommonAccessV1401Response.md
 IAICommonAccessService.md
 IAICommonAccessServicedeveloperSite_code_examples.yaml
+IAIErrorResponseDto.md
 LocaleOrigin.md
 README.md
 api.base.service.ts
@@ -36,6 +37,7 @@ model/createCommonAccessV1429Response.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts
 model/getCommonAccessV1401Response.ts
+model/iAIErrorResponseDto.ts
 model/localeOrigin.ts
 model/models.ts
 ng-package.json

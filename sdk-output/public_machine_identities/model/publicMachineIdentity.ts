@@ -30,6 +30,6 @@ export interface PublicMachineIdentity {
      * Machine identity subtype. Present when your tenant returns enriched public machine identity data; otherwise omitted or null.
      */
     subtype?: string | null;
-    owner?: PublicMachineIdentityOwner;
+    owner?: PublicMachineIdentityOwner | null;
 }
 

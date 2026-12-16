@@ -6,6 +6,7 @@ AccessItemReviewedBy.md
 AccessRequestApprovalsService.md
 AccessRequestApprovalsServicedeveloperSite_code_examples.yaml
 AccessRequestApproversListResponse.md
+AccessRequestContext.md
 AccessRequestItemForm.md
 AccessRequestType.md
 ApprovalForwardHistory.md
@@ -16,8 +17,9 @@ CompletedApproval.md
 CompletedApprovalPreApprovalTriggerResult.md
 CompletedApprovalRequestedFor.md
 CompletedApprovalRequesterComment.md
-CompletedApprovalReviewerComment.md
 CompletedApprovalState.md
+ContextAttributeDto.md
+ContextAttributeDtoValue.md
 DtoType.md
 EntitlementStateSnapshotJitDetail.md
 ErrorMessageDto.md
@@ -29,6 +31,7 @@ LocaleOrigin.md
 OwnerDto.md
 PendingApproval.md
 PendingApprovalAction.md
+PendingApprovalAssignmentContext.md
 PendingApprovalForm.md
 PendingApprovalMaxPermittedAccessDuration.md
 PendingApprovalOwner.md
@@ -57,6 +60,7 @@ model/accessItemRequestedFor.ts
 model/accessItemRequester.ts
 model/accessItemReviewedBy.ts
 model/accessRequestApproversListResponse.ts
+model/accessRequestContext.ts
 model/accessRequestItemForm.ts
 model/accessRequestType.ts
 model/approvalForwardHistory.ts
@@ -67,8 +71,9 @@ model/completedApproval.ts
 model/completedApprovalPreApprovalTriggerResult.ts
 model/completedApprovalRequestedFor.ts
 model/completedApprovalRequesterComment.ts
-model/completedApprovalReviewerComment.ts
 model/completedApprovalState.ts
+model/contextAttributeDto.ts
+model/contextAttributeDtoValue.ts
 model/dtoType.ts
 model/entitlementStateSnapshotJitDetail.ts
 model/errorMessageDto.ts
@@ -81,6 +86,7 @@ model/models.ts
 model/ownerDto.ts
 model/pendingApproval.ts
 model/pendingApprovalAction.ts
+model/pendingApprovalAssignmentContext.ts
 model/pendingApprovalForm.ts
 model/pendingApprovalMaxPermittedAccessDuration.ts
 model/pendingApprovalOwner.ts

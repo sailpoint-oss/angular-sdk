@@ -50,12 +50,12 @@ export interface Machineidentitycapability {
      */
     environment?: string;
     source?: MachineIdentityCapabilitySource;
-    resource?: ResourceV2;
+    resource?: ResourceV2 | null;
     /**
      * ID of the source dataset the capability was aggregated from.
      */
     datasetId?: string;
-    owners?: MachineIdentityOwnersV2;
+    owners?: MachineIdentityOwnersV2 | null;
     /**
      * A map of curated capability attributes.
      */

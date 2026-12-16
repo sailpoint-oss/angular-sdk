@@ -31,9 +31,13 @@ export interface ManagedClientHealthIndicators {
 export enum ManagedClientHealthIndicatorsStatusEnum {
     Normal = 'NORMAL',
     Undefined = 'UNDEFINED',
+    NotConfigured = 'NOT_CONFIGURED',
+    NoClients = 'NO_CLIENTS',
+    Configuring = 'CONFIGURING',
     Warning = 'WARNING',
     Error = 'ERROR',
-    Failed = 'FAILED'
+    Failed = 'FAILED',
+    Busy = 'BUSY'
 };
 export enum ManagedClientHealthIndicatorsTypeEnum {
     Va = 'VA',

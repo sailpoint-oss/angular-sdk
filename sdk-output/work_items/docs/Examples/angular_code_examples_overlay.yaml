@@ -28,6 +28,7 @@
       source: |
         import { Component, inject } from '@angular/core';
         import { WorkItemsService } from '@sailpoint/angular-sdk/work_items';
+        import { ApprovalItemsPayload } from '@sailpoint/angular-sdk/work_items';
 
         @Component({ selector: 'app-example', template: '' })
         export class ExampleComponent {
@@ -35,7 +36,10 @@
 
           approveApprovalItemsInBulkV1(): void {
             const id: string = 'ef38f94347e94562b5bb8424a56397d8'; // string
-            this.api.approveApprovalItemsInBulkV1({ id: id }).subscribe({
+            const approvalItemsPayload: ApprovalItemsPayload = {
+              "approvalItemIds" : [ "1a453d4d756240ac8a68ee829899f083", "2b564e5e867351bd9b79ff939900a194" ]
+            }; // ApprovalItemsPayload
+            this.api.approveApprovalItemsInBulkV1({ id: id, approvalItemsPayload: approvalItemsPayload }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
             });
@@ -252,6 +256,7 @@
       source: |
         import { Component, inject } from '@angular/core';
         import { WorkItemsService } from '@sailpoint/angular-sdk/work_items';
+        import { ApprovalItemsPayload } from '@sailpoint/angular-sdk/work_items';
 
         @Component({ selector: 'app-example', template: '' })
         export class ExampleComponent {
@@ -259,7 +264,10 @@
 
           rejectApprovalItemsInBulkV1(): void {
             const id: string = 'ef38f94347e94562b5bb8424a56397d8'; // string
-            this.api.rejectApprovalItemsInBulkV1({ id: id }).subscribe({
+            const approvalItemsPayload: ApprovalItemsPayload = {
+              "approvalItemIds" : [ "1a453d4d756240ac8a68ee829899f083", "2b564e5e867351bd9b79ff939900a194" ]
+            }; // ApprovalItemsPayload
+            this.api.rejectApprovalItemsInBulkV1({ id: id, approvalItemsPayload: approvalItemsPayload }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
             });

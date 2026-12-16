@@ -89,6 +89,8 @@ import { TaskResultDetails } from '../model/taskResultDetails';
 // @ts-ignore
 import { TaskResultDto } from '../model/taskResultDto';
 // @ts-ignore
+import { TestSourceConnectionV1400Response } from '../model/testSourceConnectionV1400Response';
+// @ts-ignore
 import { UsageType } from '../model/usageType';
 
 // @ts-ignore
@@ -286,7 +288,7 @@ export interface GetSourceConfigV1RequestParams {
     /** The Source id */
     id: string;
     /** The locale to apply to the config. If no viable locale is given, it will default to \&quot;en\&quot; */
-    locale?: 'de' | 'false' | 'fi' | 'sv' | 'ru' | 'pt' | 'ko' | 'zh-TW' | 'en' | 'it' | 'fr' | 'zh-CN' | 'hu' | 'es' | 'cs' | 'ja' | 'pl' | 'da' | 'nl';
+    locale?: 'de' | 'no' | 'fi' | 'sv' | 'ru' | 'pt' | 'ko' | 'zh-TW' | 'en' | 'it' | 'fr' | 'zh-CN' | 'hu' | 'es' | 'cs' | 'ja' | 'pl' | 'da' | 'nl';
 }
 
 export interface GetSourceConnectionsV1RequestParams {
@@ -1290,7 +1292,7 @@ export class SourcesService extends BaseService {
 
     /**
      * Delete native change detection configuration
-     * Deletes the native change detection configuration for the source specified by the given ID.
+     * Deletes the native change detection configuration for the source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -1900,7 +1902,7 @@ export class SourcesService extends BaseService {
 
     /**
      * Human Account Deletion Approval Config
-     * The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. 
+     * The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. The API does not check that the source exists: for an unknown source it returns the default configuration. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -2183,7 +2185,7 @@ export class SourcesService extends BaseService {
 
     /**
      * Native change detection configuration
-     * This API returns the existing native change detection configuration for a source specified by the given ID.
+     * This API returns the existing native change detection configuration for a source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -3562,7 +3564,7 @@ export class SourcesService extends BaseService {
 
     /**
      * Upload connector file to source
-     * This uploads a supplemental source connector file (like jdbc driver jars) to a source\&#39;s S3 bucket. This also sends ETS and Audit events.  **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
+     * This uploads a supplemental source connector file (like jdbc driver jars) to a source\&#39;s S3 bucket. This also sends ETS and Audit events.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -3958,7 +3960,7 @@ export class SourcesService extends BaseService {
 
     /**
      * Get Password Policy for source
-     * This API can be used to get Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. 
+     * This API can be used to get Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. If the source does not exist, the API returns an empty list. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -5395,7 +5397,7 @@ export class SourcesService extends BaseService {
 
     /**
      * Update password policy
-     * This API can be used to set up or update Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. 
+     * This API can be used to set up or update Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found). 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

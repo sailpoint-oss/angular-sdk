@@ -19,9 +19,9 @@ export interface TransformRead {
      */
     type: TransformReadTypeEnum;
     /**
-     * Meta-data about the transform. Values in this list are specific to the type of transform to be executed.
+     * Meta-data about the transform. Values in this map are specific to the type of transform to be executed. The service stores this map as given (a free-form JSON object), so it can also contain extra keys, for example the named variables of a `static` transform. The schemas below document the known attributes for each transform type. Types that need no attributes (for example `lower`, `upper`, `trim` or `iso3166`) can have null attributes.
      */
-    attributes: object | null;
+    attributes: { [key: string]: any; } | null;
     /**
      * Unique ID of this transform
      */

@@ -34,7 +34,8 @@ import { BaseService } from '../api.base.service';
 export interface CreateMachineAccountMappingsV1RequestParams {
     /** Source ID. */
     sourceId: string;
-    attributeMappings: AttributeMappings;
+    /** The list of machine account attribute mappings for the source. */
+    attributeMappings: Array<AttributeMappings>;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }
@@ -60,7 +61,8 @@ export interface ListMachineAccountMappingsV1RequestParams {
 export interface SetMachineAccountMappingsV1RequestParams {
     /** Source ID. */
     sourceId: string;
-    attributeMappings: AttributeMappings;
+    /** The list of machine account attribute mappings for the source. */
+    attributeMappings: Array<AttributeMappings>;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }

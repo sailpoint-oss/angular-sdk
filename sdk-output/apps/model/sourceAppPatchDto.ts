@@ -57,9 +57,6 @@ export interface SourceAppPatchDto {
      */
     accessProfiles?: Array<string> | null;
     accountSource?: SourceAppAccountSource | null;
-    /**
-     * The owner of source app
-     */
     owner?: BaseReferenceDto | null;
 }
 

@@ -52,4 +52,6 @@ import { UsageType } from '@sailpoint/angular-sdk/connectors';
 
 * `ChangePassword` (value: `'CHANGE_PASSWORD'`)
 
+* `CreateMachineAccount` (value: `'CREATE_MACHINE_ACCOUNT'`)
+
 

@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **modified** | **(optional)** `string` | The time when this SOD policy is modified. | [readonly] [default to undefined]
 **description** | **(optional)** `string` | Optional description of the SOD policy | [default to undefined]
 **ownerRef** | **(optional)** `SodPolicyOwnerRef` |  | [default to undefined]
+**creatorRef** | **(optional)** `SodPolicyCreatorRef` |  | [default to undefined]
 **secondaryOwnerRefs** | **(optional)** `Array<SodPolicySecondaryOwnerRefsInner>` | Additional owners of the SOD policy.(Max 10). Applicable only to Conflicting Access Based policies. | [default to undefined]
 **allowedControls** | **(optional)** `Array<SodPolicyAllowedControlsInner>` | Compensating or other controls allowed for this policy.(Max 10). Applicable only to Conflicting Access Based policies. | [default to undefined]
 **level** | **(optional)** `string` | Policy severity or priority level. Applicable only to Conflicting Access Based policies. If not specified, default will be HIGH. | [default to undefined]
@@ -42,4 +43,6 @@ Name | Type | Description | Notes
 **scheduled** | **(optional)** `boolean` | defines whether a policy has been scheduled or not | [default to false]
 **type** | **(optional)** `string` | whether a policy is query based or conflicting access based | [default to TypeEnum_General]
 **conflictingAccessCriteria** | **(optional)** `ConflictingAccessCriteria` |  | [default to undefined]
+**preventSetting** | **(optional)** `string` | Preventive setting of the policy. It controls what happens to an access request that would cause a violation of this policy, for example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. `null` when no preventive setting is configured for the policy. | [default to undefined]
+**approvalGuidance** | **(optional)** `string` | Guidance text that is shown to approvers of an access request that would cause a violation of this policy. `null` when no guidance is configured. | [default to undefined]
 

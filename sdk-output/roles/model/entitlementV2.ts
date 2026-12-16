@@ -10,7 +10,7 @@
 import { EntitlementV2AccessModelMetadata } from './entitlementV2AccessModelMetadata';
 import { EntitlementV2Source } from './entitlementV2Source';
 import { PermissionDTO } from './permissionDTO';
-import { EntitlementV2PrivilegeLevel } from './entitlementV2PrivilegeLevel';
+import { EntitlementPrivilegeLevel } from './entitlementPrivilegeLevel';
 import { EntitlementV2Owner } from './entitlementV2Owner';
 
 
@@ -24,9 +24,9 @@ export interface EntitlementV2 {
      */
     name?: string;
     /**
-     * The entitlement attribute name
+     * The entitlement attribute name. It can be null for entitlements that have no attribute name.
      */
-    attribute?: string;
+    attribute?: string | null;
     /**
      * The value of the entitlement
      */
@@ -39,7 +39,10 @@ export interface EntitlementV2 {
      * The description of the entitlement
      */
     description?: string | null;
-    privilegeLevel?: EntitlementV2PrivilegeLevel;
+    /**
+     * Privilege level of the entitlement. It is null when no privilege level is set.
+     */
+    privilegeLevel?: EntitlementPrivilegeLevel | null;
     /**
      * List of tags assigned to the entitlement
      */

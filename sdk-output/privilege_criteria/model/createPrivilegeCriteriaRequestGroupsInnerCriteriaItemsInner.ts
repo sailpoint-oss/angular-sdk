@@ -14,7 +14,11 @@ export interface CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner {
      * The target type of the criteria item.
      */
     targetType?: CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInnerTargetTypeEnum;
-    operator?: CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInnerOperatorEnum | null;
+    /**
+     * The operator to apply to the property and values.
+     */
+    operator?: CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInnerOperatorEnum;
+    property?: CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInnerPropertyEnum | null;
     /**
      * The values to evaluate the property against.
      */
@@ -28,6 +32,15 @@ export enum CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInnerTargetTyp
     Group = 'group'
 };
 export enum CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInnerOperatorEnum {
+    In = 'IN',
+    Equals = 'EQUALS',
+    NotEquals = 'NOT_EQUALS',
+    Contains = 'CONTAINS',
+    DoesNotContain = 'DOES_NOT_CONTAIN',
+    StartsWith = 'STARTS_WITH',
+    EndsWith = 'ENDS_WITH'
+};
+export enum CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInnerPropertyEnum {
     DisplayName = 'displayName',
     Description = 'description',
     Value = 'value'

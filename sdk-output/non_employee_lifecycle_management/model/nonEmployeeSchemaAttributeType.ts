@@ -10,7 +10,7 @@
 
 
 /**
- * Enum representing the type of data a schema attribute accepts.
+ * Enum representing the type of data a schema attribute accepts. Custom attributes can only be TEXT; the system attributes email and phone use EMAIL and PHONE.
  */
 export enum NonEmployeeSchemaAttributeType {
 
@@ -18,6 +18,10 @@ export enum NonEmployeeSchemaAttributeType {
 
     Date = 'DATE',
 
-    Identity = 'IDENTITY'
+    Identity = 'IDENTITY',
+
+    Email = 'EMAIL',
+
+    Phone = 'PHONE'
 }
 

@@ -15,6 +15,9 @@ export interface GetLaunchersV1200Response {
      * Pagination marker
      */
     next?: string;
-    items?: Array<Launcher>;
+    /**
+     * The launchers. `null` when no launcher matches.
+     */
+    items?: Array<Launcher> | null;
 }
 

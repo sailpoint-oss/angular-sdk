@@ -6,9 +6,7 @@ BaseReferenceDto.md
 BusinessApplication.md
 BusinessApplicationAdditionalOwnersInner.md
 BusinessApplicationOrigin.md
-BusinessApplicationOwner.md
 BusinessApplicationSignature.md
-BusinessApplicationSource.md
 BusinessApplicationsService.md
 BusinessApplicationsServicedeveloperSite_code_examples.yaml
 DtoType.md
@@ -45,9 +43,7 @@ model/baseReferenceDto.ts
 model/businessApplication.ts
 model/businessApplicationAdditionalOwnersInner.ts
 model/businessApplicationOrigin.ts
-model/businessApplicationOwner.ts
 model/businessApplicationSignature.ts
-model/businessApplicationSource.ts
 model/dtoType.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts

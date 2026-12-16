@@ -7,8 +7,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { AccessRequestPostApprovalRequestedItemsStatusInnerForm } from './accessRequestPostApprovalRequestedItemsStatusInnerForm';
 import { AccessRequestPostApprovalRequestedItemsStatusInnerApprovalInfoInner } from './accessRequestPostApprovalRequestedItemsStatusInnerApprovalInfoInner';
-import { AccessRequestDynamicApproverRequestedItemsInnerForm } from './accessRequestDynamicApproverRequestedItemsInnerForm';
 
 
 export interface AccessRequestPostApprovalRequestedItemsStatusInner { 
@@ -40,7 +40,7 @@ export interface AccessRequestPostApprovalRequestedItemsStatusInner {
      * Additional customer defined metadata about the access item.
      */
     clientMetadata?: { [key: string]: any; } | null;
-    form?: AccessRequestDynamicApproverRequestedItemsInnerForm;
+    form?: AccessRequestPostApprovalRequestedItemsStatusInnerForm;
     /**
      * A list of one or more approvers for the access request.
      */

@@ -33,5 +33,8 @@ Name | Type | Description | Notes
 **created** | **(optional)** `string` | The date and time the workflow was created. | [default to undefined]
 **modified** | **(optional)** `string` | The date and time the workflow was modified. | [default to undefined]
 **modifiedBy** | **(optional)** `WorkflowModifiedBy` |  | [default to undefined]
+**dailyExecutionCount** | **(optional)** `number` | The number of times this workflow has been executed today. Only returned by the list endpoint, unless `includeExecCount` is `false`. | [default to undefined]
+**dailyExecutionCountWarningThreshold** | **(optional)** `number` | The daily execution count at which a runaway-workflow warning is raised. Only returned by the list endpoint, unless `includeExecCount` is `false`. | [default to undefined]
+**dailyExecutionCountLimitThreshold** | **(optional)** `number` | The daily execution count at which the workflow is stopped. Only returned by the list endpoint, unless `includeExecCount` is `false`. | [default to undefined]
 **creator** | **(optional)** `WorkflowAllOfCreator` |  | [default to undefined]
 

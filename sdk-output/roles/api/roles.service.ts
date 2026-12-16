@@ -82,7 +82,7 @@ export interface DeleteRoleV1RequestParams {
 }
 
 export interface GetBulkUpdateStatusByIdV1RequestParams {
-    /** The Id of the bulk update task. */
+    /** The Id of the bulk update task. It must be a UUID, otherwise the API returns 400. */
     id: string;
 }
 
@@ -561,7 +561,7 @@ export class RolesService extends BaseService {
             }
         }
 
-        let localVarPath = `/roles/v1/access-model-metadata/bulk-update/id`;
+        let localVarPath = `/roles/v1/access-model-metadata/bulk-update/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
         return this.httpClient.request<RoleBulkUpdateResponse>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,

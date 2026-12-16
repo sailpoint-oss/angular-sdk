@@ -26,4 +26,5 @@ Name | Type | Description | Notes
 **description** | **(optional)** `string` | Role description | [default to undefined]
 **ownerName** | **(optional)** `string` | Role owner name | [default to undefined]
 **ownerId** | **(optional)** `string` | Role owner id | [default to undefined]
+**privilegeLevel** | **(optional)** `string` | The privilege level of the role. | [default to undefined]
 

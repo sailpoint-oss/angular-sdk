@@ -23,6 +23,8 @@ import { GetRecommendationsV1401Response } from '../model/getRecommendationsV140
 // @ts-ignore
 import { GetRecommendationsV1429Response } from '../model/getRecommendationsV1429Response';
 // @ts-ignore
+import { IAIErrorResponseDto } from '../model/iAIErrorResponseDto';
+// @ts-ignore
 import { RecommendationConfigDto } from '../model/recommendationConfigDto';
 // @ts-ignore
 import { RecommendationRequestDto } from '../model/recommendationRequestDto';

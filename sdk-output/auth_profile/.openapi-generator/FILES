@@ -2,6 +2,7 @@
 .openapi-generator-ignore
 ArrayInner.md
 AuthProfile.md
+AuthProfileAuthConfigsInner.md
 AuthProfileService.md
 AuthProfileServicedeveloperSite_code_examples.yaml
 AuthProfileSummary.md
@@ -25,6 +26,7 @@ git_push.sh
 index.ts
 model/arrayInner.ts
 model/authProfile.ts
+model/authProfileAuthConfigsInner.ts
 model/authProfileSummary.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts

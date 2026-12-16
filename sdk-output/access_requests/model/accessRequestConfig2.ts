@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { AccessRequestConfig2SodConfig } from './accessRequestConfig2SodConfig';
 import { RequestOnBehalfOfConfig2 } from './requestOnBehalfOfConfig2';
 import { EntitlementRequestConfig2 } from './entitlementRequestConfig2';
 
@@ -30,5 +31,10 @@ export interface AccessRequestConfig2 {
      * If this is false, machine identity access requests and machine accounts-selection are rejected with 403 (for example, \"Machine identity access request is disabled in access request configuration.\"). Defaults to true. Exposed on access-request-config v2 only. 
      */
     machineIdentityAccessRequestEnabled?: boolean;
+    /**
+     * Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set.
+     */
+    fallbackAccessDurationInDays?: number | null;
+    sodConfig?: AccessRequestConfig2SodConfig;
 }
 

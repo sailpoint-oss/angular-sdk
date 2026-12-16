@@ -15,7 +15,7 @@ export interface AuthProfileSummary {
      */
     tenant?: string;
     /**
-     * Identity ID.
+     * ID of the Authentication Profile.
      */
     id?: string;
 }

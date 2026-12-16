@@ -21,7 +21,7 @@ export interface BackupOptions {
     /**
      * Additional options targeting specific objects related to each item in the includeTypes field.
      */
-    objectOptions?: { [key: string]: ObjectExportImportNames; };
+    objectOptions?: { [key: string]: ObjectExportImportNames; } | null;
 }
 export enum BackupOptionsIncludeTypesEnum {
     AccessProfile = 'ACCESS_PROFILE',

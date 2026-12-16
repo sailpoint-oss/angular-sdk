@@ -36,6 +36,6 @@ Name | Type | Description | Notes
 **name** | **(optional)** `string` | The work item name | [default to undefined]
 **completed** | **(optional)** `string` | The time at which the work item completed | [default to undefined]
 **numItems** | **(optional)** `number` | The number of items in the work item | [default to undefined]
-**form** | **(optional)** `WorkItemsForm` |  | [default to undefined]
+**form** | **(optional)** `FormDetails` |  | [default to undefined]
 **errors** | **(optional)** `Array<string>` | An array of errors that ocurred during the work item | [default to undefined]
 

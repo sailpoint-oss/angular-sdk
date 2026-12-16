@@ -1016,7 +1016,7 @@ export class EntitlementsService extends BaseService {
 
     /**
      * Bulk update an entitlement list
-     * This API applies an update to every entitlement of the list.   The number of entitlements to update is limited to 50 items maximum.   The JsonPatch update follows the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard. examples of allowed operations : &#x60;**{ \&quot;op\&quot;: \&quot;replace\&quot;, \&quot;path\&quot;: \&quot;/requestable\&quot;,\&quot;value\&quot;: boolean }**&#x60; &#x60;**{ \&quot;op\&quot;: \&quot;replace\&quot;, \&quot;path\&quot;: \&quot;/privilegeOverride/level\&quot;,\&quot;value\&quot;: string }**&#x60;  A token with ORG_ADMIN or API authority is required to call this API. 
+     * This API applies an update to every entitlement of the list.   The number of entitlements to update is limited to 50 items maximum.   IDs that do not match an entitlement are skipped. The call still returns 204.   The JsonPatch update follows the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard. examples of allowed operations : &#x60;**{ \&quot;op\&quot;: \&quot;replace\&quot;, \&quot;path\&quot;: \&quot;/requestable\&quot;,\&quot;value\&quot;: boolean }**&#x60; &#x60;**{ \&quot;op\&quot;: \&quot;replace\&quot;, \&quot;path\&quot;: \&quot;/privilegeOverride/level\&quot;,\&quot;value\&quot;: string }**&#x60;  A token with ORG_ADMIN or API authority is required to call this API. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

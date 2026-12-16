@@ -39,8 +39,8 @@ export interface SodPolicySchedule {
      */
     readonly creatorId?: string;
     /**
-     * Policy\'s modifier ID
+     * ID of the identity that last changed the schedule. It is null when the schedule was never changed.
      */
-    readonly modifierId?: string;
+    readonly modifierId?: string | null;
 }
 

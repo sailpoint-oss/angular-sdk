@@ -44,8 +44,8 @@ Name | Type | Description | Notes
 **os_version** | `string` | Operating system version | [default to undefined]
 **os_type** | `string` | Operating system type | [default to undefined]
 **hypervisor** | `string` | Virtualization platform used | [default to undefined]
-**consolidatedHealthIndicatorsStatus** | `string` | Consolidated health indicator status | [default to undefined]
+**consolidatedHealthIndicatorsStatus** | `string` | Consolidated health indicator status. Null when the client has reported no health indicators. | [default to undefined]
 **lastNotifiedCcgVersion** | **(optional)** `string` | The last CCG version for which notification was sent | [default to undefined]
-**deployed_processes** | **(optional)** `string` | Information about deployed processes | [default to undefined]
+**deployedProcesses** | **(optional)** `Array<DeployedProcess>` | Information about deployed processes. Null when the client has reported none. | [default to undefined]
 **health_indicators** | `ManagedClientHealthIndicatorsBodyHealthIndicators` |  | [default to undefined]
 

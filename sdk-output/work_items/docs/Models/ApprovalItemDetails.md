@@ -28,4 +28,6 @@ Name | Type | Description | Notes
 **operation** | **(optional)** `string` | The attribute\'s operation | [default to undefined]
 **value** | **(optional)** `string` | The attribute\'s value | [default to undefined]
 **state** | **(optional)** `WorkItemState` |  | [default to undefined]
+**reviewerComment** | **(optional)** `string` | Comment that the reviewer added when deciding this approval item. Null when there is no comment. | [default to undefined]
+**reviewerCommentDate** | **(optional)** `string` | When the reviewer added the comment. Null when there is no comment. | [default to undefined]
 

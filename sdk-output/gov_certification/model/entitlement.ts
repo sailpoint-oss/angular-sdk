@@ -17,7 +17,7 @@ export interface Entitlement {
     /**
      * The id for the entitlement
      */
-    id?: string;
+    id?: string | null;
     /**
      * The name of the entitlement
      */
@@ -25,13 +25,13 @@ export interface Entitlement {
     /**
      * Information about the entitlement
      */
-    description?: string;
+    description?: string | null;
     /**
      * Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the entitlement is a privileged entitlement. Retained for backward compatibility.
      * @deprecated
      */
     privileged?: boolean;
-    owner?: IdentityReference;
+    owner?: IdentityReference | null;
     /**
      * The name of the attribute on the source
      */
@@ -43,7 +43,7 @@ export interface Entitlement {
     /**
      * The schema object type on the source used to represent the entitlement and its attributes
      */
-    sourceSchemaObjectType?: string;
+    sourceSchemaObjectType?: string | null;
     /**
      * The name of the source for which this entitlement belongs
      */
@@ -73,12 +73,12 @@ export interface Entitlement {
      */
     cloudGoverned?: boolean;
     account?: AccountReference;
-    dataAccess?: DataAccess;
+    dataAccess?: DataAccess | null;
     /**
      * Will be true if the dataAccess property is populated.
      */
     containsDataAccess?: boolean;
-    activityInsights?: ActivityInsights;
+    activityInsights?: ActivityInsights | null;
     /**
      * Whether the entitlement assignment is just-in-time or standing
      */

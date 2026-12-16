@@ -17,15 +17,15 @@ export interface RemediationItemDetails {
     /**
      * The ID of the certification target
      */
-    targetId?: string;
+    targetId?: string | null;
     /**
      * The name of the certification target
      */
-    targetName?: string;
+    targetName?: string | null;
     /**
      * The display name of the certification target
      */
-    targetDisplayName?: string;
+    targetDisplayName?: string | null;
     /**
      * The name of the application/source
      */

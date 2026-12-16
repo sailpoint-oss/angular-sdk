@@ -15,7 +15,7 @@ export interface ReviewableAccessProfile {
     /**
      * The id of the Access Profile
      */
-    id?: string;
+    id?: string | null;
     /**
      * Name of the Access Profile
      */
@@ -23,7 +23,7 @@ export interface ReviewableAccessProfile {
     /**
      * Information about the Access Profile
      */
-    description?: string;
+    description?: string | null;
     /**
      * Indicates if the entitlement is a privileged entitlement
      */
@@ -40,14 +40,14 @@ export interface ReviewableAccessProfile {
     /**
      * A list of entitlements associated with this Access Profile
      */
-    entitlements?: Array<ReviewableEntitlement>;
+    entitlements?: Array<ReviewableEntitlement> | null;
     /**
      * Date the Access Profile was created.
      */
-    created?: string;
+    created?: string | null;
     /**
      * Date the Access Profile was last modified.
      */
-    modified?: string;
+    modified?: string | null;
 }
 

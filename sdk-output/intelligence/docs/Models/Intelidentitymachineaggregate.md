@@ -34,6 +34,7 @@ Name | Type | Description | Notes
 **capabilities** | `Intelnhicapabilities` |  | [default to undefined]
 **risk** | **(optional)** `Intelnhirisk` |  | [default to undefined]
 **riskSignals** | `Intelnhirisksignals` |  | [default to undefined]
+**changeHistory** | `Intelnhichangehistory` |  | [default to undefined]
 **nativeIdentity** | `string` | Native identifier on the source system. | [default to undefined]
 **datasetId** | **(optional)** `string` | Dataset identifier from upstream machine-identity services when present. | [default to undefined]
 **source** | **(optional)** `Intelmachinesourcewire` | Source metadata for the machine identity when present upstream. | [default to undefined]

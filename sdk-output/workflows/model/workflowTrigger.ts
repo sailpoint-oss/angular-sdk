@@ -10,11 +10,11 @@
 
 
 /**
- * The trigger that starts the workflow
+ * The trigger that starts the workflow. It is null in list responses for a workflow that has no trigger.
  */
 export interface WorkflowTrigger { 
     /**
-     * The trigger type
+     * The trigger type. `AccessRequestTrigger` is used by workflows that are attached to access requests.
      */
     type: WorkflowTriggerTypeEnum;
     /**
@@ -34,6 +34,7 @@ export enum WorkflowTriggerTypeEnum {
     Event = 'EVENT',
     External = 'EXTERNAL',
     Scheduled = 'SCHEDULED',
+    AccessRequestTrigger = 'AccessRequestTrigger',
     Empty = ''
 };
 export enum WorkflowTriggerModeEnum {

@@ -21,7 +21,6 @@ EntitlementSource.md
 EntitlementV2.md
 EntitlementV2AccessModelMetadata.md
 EntitlementV2Owner.md
-EntitlementV2PrivilegeLevel.md
 EntitlementV2Source.md
 ErrorMessageDto.md
 ErrorResponseDto.md
@@ -53,7 +52,6 @@ RoleMembershipIdentity.md
 RoleMembershipSelector.md
 RoleMembershipSelectorType.md
 RoleMetadataBulkUpdateByFilterRequest.md
-RoleMetadataBulkUpdateByFilterRequestValuesInner.md
 RoleMetadataBulkUpdateByIdRequest.md
 RoleMetadataBulkUpdateByIdRequestValuesInner.md
 RoleMetadataBulkUpdateByQueryRequest.md
@@ -96,7 +94,6 @@ model/entitlementSource.ts
 model/entitlementV2.ts
 model/entitlementV2AccessModelMetadata.ts
 model/entitlementV2Owner.ts
-model/entitlementV2PrivilegeLevel.ts
 model/entitlementV2Source.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts
@@ -128,7 +125,6 @@ model/roleMembershipIdentity.ts
 model/roleMembershipSelector.ts
 model/roleMembershipSelectorType.ts
 model/roleMetadataBulkUpdateByFilterRequest.ts
-model/roleMetadataBulkUpdateByFilterRequestValuesInner.ts
 model/roleMetadataBulkUpdateByIdRequest.ts
 model/roleMetadataBulkUpdateByIdRequestValuesInner.ts
 model/roleMetadataBulkUpdateByQueryRequest.ts

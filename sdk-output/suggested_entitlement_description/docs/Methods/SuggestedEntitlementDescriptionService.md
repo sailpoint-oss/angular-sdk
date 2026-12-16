@@ -27,7 +27,7 @@ Method | HTTP request | Description
 [**list-privileged-entitlement-recommendations-v1**](#list-privileged-entitlement-recommendations-v1) | **GET** `/privileged-recommendations/v1` | List privileged entitlement recommendations
 [**list-seds-v1**](#list-seds-v1) | **GET** `/suggested-entitlement-descriptions/v1` | List suggested entitlement descriptions
 [**patch-entitlement-recommendation-v1**](#patch-entitlement-recommendation-v1) | **PATCH** `/entitlement-recommendations/v1/{id}` | Update an entitlement recommendation
-[**patch-sed-v1**](#patch-sed-v1) | **PATCH** `/suggested-entitlement-descriptions/v1` | Patch suggested entitlement description
+[**patch-sed-v1**](#patch-sed-v1) | **PATCH** `/suggested-entitlement-descriptions/v1/{id}` | Patch suggested entitlement description
 [**submit-entitlement-recommendations-assignment-v1**](#submit-entitlement-recommendations-assignment-v1) | **POST** `/entitlement-recommendations/v1/assign` | Assign entitlement recommendations for review
 [**submit-sed-approval-v1**](#submit-sed-approval-v1) | **POST** `/suggested-entitlement-description-approvals/v1` | Submit bulk approval request
 [**submit-sed-assignment-v1**](#submit-sed-assignment-v1) | **POST** `/suggested-entitlement-description-assignments/v1` | Submit sed assignment request
@@ -56,7 +56,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-`Observable<Array<BulkApproveEntitlementRecommendationResult>>`
+`Observable<BulkApproveEntitlementRecommendationResponse>`
 
 ### HTTP request headers
 
@@ -630,7 +630,7 @@ The service takes one object that holds every parameter. Its type is `SubmitSedA
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-**sedApproval** | `Array<SedApproval>` | Sed Approval | 
+**sedApproval** | `SedApproval` | Sed Approval | 
 
 ### Return type
 
@@ -638,7 +638,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json-patch+json
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### Example
@@ -653,7 +653,7 @@ export class ExampleComponent {
   private readonly api = inject(SuggestedEntitlementDescriptionService);
 
   submitSedApprovalV1(): void {
-    const sedApproval: Array<SedApproval> = ; // Sed Approval
+    const sedApproval: SedApproval = ; // Sed Approval
     this.api.submitSedApprovalV1({ sedApproval: sedApproval }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),

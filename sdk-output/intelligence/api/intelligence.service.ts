@@ -39,6 +39,8 @@ import { Intelidentityenvelope } from '../model/intelidentityenvelope';
 // @ts-ignore
 import { Intelnhicapabilitywire } from '../model/intelnhicapabilitywire';
 // @ts-ignore
+import { Intelnhichangehistoryeventwire } from '../model/intelnhichangehistoryeventwire';
+// @ts-ignore
 import { Intelnhirisksignalwire } from '../model/intelnhirisksignalwire';
 // @ts-ignore
 import { Intelnonhumanidentityownershipitem } from '../model/intelnonhumanidentityownershipitem';
@@ -107,6 +109,17 @@ export interface GetIntelIdentityCertificationHistoryV1RequestParams {
     /** Page size. Defaults to 250; values above 250 are rejected with 400. */
     limit?: number;
     /** Zero-based page offset. Defaults to 0. */
+    offset?: number;
+    /** If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count&#x3D;true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
+    count?: boolean;
+}
+
+export interface GetIntelIdentityChangeHistoryV1RequestParams {
+    /** Non-empty identity id path segment for Intelligence sub-resources. */
+    id: string;
+    /** Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
+    limit?: number;
+    /** Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
     offset?: number;
     /** If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count&#x3D;true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
     count?: boolean;
@@ -553,6 +566,73 @@ export class IntelligenceService extends BaseService {
 
         let localVarPath = `/intelligence/v1/identities/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/access-history/certifications`;
         return this.httpClient.request<Array<IntelCertificationHistoryEvent>>('get', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                params: localVarQueryParameters,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * List non-human identity audit events
+     * Requires tenant license idn:response-and-remediation.  Applies to non-human identities (NHI) only. Human identities are not supported.  Lists audit events for one non-human identity, such as its creation, updates, owner changes, deletion, and requested response actions. Do not send &#x60;isNHI&#x60;.  Returns one page of events as a JSON array, newest first. Each element has the same shape as &#x60;changeHistory.items&#x60; on the identity lookup. Values an event does not carry are &#x60;null&#x60;. An empty array is a valid page.  Send &#x60;count&#x3D;true&#x60; to receive the &#x60;x-total-count&#x60; response header (including &#x60;0&#x60; on empty pages).  Returns **404** when the identity is unknown or is a human identity. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getIntelIdentityChangeHistoryV1(requestParameters: GetIntelIdentityChangeHistoryV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<Intelnhichangehistoryeventwire>>;
+    public getIntelIdentityChangeHistoryV1(requestParameters: GetIntelIdentityChangeHistoryV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<Intelnhichangehistoryeventwire>>>;
+    public getIntelIdentityChangeHistoryV1(requestParameters: GetIntelIdentityChangeHistoryV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<Intelnhichangehistoryeventwire>>>;
+    public getIntelIdentityChangeHistoryV1(requestParameters: GetIntelIdentityChangeHistoryV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const id = requestParameters?.id;
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getIntelIdentityChangeHistoryV1.');
+        }
+        const limit = requestParameters?.limit;
+        const offset = requestParameters?.offset;
+        const count = requestParameters?.count;
+
+        let localVarQueryParameters = new HttpParams({encoder: this.encoder});
+        localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
+          <any>limit, 'limit');
+        localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
+          <any>offset, 'offset');
+        localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
+          <any>count, 'count');
+
+        let localVarHeaders = this.defaultHeaders;
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/intelligence/v1/identities/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/change-history`;
+        return this.httpClient.request<Array<Intelnhichangehistoryeventwire>>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 params: localVarQueryParameters,

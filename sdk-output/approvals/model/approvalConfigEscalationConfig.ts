@@ -29,6 +29,6 @@ export interface ApprovalConfigEscalationConfig {
     /**
      * Escalation chain configuration.
      */
-    escalationChain?: Array<ApprovalConfigEscalationConfigEscalationChainInner>;
+    escalationChain?: Array<ApprovalConfigEscalationConfigEscalationChainInner> | null;
 }
 

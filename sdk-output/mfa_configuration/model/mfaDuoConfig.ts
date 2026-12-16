@@ -23,7 +23,7 @@ export interface MfaDuoConfig {
      */
     host?: string | null;
     /**
-     * The secret key for authenticating requests to the MFA provider.
+     * **Secret.** The secret key for authenticating requests to the MFA provider. Responses always mask this value: they show only its first and last character, for example `q******y`. In a PUT request, a masked value keeps the access key that is stored already. If the value is missing, the service generates one.
      */
     accessKey?: string | null;
     /**
@@ -31,8 +31,12 @@ export interface MfaDuoConfig {
      */
     identityAttribute?: string | null;
     /**
-     * A map with additional config properties for the given MFA method - duo-web.
+     * **Secret.** The Duo secret key (skey) of the Duo Web SDK application. Required in a PUT request. Responses always mask this value: they show only its first and last character, for example `1******B`. In a PUT request, a masked value keeps the secret key that is stored already.
      */
-    configProperties?: { [key: string]: any; } | null;
+    secretKey?: string | null;
+    /**
+     * The Duo integration key (ikey) of the Duo Web SDK application. Required in a PUT request.
+     */
+    integrationKey?: string | null;
 }
 

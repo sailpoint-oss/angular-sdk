@@ -25,5 +25,9 @@ export interface MultiHostIntegrationTemplateType {
      * This is the scriptName attribute value for the type.
      */
     scriptName: string;
+    /**
+     * True if the type is a generic connector (for example JDBC or AIX) that can be used as a Multi-Host Integration, false if it is a dedicated Multi-Host connector.
+     */
+    generic?: boolean;
 }
 

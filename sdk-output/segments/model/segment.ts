@@ -8,7 +8,7 @@
  * Do not edit the class manually.
  */
 import { OwnerReferenceSegments } from './ownerReferenceSegments';
-import { SegmentVisibilityCriteria } from './segmentVisibilityCriteria';
+import { VisibilityCriteria } from './visibilityCriteria';
 
 
 export interface Segment { 
@@ -33,7 +33,7 @@ export interface Segment {
      */
     description?: string;
     owner?: OwnerReferenceSegments | null;
-    visibilityCriteria?: SegmentVisibilityCriteria;
+    visibilityCriteria?: VisibilityCriteria | null;
     /**
      * This boolean indicates whether the segment is currently active. Inactive segments have no effect.
      */

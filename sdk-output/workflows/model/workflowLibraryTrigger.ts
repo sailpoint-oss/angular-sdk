@@ -7,7 +7,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { WorkflowLibraryTriggerOutputTranslationRulesValue } from './workflowLibraryTriggerOutputTranslationRulesValue';
 import { WorkflowLibraryFormFields } from './workflowLibraryFormFields';
+import { WorkflowLibraryTriggerRequiredActionsInner } from './workflowLibraryTriggerRequiredActionsInner';
 
 
 export interface WorkflowLibraryTrigger { 
@@ -52,6 +54,22 @@ export interface WorkflowLibraryTrigger {
      */
     inputExample?: object | null;
     /**
+     * JSON schema of the trigger payload, if the trigger defines one.
+     */
+    inputSchema?: { [key: string]: any; };
+    /**
+     * Example of the output that an `INTERNAL` trigger expects from the workflow, if applicable.
+     */
+    outputExample?: { [key: string]: any; };
+    /**
+     * For `INTERNAL` triggers, maps each output field of the trigger to the action and the path in the action\'s output that it is taken from.
+     */
+    outputTranslationRules?: { [key: string]: WorkflowLibraryTriggerOutputTranslationRulesValue; };
+    /**
+     * For `INTERNAL` triggers, the actions that the workflow must contain.
+     */
+    requiredActions?: Array<WorkflowLibraryTriggerRequiredActionsInner>;
+    /**
      * One or more inputs that the trigger accepts
      */
     formFields?: Array<WorkflowLibraryFormFields> | null;
@@ -64,7 +82,8 @@ export enum WorkflowLibraryTriggerTypeEnum {
     Event = 'EVENT',
     Scheduled = 'SCHEDULED',
     External = 'EXTERNAL',
-    AccessRequestTrigger = 'AccessRequestTrigger'
+    AccessRequestTrigger = 'AccessRequestTrigger',
+    Internal = 'INTERNAL'
 };
 export enum WorkflowLibraryTriggerFilterModeEnum {
     Basic = 'basic',

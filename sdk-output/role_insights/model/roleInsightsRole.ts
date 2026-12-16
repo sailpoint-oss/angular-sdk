@@ -21,7 +21,7 @@ export interface RoleInsightsRole {
     /**
      * Role description
      */
-    description?: string;
+    description?: string | null;
     /**
      * Role owner name
      */
@@ -30,5 +30,9 @@ export interface RoleInsightsRole {
      * Role owner id
      */
     ownerId?: string;
+    /**
+     * The privilege level of the role.
+     */
+    privilegeLevel?: string | null;
 }
 

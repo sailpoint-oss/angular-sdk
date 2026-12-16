@@ -70,10 +70,10 @@ export interface CampaignGet {
      * A list of errors and warnings that have accumulated.
      */
     readonly alerts?: Array<Alert>;
-    filterRef?: CampaignFilterRef;
-    inlineFilter?: CampaignFilterInline;
+    filterRef?: CampaignFilterRef | null;
+    inlineFilter?: CampaignFilterInline | null;
     searchBasedParams?: CampaignSearchBasedParams;
-    remediatorRef?: CampaignRemediatorRef;
+    remediatorRef?: CampaignRemediatorRef | null;
     /**
      * The campaign owner is the Identity that created the campaign.
      */

@@ -7,11 +7,17 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { WorkflowDefinition } from './workflowDefinition';
+import { WorkflowExecutionEvent } from './workflowExecutionEvent';
+import { WorkflowTrigger } from './workflowTrigger';
 
 
 export interface WorkflowExecutionHistory { 
-    definition?: object;
-    history?: object;
-    trigger?: object;
+    definition?: WorkflowDefinition | null;
+    /**
+     * List of workflow execution events for the given workflow execution
+     */
+    history?: Array<WorkflowExecutionEvent>;
+    trigger?: WorkflowTrigger | null;
 }
 

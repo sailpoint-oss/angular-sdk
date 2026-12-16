@@ -59,6 +59,8 @@
                     "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
                     "children" : [ {
                       "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+                      "children" : [ "{}", "{}" ],
+                      "values" : [ "Engineering", "Product" ],
                       "operation" : "EQUALS",
                       "key" : {
                         "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -67,6 +69,8 @@
                       }
                     }, {
                       "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+                      "children" : [ "{}", "{}" ],
+                      "values" : [ "Engineering", "Product" ],
                       "operation" : "EQUALS",
                       "key" : {
                         "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -74,6 +78,7 @@
                         "type" : "ACCOUNT"
                       }
                     } ],
+                    "values" : [ "Engineering", "Product" ],
                     "operation" : "EQUALS",
                     "key" : {
                       "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -84,6 +89,8 @@
                     "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
                     "children" : [ {
                       "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+                      "children" : [ "{}", "{}" ],
+                      "values" : [ "Engineering", "Product" ],
                       "operation" : "EQUALS",
                       "key" : {
                         "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -92,6 +99,8 @@
                       }
                     }, {
                       "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+                      "children" : [ "{}", "{}" ],
+                      "values" : [ "Engineering", "Product" ],
                       "operation" : "EQUALS",
                       "key" : {
                         "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -99,6 +108,7 @@
                         "type" : "ACCOUNT"
                       }
                     } ],
+                    "values" : [ "Engineering", "Product" ],
                     "operation" : "EQUALS",
                     "key" : {
                       "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -106,6 +116,7 @@
                       "type" : "ACCOUNT"
                     }
                   } ],
+                  "values" : [ "Engineering", "Product" ],
                   "operation" : "EQUALS",
                   "key" : {
                     "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -113,7 +124,7 @@
                     "type" : "ACCOUNT"
                   }
                 },
-                "type" : "IDENTITY_LIST"
+                "type" : ""
               },
               "additionalOwners" : [ {
                 "name" : "support",
@@ -273,7 +284,7 @@
             });
           }
         }
-- path: /roles/v1/access-model-metadata/bulk-update/id
+- path: /roles/v1/access-model-metadata/bulk-update/{id}
   method: get
   xCodeSample:
     - lang: Angular
@@ -287,7 +298,7 @@
           private readonly api = inject(RolesService);
 
           getBulkUpdateStatusByIdV1(): void {
-            const id: string = 'c24359c389374d0fb8585698a2189e3d'; // string
+            const id: string = '2d82ac17-eb0d-4ba6-9918-dcad6ee0294d'; // string
             this.api.getBulkUpdateStatusByIdV1({ id: id }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
@@ -697,24 +708,22 @@
           updateRolesMetadataByQueryV1(): void {
             const roleMetadataBulkUpdateByQueryRequest: RoleMetadataBulkUpdateByQueryRequest = {
               "query" : {
-                "query\"" : {
-                  "indices" : [ "roles" ],
-                  "queryType" : "TEXT",
-                  "textQuery" : {
-                    "terms" : [ "test123" ],
-                    "fields" : [ "id" ],
-                    "matchAny" : false,
-                    "contains" : true
-                  },
-                  "includeNested" : false
-                }
+                "indices" : [ "roles" ],
+                "queryType" : "TEXT",
+                "textQuery" : {
+                  "terms" : [ "test123" ],
+                  "fields" : [ "id" ],
+                  "matchAny" : false,
+                  "contains" : true
+                },
+                "includeNested" : false
               },
               "values" : [ {
-                "attributeValue" : [ "topSecret" ],
-                "attributeKey" : "iscFederalClassifications"
+                "values" : [ "topSecret" ],
+                "attribute" : "iscFederalClassifications"
               }, {
-                "attributeValue" : [ "topSecret" ],
-                "attributeKey" : "iscFederalClassifications"
+                "values" : [ "topSecret" ],
+                "attribute" : "iscFederalClassifications"
               } ],
               "replaceScope" : "ALL",
               "operation" : "REPLACE"

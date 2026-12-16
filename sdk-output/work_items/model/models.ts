@@ -1,4 +1,5 @@
 export * from './approvalItemDetails';
+export * from './approvalItemsPayload';
 export * from './errorMessageDto';
 export * from './errorResponseDto';
 export * from './formDetails';
@@ -14,5 +15,4 @@ export * from './workItemStateManualWorkItems';
 export * from './workItemTypeManualWorkItems';
 export * from './workItems';
 export * from './workItemsCount';
-export * from './workItemsForm';
 export * from './workItemsSummary';

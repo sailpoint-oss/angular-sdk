@@ -1,5 +1,6 @@
 export * from './errorMessageDto';
 export * from './errorResponseDto';
+export * from './getIdentityAttributeV1404Response';
 export * from './identityAttribute2';
 export * from './identityAttributeNames';
 export * from './listIdentityAttributesV1401Response';

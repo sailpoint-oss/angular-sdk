@@ -18,8 +18,8 @@ import { Entitlement } from './entitlement';
  */
 export interface ReviewData { 
     targetReference?: TargetReference;
-    entitlement?: Entitlement;
-    accessProfile?: AccessProfile;
-    role?: Role;
+    entitlement?: Entitlement | null;
+    accessProfile?: AccessProfile | null;
+    role?: Role | null;
 }
 

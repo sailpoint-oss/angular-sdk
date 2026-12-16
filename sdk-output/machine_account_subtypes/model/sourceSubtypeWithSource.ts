@@ -42,7 +42,7 @@ export interface SourceSubtypeWithSource {
     /**
      * Type of the subtype. Either MACHINE OR null.
      */
-    type?: string;
+    type?: string | null;
     source?: SourceSubtypeWithSourceSource;
     /**
      * Indicates if the subtype is managed by the system.

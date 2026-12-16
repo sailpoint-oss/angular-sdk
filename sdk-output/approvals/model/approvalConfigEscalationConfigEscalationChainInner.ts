@@ -11,6 +11,10 @@
 
 export interface ApprovalConfigEscalationConfigEscalationChainInner { 
     /**
+     * Position of this entry in the chain, starting at 1. Entries are assigned in this order.
+     */
+    tier?: number;
+    /**
      * Optional Identity ID of the type of identity defined in the \'identityType\' field.
      */
     identityId?: string;

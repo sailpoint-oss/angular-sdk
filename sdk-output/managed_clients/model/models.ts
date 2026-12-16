@@ -1,4 +1,5 @@
 export * from './arrayInner';
+export * from './deployedProcess';
 export * from './errorMessageDto';
 export * from './errorResponseDto';
 export * from './getManagedClientsV1401Response';

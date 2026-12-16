@@ -8,16 +8,18 @@
  * Do not edit the class manually.
  */
 import { MultiHostIntegrationsConnectorAttributes } from './multiHostIntegrationsConnectorAttributes';
-import { MultiHostIntegrationsManagerCorrelationMapping } from './multiHostIntegrationsManagerCorrelationMapping';
 import { MultiHostIntegrationsManagementWorkgroup } from './multiHostIntegrationsManagementWorkgroup';
 import { MultiHostIntegrationsPasswordPoliciesInner } from './multiHostIntegrationsPasswordPoliciesInner';
 import { MultiHostIntegrationsBeforeProvisioningRule } from './multiHostIntegrationsBeforeProvisioningRule';
 import { MultiHostIntegrationsCluster } from './multiHostIntegrationsCluster';
+import { MultiHostIntegrationsAccountsFile } from './multiHostIntegrationsAccountsFile';
+import { MultiHostIntegrationsOwner } from './multiHostIntegrationsOwner';
+import { AggregationFile } from './aggregationFile';
 import { MultiHostIntegrationsAccountCorrelationRule } from './multiHostIntegrationsAccountCorrelationRule';
 import { MultiHostIntegrationsManagerCorrelationRule } from './multiHostIntegrationsManagerCorrelationRule';
 import { MultiHostIntegrationsAccountCorrelationConfig } from './multiHostIntegrationsAccountCorrelationConfig';
-import { MultiHostIntegrationsAccountsFile } from './multiHostIntegrationsAccountsFile';
-import { MultiHostIntegrationsOwner } from './multiHostIntegrationsOwner';
+import { ManagerCorrelationMapping } from './managerCorrelationMapping';
+import { MultiHostIntegrationsMeta } from './multiHostIntegrationsMeta';
 import { MultiHostIntegrationsSchemasInner } from './multiHostIntegrationsSchemasInner';
 
 
@@ -38,7 +40,10 @@ export interface MultiHostIntegrations {
     cluster?: MultiHostIntegrationsCluster | null;
     accountCorrelationConfig?: MultiHostIntegrationsAccountCorrelationConfig | null;
     accountCorrelationRule?: MultiHostIntegrationsAccountCorrelationRule | null;
-    managerCorrelationMapping?: MultiHostIntegrationsManagerCorrelationMapping;
+    /**
+     * Filter object used during manager correlation to match incoming manager values to an existing manager\'s account/identity. Null when no manager correlation is configured.
+     */
+    managerCorrelationMapping?: ManagerCorrelationMapping | null;
     managerCorrelationRule?: MultiHostIntegrationsManagerCorrelationRule | null;
     beforeProvisioningRule?: MultiHostIntegrationsBeforeProvisioningRule | null;
     /**
@@ -78,9 +83,9 @@ export interface MultiHostIntegrations {
     /**
      * When this is true, it indicates that the source is healthy.
      */
-    healthy?: boolean;
+    healthy?: boolean | null;
     /**
-     * Status identifier that gives specific information about why a source is or isn\'t healthy.
+     * Status of the Multi-Host Integration. The service sets the Multi-Host status (for example `READY`, `PROCESSING` or `DELETE_IN_PROGRESS`); the `SOURCE_STATE_*` values are source health status identifiers.
      */
     status?: MultiHostIntegrationsStatusEnum;
     /**
@@ -120,6 +125,11 @@ export interface MultiHostIntegrations {
      */
     category?: string | null;
     accountsFile?: MultiHostIntegrationsAccountsFile | null;
+    /**
+     * The last entitlements files that were uploaded for a delimited file aggregation, by entitlement type (schema object type). This is null when no entitlements file was uploaded.
+     */
+    readonly entitlementFiles?: { [key: string]: AggregationFile; } | null;
+    meta?: MultiHostIntegrationsMeta | null;
 }
 export enum MultiHostIntegrationsFeaturesEnum {
     Authenticate = 'AUTHENTICATE',
@@ -157,6 +167,21 @@ export enum MultiHostIntegrationsFeaturesEnum {
     Delete = 'DELETE'
 };
 export enum MultiHostIntegrationsStatusEnum {
+    Ready = 'READY',
+    Processing = 'PROCESSING',
+    FileUploadInProcess = 'FILE_UPLOAD_IN_PROCESS',
+    SourceCreationInProcess = 'SOURCE_CREATION_IN_PROCESS',
+    AggregationGroupingInProcess = 'AGGREGATION_GROUPING_IN_PROCESS',
+    AggregationScheduleInProcess = 'AGGREGATION_SCHEDULE_IN_PROCESS',
+    DeleteInProgress = 'DELETE_IN_PROGRESS',
+    DeleteFailed = 'DELETE_FAILED',
+    AccountCorrelationUpdateInProcess = 'ACCOUNT_CORRELATION_UPDATE_IN_PROCESS',
+    AccountProvisioningPolicyUpdateInProcess = 'ACCOUNT_PROVISIONING_POLICY_UPDATE_IN_PROCESS',
+    AccountSchemaUpdateInProcess = 'ACCOUNT_SCHEMA_UPDATE_IN_PROCESS',
+    OperationFailed = 'OPERATION_FAILED',
+    DeleteSourcesInProgress = 'DELETE_SOURCES_IN_PROGRESS',
+    ClassifyMachineAccountInProgress = 'CLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS',
+    DeclassifyMachineAccountInProgress = 'DECLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS',
     SourceStateErrorAccountFileImport = 'SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT',
     SourceStateErrorCluster = 'SOURCE_STATE_ERROR_CLUSTER',
     SourceStateErrorSource = 'SOURCE_STATE_ERROR_SOURCE',

@@ -13,10 +13,10 @@ export interface RoleMetadataBulkUpdateByQueryRequestValuesInner {
     /**
      * the key of metadata attribute
      */
-    attributeKey?: string;
+    attribute: string;
     /**
      * the values of attribute to be updated
      */
-    attributeValue?: Array<string>;
+    values: Array<string> | null;
 }
 

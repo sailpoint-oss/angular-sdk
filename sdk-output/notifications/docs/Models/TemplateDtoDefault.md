@@ -34,4 +34,5 @@ Name | Type | Description | Notes
 **description** | **(optional)** `string` | The description of the default template | [default to undefined]
 **slackTemplate** | **(optional)** `TemplateSlack` |  | [default to undefined]
 **teamsTemplate** | **(optional)** `TemplateTeams` |  | [default to undefined]
+**inboxTemplate** | **(optional)**  | The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version. | [default to undefined]
 

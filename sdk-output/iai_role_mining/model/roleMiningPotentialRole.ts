@@ -30,6 +30,10 @@ export interface RoleMiningPotentialRole {
      */
     entitlementCount?: number;
     /**
+     * The minimum entitlement popularity (in percent) used for this potential role. Entitlements below this popularity are excluded.
+     */
+    excludePopularity?: number | null;
+    /**
      * The list of entitlement ids to be excluded.
      */
     excludedEntitlements?: Array<string> | null;
@@ -57,6 +61,10 @@ export interface RoleMiningPotentialRole {
      * Name of the potential role.
      */
     name?: string;
+    /**
+     * The layer of the nested Louvain community detection that produced this potential role.
+     */
+    nestedLouvainLayer?: number | null;
     potentialRoleRef?: RoleMiningPotentialRolePotentialRoleRef | null;
     provisionState?: RoleMiningPotentialRoleProvisionState;
     /**

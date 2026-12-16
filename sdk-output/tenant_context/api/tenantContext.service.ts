@@ -34,7 +34,7 @@ import { BaseService } from '../api.base.service';
 
 
 export interface PatchTenantContextV1RequestParams {
-    jsonPatchOperation: JsonPatchOperation;
+    jsonPatchOperation: Array<JsonPatchOperation>;
 }
 
 

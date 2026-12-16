@@ -14,12 +14,12 @@
  */
 export interface BulkRejectRequestDTO { 
     /**
-     * Array of Approval IDs to be bulk rejected
+     * Array of Approval IDs (UUIDs) to be bulk rejected. At least one ID is required (400 otherwise).
      */
-    approvalIds?: Array<string>;
+    approvalIds: Array<string>;
     /**
-     * Optional comment to include with the bulk reject request
+     * Comment to include with the bulk reject request. Required; an empty or blank comment is rejected with 400.
      */
-    comment?: string;
+    comment: string;
 }
 

@@ -6,7 +6,6 @@ export * from './errorMessageDto';
 export * from './errorResponseDto';
 export * from './getSIMIntegrationV1401Response';
 export * from './getSIMIntegrationV1429Response';
-export * from './jsonPatch';
 export * from './jsonPatchOperation';
 export * from './jsonPatchOperationValue';
 export * from './localeOrigin';

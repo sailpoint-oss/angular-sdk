@@ -22,7 +22,7 @@ export interface JsonPatchOperation {
      * A string JSON Pointer representing the target path to an element to be affected by the operation
      */
     path: string;
-    value?: JsonPatchOperationValue;
+    value?: JsonPatchOperationValue | null;
 }
 export enum JsonPatchOperationOpEnum {
     Add = 'add',

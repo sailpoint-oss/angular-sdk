@@ -7,13 +7,16 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { FormDefinitionSelfImportExportDto } from './formDefinitionSelfImportExportDto';
 import { ImportFormDefinitionsV1202ResponseErrorsInner } from './importFormDefinitionsV1202ResponseErrorsInner';
-import { ImportFormDefinitionsV1RequestInner } from './importFormDefinitionsV1RequestInner';
 
 
 export interface ImportFormDefinitionsV1202Response { 
     errors?: Array<ImportFormDefinitionsV1202ResponseErrorsInner>;
-    importedObjects?: Array<ImportFormDefinitionsV1RequestInner>;
+    /**
+     * References to the form definitions that were imported.
+     */
+    importedObjects?: Array<FormDefinitionSelfImportExportDto>;
     infos?: Array<ImportFormDefinitionsV1202ResponseErrorsInner>;
     warnings?: Array<ImportFormDefinitionsV1202ResponseErrorsInner>;
 }

@@ -15,9 +15,9 @@ export interface FieldDetailsDtoV2 {
      */
     name?: string;
     /**
-     * The transform to apply to the field
+     * The transform to apply to the field. This is null when the field has no transform.
      */
-    transform?: object;
+    transform?: object | null;
     /**
      * Attributes required for the transform
      */
@@ -27,9 +27,9 @@ export interface FieldDetailsDtoV2 {
      */
     readonly isRequired?: boolean;
     /**
-     * The type of the attribute.  string: For text-based data.  int: For whole numbers.  long: For larger whole numbers.  date: For date and time values.  boolean: For true/false values.  secret: For sensitive data like passwords, which will be masked and encrypted. 
+     * The type of the attribute. This is null when no type is set.  string: For text-based data.  int: For whole numbers.  long: For larger whole numbers.  date: For date and time values.  boolean: For true/false values.  secret: For sensitive data like passwords, which will be masked and encrypted. 
      */
-    type?: FieldDetailsDtoV2TypeEnum;
+    type?: FieldDetailsDtoV2TypeEnum | null;
     /**
      * Flag indicating whether or not the attribute is multi-valued.
      */

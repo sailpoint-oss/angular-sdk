@@ -15,9 +15,9 @@ import { StandardLevel } from './standardLevel';
  */
 export interface ClientLogConfigurationExpiration { 
     /**
-     * Log configuration\'s client ID
+     * Log configuration\'s client ID. Null when the log configuration applies to all clients of the cluster.
      */
-    clientId?: string;
+    clientId?: string | null;
     /**
      * Expiration date-time of the log configuration request.  Can be no greater than 24 hours from current date-time.
      */

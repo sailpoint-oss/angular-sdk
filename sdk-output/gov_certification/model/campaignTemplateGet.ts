@@ -37,7 +37,7 @@ export interface CampaignTemplateGet {
      * The owner of this template, and the owner of campaigns generated from this template via a schedule. This field is automatically populated at creation time with the current user.
      */
     readonly ownerId: string;
-    remediatorRef?: CampaignRemediatorRef;
+    remediatorRef?: CampaignRemediatorRef | null;
     mandatoryCommentRequirement?: CampaignMandatoryCommentRequirement;
     /**
      * Enables email notification for this campaign
@@ -59,7 +59,7 @@ export interface CampaignTemplateGet {
     /**
      * The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign\'s deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was \"P2W\" (two weeks), the resulting campaign\'s deadline would be 2020-01-15 (the current date plus 14 days). When this value is not set, generating a campaign from the template uses a deadline of 14 days after the generation date.
      */
-    deadlineDuration?: string;
+    deadlineDuration?: string | null;
     /**
      * The campaign name.
      */
@@ -68,13 +68,13 @@ export interface CampaignTemplateGet {
      * The campaign description.
      */
     campaignDescription: string;
-    filterRef?: CampaignFilterRef;
+    filterRef?: CampaignFilterRef | null;
     searchBasedParams?: CampaignSearchBasedParams;
     /**
      * A direct list of sourceIds to include in this campaign.
      */
     sourceIds?: Array<string>;
-    schedule?: Schedule;
+    schedule?: Schedule | null;
     /**
      * Used to determine current status of campaign template schedule
      */
@@ -82,7 +82,7 @@ export interface CampaignTemplateGet {
     /**
      * Details about scheduling error
      */
-    readonly scheduleError?: string;
+    readonly scheduleError?: string | null;
     /**
      * Creation date of Campaign Template
      */

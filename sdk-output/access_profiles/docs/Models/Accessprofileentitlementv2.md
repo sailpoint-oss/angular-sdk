@@ -41,5 +41,6 @@ Name | Type | Description | Notes
 **segments** | **(optional)** `Array<string>` | List of IDs of segments, if any, to which this Entitlement is assigned. | [default to undefined]
 **directPermissions** | **(optional)** `Array<PermissionDTO>` |  | [default to undefined]
 **tags** | **(optional)** `Array<string>` | List of tags assigned to the entitlement | [default to undefined]
-**privilegeLevel** | **(optional)** `AccessProfileEntitlementPrivilegeLevel` |  | [default to undefined]
+**privilegeLevel** | **(optional)** `EntitlementPrivilegeLevel` | Privilege level of the entitlement. Read-only. It is null when no privilege level is set. | [readonly] [default to undefined]
+**jit** | **(optional)** `boolean` | Indicates whether the entitlement is granted just in time (JIT). Omitted when this information is not available. | [default to false]
 

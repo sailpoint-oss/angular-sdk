@@ -25,7 +25,7 @@ import { AutoWriteSettingResponse } from '../model/autoWriteSettingResponse';
 // @ts-ignore
 import { BulkApproveEntitlementRecommendationRequest } from '../model/bulkApproveEntitlementRecommendationRequest';
 // @ts-ignore
-import { BulkApproveEntitlementRecommendationResult } from '../model/bulkApproveEntitlementRecommendationResult';
+import { BulkApproveEntitlementRecommendationResponse } from '../model/bulkApproveEntitlementRecommendationResponse';
 // @ts-ignore
 import { CreateAutoWriteSettingsV1409Response } from '../model/createAutoWriteSettingsV1409Response';
 // @ts-ignore
@@ -42,6 +42,8 @@ import { GetAutoWriteSettingsV1401Response } from '../model/getAutoWriteSettings
 import { GetAutoWriteSettingsV1429Response } from '../model/getAutoWriteSettingsV1429Response';
 // @ts-ignore
 import { JsonPatchOperation } from '../model/jsonPatchOperation';
+// @ts-ignore
+import { PatchEntitlementRecommendationV1404Response } from '../model/patchEntitlementRecommendationV1404Response';
 // @ts-ignore
 import { PrivilegedRecommendationGroup } from '../model/privilegedRecommendationGroup';
 // @ts-ignore
@@ -64,6 +66,8 @@ import { SedBatchResponse } from '../model/sedBatchResponse';
 import { SedBatchStats } from '../model/sedBatchStats';
 // @ts-ignore
 import { SedPatch } from '../model/sedPatch';
+// @ts-ignore
+import { SubmitSedApprovalV1501Response } from '../model/submitSedApprovalV1501Response';
 
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -163,7 +167,7 @@ export interface SubmitEntitlementRecommendationsAssignmentV1RequestParams {
 
 export interface SubmitSedApprovalV1RequestParams {
     /** Sed Approval */
-    sedApproval: Array<SedApproval>;
+    sedApproval: SedApproval;
 }
 
 export interface SubmitSedAssignmentV1RequestParams {
@@ -198,9 +202,9 @@ export class SuggestedEntitlementDescriptionService extends BaseService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public approveBulkEntitlementRecommendationsV1(requestParameters: ApproveBulkEntitlementRecommendationsV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<BulkApproveEntitlementRecommendationResult>>;
-    public approveBulkEntitlementRecommendationsV1(requestParameters: ApproveBulkEntitlementRecommendationsV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<BulkApproveEntitlementRecommendationResult>>>;
-    public approveBulkEntitlementRecommendationsV1(requestParameters: ApproveBulkEntitlementRecommendationsV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<BulkApproveEntitlementRecommendationResult>>>;
+    public approveBulkEntitlementRecommendationsV1(requestParameters: ApproveBulkEntitlementRecommendationsV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<BulkApproveEntitlementRecommendationResponse>;
+    public approveBulkEntitlementRecommendationsV1(requestParameters: ApproveBulkEntitlementRecommendationsV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<BulkApproveEntitlementRecommendationResponse>>;
+    public approveBulkEntitlementRecommendationsV1(requestParameters: ApproveBulkEntitlementRecommendationsV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<BulkApproveEntitlementRecommendationResponse>>;
     public approveBulkEntitlementRecommendationsV1(requestParameters: ApproveBulkEntitlementRecommendationsV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const bulkApproveEntitlementRecommendationRequest = requestParameters?.bulkApproveEntitlementRecommendationRequest;
         if (bulkApproveEntitlementRecommendationRequest === null || bulkApproveEntitlementRecommendationRequest === undefined) {
@@ -246,7 +250,7 @@ export class SuggestedEntitlementDescriptionService extends BaseService {
         }
 
         let localVarPath = `/entitlement-recommendations/v1/bulk-approve`;
-        return this.httpClient.request<Array<BulkApproveEntitlementRecommendationResult>>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<BulkApproveEntitlementRecommendationResponse>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: bulkApproveEntitlementRecommendationRequest,
@@ -832,7 +836,7 @@ export class SuggestedEntitlementDescriptionService extends BaseService {
             }
         }
 
-        let localVarPath = `/suggested-entitlement-descriptions/v1`;
+        let localVarPath = `/suggested-entitlement-descriptions/v1/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
         return this.httpClient.request<Sed>('patch', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
@@ -948,7 +952,7 @@ export class SuggestedEntitlementDescriptionService extends BaseService {
 
         // to determine the Content-Type header
         const consumes: string[] = [
-            'application/json-patch+json'
+            'application/json'
         ];
         const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
         if (httpContentTypeSelected !== undefined) {

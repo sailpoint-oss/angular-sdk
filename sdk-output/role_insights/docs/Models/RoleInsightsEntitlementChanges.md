@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **description** | **(optional)** `string` | Description for the entitlement | [default to undefined]
 **attribute** | **(optional)** `string` | Attribute for the entitlement | [default to undefined]
 **value** | **(optional)** `string` | Attribute value for the entitlement | [default to undefined]
+**privilegeLevel** | **(optional)** `string` | The privilege level of the entitlement. | [default to undefined]
 **source** | **(optional)** `string` | Source or the application for the entitlement | [default to undefined]
 **insight** | **(optional)** `RoleInsightsInsight` |  | [default to undefined]
 

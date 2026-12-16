@@ -44,6 +44,8 @@ export enum UsageType {
 
     Unlock = 'UNLOCK',
 
-    ChangePassword = 'CHANGE_PASSWORD'
+    ChangePassword = 'CHANGE_PASSWORD',
+
+    CreateMachineAccount = 'CREATE_MACHINE_ACCOUNT'
 }
 

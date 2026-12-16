@@ -7,16 +7,19 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { SourceManagerCorrelationMapping } from './sourceManagerCorrelationMapping';
 import { SourceCluster } from './sourceCluster';
 import { SourceSchemasInner } from './sourceSchemasInner';
 import { SourceOwner } from './sourceOwner';
-import { SourceAccountCorrelationConfig } from './sourceAccountCorrelationConfig';
 import { SourceManagerCorrelationRule } from './sourceManagerCorrelationRule';
-import { SourcePasswordPoliciesInner } from './sourcePasswordPoliciesInner';
 import { SourceAccountCorrelationRule } from './sourceAccountCorrelationRule';
-import { SourceManagementWorkgroup } from './sourceManagementWorkgroup';
 import { SourceBeforeProvisioningRule } from './sourceBeforeProvisioningRule';
+import { SourceMeta } from './sourceMeta';
+import { SourceManagerCorrelationMapping } from './sourceManagerCorrelationMapping';
+import { AggregationFile } from './aggregationFile';
+import { SourceAccountCorrelationConfig } from './sourceAccountCorrelationConfig';
+import { SourcePasswordPoliciesInner } from './sourcePasswordPoliciesInner';
+import { SourceAccountsFile } from './sourceAccountsFile';
+import { SourceManagementWorkgroup } from './sourceManagementWorkgroup';
 
 
 export interface Source { 
@@ -36,7 +39,7 @@ export interface Source {
     cluster?: SourceCluster | null;
     accountCorrelationConfig?: SourceAccountCorrelationConfig | null;
     accountCorrelationRule?: SourceAccountCorrelationRule | null;
-    managerCorrelationMapping?: SourceManagerCorrelationMapping;
+    managerCorrelationMapping?: SourceManagerCorrelationMapping | null;
     managerCorrelationRule?: SourceManagerCorrelationRule | null;
     beforeProvisioningRule?: SourceBeforeProvisioningRule | null;
     /**
@@ -48,7 +51,7 @@ export interface Source {
      */
     passwordPolicies?: Array<SourcePasswordPoliciesInner> | null;
     /**
-     * Optional features that can be supported by a source. Modifying the features array may cause source configuration errors that are unsupportable. It is recommended to not modify this array for SailPoint supported connectors. * AUTHENTICATE: The source supports pass-through authentication. * COMPOSITE: The source supports composite source creation. * DIRECT_PERMISSIONS: The source supports returning DirectPermissions. * DISCOVER_SCHEMA: The source supports discovering schemas for users and groups. * ENABLE The source supports reading if an account is enabled or disabled. * MANAGER_LOOKUP: The source supports looking up managers as they are encountered in a feed. This is the opposite of NO_RANDOM_ACCESS. * NO_RANDOM_ACCESS: The source does not support random access and the getObject() methods should not be called and expected to perform. * PROXY: The source can serve as a proxy for another source. When an source has a proxy, all connector calls made with that source are redirected through the connector for the proxy source. * SEARCH * TEMPLATE * UNLOCK: The source supports reading if an account is locked or unlocked. * UNSTRUCTURED_TARGETS: The source supports returning unstructured Targets. * SHAREPOINT_TARGET: The source supports returning unstructured Target data for SharePoint. It will be typically used by AD, LDAP sources. * PROVISIONING: The source can both read and write accounts. Having this feature implies that the provision() method is implemented. It also means that direct and target permissions can also be provisioned if they can be returned by aggregation. * GROUP_PROVISIONING: The source can both read and write groups. Having this feature implies that the provision() method is implemented. * SYNC_PROVISIONING: The source can provision accounts synchronously. * PASSWORD: The source can provision password changes. Since sources can never read passwords, this is should only be used in conjunction with the PROVISIONING feature. * CURRENT_PASSWORD: Some source types support verification of the current password * ACCOUNT_ONLY_REQUEST: The source supports requesting accounts without entitlements. * ADDITIONAL_ACCOUNT_REQUEST: The source supports requesting additional accounts. * NO_AGGREGATION: A source that does not support aggregation. * GROUPS_HAVE_MEMBERS: The source models group memberships with a member attribute on the group object rather than a groups attribute on the account object. This effects the implementation of delta account aggregation. * NO_PERMISSIONS_PROVISIONING: Indicates that the connector cannot provision direct or target permissions for accounts. When DIRECT_PERMISSIONS and PROVISIONING features are present, it is assumed that the connector can also provision direct permissions. This feature disables that assumption and causes permission request to be converted to work items for accounts. * NO_GROUP_PERMISSIONS_PROVISIONING: Indicates that the connector cannot provision direct or target permissions for groups. When DIRECT_PERMISSIONS and PROVISIONING features are present, it is assumed that the connector can also provision direct permissions. This feature disables that assumption and causes permission request to be converted to work items for groups. * NO_UNSTRUCTURED_TARGETS_PROVISIONING: This string will be replaced by NO_GROUP_PERMISSIONS_PROVISIONING and NO_PERMISSIONS_PROVISIONING. * NO_DIRECT_PERMISSIONS_PROVISIONING: This string will be replaced by NO_GROUP_PERMISSIONS_PROVISIONING and NO_PERMISSIONS_PROVISIONING. * USES_UUID: Connectivity 2.0 flag used to indicate that the connector supports a compound naming structure. * PREFER_UUID: Used in SailPoint Identity Security Provisioning AND Aggregation to decide if it should prefer account.uuid to account.nativeIdentity when data is read in through aggregation OR pushed out through provisioning. * ARM_SECURITY_EXTRACT: Indicates the application supports Security extracts for ARM * ARM_UTILIZATION_EXTRACT: Indicates the application supports Utilization extracts for ARM * ARM_CHANGELOG_EXTRACT: Indicates the application supports Change-log extracts for ARM
+     * Optional features that can be supported by a source. Modifying the features array may cause source configuration errors that are unsupportable. It is recommended to not modify this array for SailPoint supported connectors. * AUTHENTICATE: The source supports pass-through authentication. * COMPOSITE: The source supports composite source creation. * DIRECT_PERMISSIONS: The source supports returning DirectPermissions. * DISCOVER_SCHEMA: The source supports discovering schemas for users and groups. * ENABLE The source supports reading if an account is enabled or disabled. * MANAGER_LOOKUP: The source supports looking up managers as they are encountered in a feed. This is the opposite of NO_RANDOM_ACCESS. * NO_RANDOM_ACCESS: The source does not support random access and the getObject() methods should not be called and expected to perform. * PROXY: The source can serve as a proxy for another source. When an source has a proxy, all connector calls made with that source are redirected through the connector for the proxy source. * SEARCH * TEMPLATE * UNLOCK: The source supports reading if an account is locked or unlocked. * UNSTRUCTURED_TARGETS: The source supports returning unstructured Targets. * SHAREPOINT_TARGET: The source supports returning unstructured Target data for SharePoint. It will be typically used by AD, LDAP sources. * PROVISIONING: The source can both read and write accounts. Having this feature implies that the provision() method is implemented. It also means that direct and target permissions can also be provisioned if they can be returned by aggregation. * GROUP_PROVISIONING: The source can both read and write groups. Having this feature implies that the provision() method is implemented. * SYNC_PROVISIONING: The source can provision accounts synchronously. * PASSWORD: The source can provision password changes. Since sources can never read passwords, this is should only be used in conjunction with the PROVISIONING feature. * CURRENT_PASSWORD: Some source types support verification of the current password * ACCOUNT_ONLY_REQUEST: The source supports requesting accounts without entitlements. * ADDITIONAL_ACCOUNT_REQUEST: The source supports requesting additional accounts. * NO_AGGREGATION: A source that does not support aggregation. * GROUPS_HAVE_MEMBERS: The source models group memberships with a member attribute on the group object rather than a groups attribute on the account object. This effects the implementation of delta account aggregation. * NO_PERMISSIONS_PROVISIONING: Indicates that the connector cannot provision direct or target permissions for accounts. When DIRECT_PERMISSIONS and PROVISIONING features are present, it is assumed that the connector can also provision direct permissions. This feature disables that assumption and causes permission request to be converted to work items for accounts. * NO_GROUP_PERMISSIONS_PROVISIONING: Indicates that the connector cannot provision direct or target permissions for groups. When DIRECT_PERMISSIONS and PROVISIONING features are present, it is assumed that the connector can also provision direct permissions. This feature disables that assumption and causes permission request to be converted to work items for groups. * NO_UNSTRUCTURED_TARGETS_PROVISIONING: This string will be replaced by NO_GROUP_PERMISSIONS_PROVISIONING and NO_PERMISSIONS_PROVISIONING. * NO_DIRECT_PERMISSIONS_PROVISIONING: This string will be replaced by NO_GROUP_PERMISSIONS_PROVISIONING and NO_PERMISSIONS_PROVISIONING. * USES_UUID: Connectivity 2.0 flag used to indicate that the connector supports a compound naming structure. * PREFER_UUID: Used in SailPoint Identity Security Provisioning AND Aggregation to decide if it should prefer account.uuid to account.nativeIdentity when data is read in through aggregation OR pushed out through provisioning. * ARM_SECURITY_EXTRACT: Indicates the application supports Security extracts for ARM * ARM_UTILIZATION_EXTRACT: Indicates the application supports Utilization extracts for ARM * ARM_CHANGELOG_EXTRACT: Indicates the application supports Change-log extracts for ARM * APPLICATION_DISCOVERY: The source supports application discovery. * DELETE: The source supports deleting accounts. * AI_AGENT_AGGREGATION: The source can aggregate AI agents. * TICKETS_PROVISIONING: The source provisions through tickets. * MACHINE_IDENTITY_AGGREGATION: The source can aggregate machine identities.
      */
     features?: Array<SourceFeaturesEnum>;
     /**
@@ -120,6 +123,12 @@ export interface Source {
      * Source category (e.g. null, CredentialProvider).
      */
     category?: string | null;
+    accountsFile?: SourceAccountsFile | null;
+    /**
+     * The last entitlements files that were uploaded to the source for a delimited file aggregation, by entitlement type (schema object type). This is null when no entitlements file was uploaded.
+     */
+    readonly entitlementFiles?: { [key: string]: AggregationFile; } | null;
+    meta?: SourceMeta | null;
 }
 export enum SourceFeaturesEnum {
     Authenticate = 'AUTHENTICATE',
@@ -154,7 +163,10 @@ export enum SourceFeaturesEnum {
     ArmChangelogExtract = 'ARM_CHANGELOG_EXTRACT',
     UsesUuid = 'USES_UUID',
     ApplicationDiscovery = 'APPLICATION_DISCOVERY',
-    Delete = 'DELETE'
+    Delete = 'DELETE',
+    AiAgentAggregation = 'AI_AGENT_AGGREGATION',
+    TicketsProvisioning = 'TICKETS_PROVISIONING',
+    MachineIdentityAggregation = 'MACHINE_IDENTITY_AGGREGATION'
 };
 export enum SourceStatusEnum {
     SourceStateErrorAccountFileImport = 'SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT',

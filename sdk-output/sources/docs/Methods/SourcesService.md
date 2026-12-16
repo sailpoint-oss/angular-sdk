@@ -591,7 +591,7 @@ export class ExampleComponent {
 
 ## delete-native-change-detection-config-v1
 Delete native change detection configuration
-Deletes the native change detection configuration for the source specified by the given ID.
+Deletes the native change detection configuration for the source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
 [API Spec](https://developer.sailpoint.com/docs/api/delete-native-change-detection-config-v-1)
 
@@ -1115,7 +1115,7 @@ export class ExampleComponent {
 
 ## get-account-delete-approval-config-v1
 Human Account Deletion Approval Config
-The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object.
+The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. The API does not check that the source exists: for an unknown source it returns the default configuration.
 
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-account-delete-approval-config-v-1)
@@ -1351,7 +1351,7 @@ export class ExampleComponent {
 
 ## get-native-change-detection-config-v1
 Native change detection configuration
-This API returns the existing native change detection configuration for a source specified by the given ID.
+This API returns the existing native change detection configuration for a source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-native-change-detection-config-v-1)
 
@@ -1561,7 +1561,7 @@ The service takes one object that holds every parameter. Its type is `GetSourceC
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **id** | `string` | The Source id |  [default to undefined]
-**locale** | `'de' | 'false' | 'fi' | 'sv' | 'ru' | 'pt' | 'ko' | 'zh-TW' | 'en' | 'it' | 'fr' | 'zh-CN' | 'hu' | 'es' | 'cs' | 'ja' | 'pl' | 'da' | 'nl'` | The locale to apply to the config. If no viable locale is given, it will default to \&quot;en\&quot; | [optional] [default to undefined]
+**locale** | `'de' | 'no' | 'fi' | 'sv' | 'ru' | 'pt' | 'ko' | 'zh-TW' | 'en' | 'it' | 'fr' | 'zh-CN' | 'hu' | 'es' | 'cs' | 'ja' | 'pl' | 'da' | 'nl'` | The locale to apply to the config. If no viable locale is given, it will default to \&quot;en\&quot; | [optional] [default to undefined]
 
 ### Return type
 
@@ -2493,8 +2493,6 @@ export class ExampleComponent {
 Upload connector file to source
 This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
 
-**This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/import-connector-file-v-1)
 
 ### Parameters
@@ -2756,6 +2754,7 @@ export class ExampleComponent {
 Get Password Policy for source
 This API can be used to get Password Policy in IdentityNow for the specified Source.
 Source must support PASSWORD feature.
+If the source does not exist, the API returns an empty list.
 
 
 [API Spec](https://developer.sailpoint.com/docs/api/list-password-policy-holders-on-source-v-1)
@@ -3891,6 +3890,7 @@ export class ExampleComponent {
 Update password policy
 This API can be used to set up or update Password Policy in IdentityNow for the specified Source.
 Source must support PASSWORD feature.
+If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
 
 [API Spec](https://developer.sailpoint.com/docs/api/update-password-policy-holders-v-1)

@@ -7,15 +7,13 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { SedApprovalItems } from './sedApprovalItems';
 
 
 /**
- * Sed Approval Request Body
+ * Sed Approval Request Body. The shape of **items** depends on the tenant: when SED admin approval validation is on, **items** is a map of SED ID to the description being approved; otherwise it is a list of SED IDs.
  */
 export interface SedApproval { 
-    /**
-     * List of SED id\'s
-     */
-    items?: Array<string>;
+    items: SedApprovalItems;
 }
 

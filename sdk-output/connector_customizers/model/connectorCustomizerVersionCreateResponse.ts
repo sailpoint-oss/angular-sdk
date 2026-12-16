@@ -16,11 +16,11 @@ export interface ConnectorCustomizerVersionCreateResponse {
     /**
      * ID of connector customizer.
      */
-    customizerID?: string;
+    connectorCustomizerId?: string;
     /**
-     * ImageID of the connector customizer.
+     * Image ID of the connector customizer version.
      */
-    imageID?: string;
+    imageId?: string;
     /**
      * Image version of the connector customizer.
      */

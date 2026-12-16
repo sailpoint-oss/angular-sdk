@@ -72,19 +72,31 @@ export interface EntitlementRecommendationRecord {
     /**
      * The ID of the identity who approved this recommendation.
      */
-    approvedBy?: string | null;
+    approved_by?: string | null;
     /**
      * How the recommendation was approved (e.g. \"direct\").
      */
-    approvedType?: string | null;
+    approved_type?: string | null;
     /**
      * The timestamp when the recommendation was approved.
      */
-    approvedWhen?: string | null;
+    approved_when?: string | null;
     /**
      * The timestamp when the LLM batch that generated this recommendation was created.
      */
-    llmBatchCreatedAt?: string | null;
+    llm_batch_created_at?: string | null;
+    /**
+     * The number of organizations in which this entitlement was found to be privileged (privilege records only). It is null for SED records.
+     */
+    orgCount?: number | null;
+    /**
+     * The confidence score of the privilege recommendation, from 0 to 1 (privilege records only). It is null for SED records.
+     */
+    recommendationScore?: number | null;
+    /**
+     * Indicates whether the privilege level was changed from the suggested value when the recommendation was approved. It is null when the recommendation has not been approved or for SED records.
+     */
+    isPrivilegeLevelEdited?: boolean | null;
 }
 export enum EntitlementRecommendationRecordRecordTypeEnum {
     Sed = 'SED',

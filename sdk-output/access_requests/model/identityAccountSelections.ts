@@ -19,7 +19,11 @@ export interface IdentityAccountSelections {
     /**
      * A boolean indicating whether any account selections will be required for the user to raise an access request
      */
-    accountsSelectionRequired?: boolean;
+    accountsSelectionRequiredForUser?: boolean;
+    /**
+     * True when at least one requested item is blocked for this identity with reason `NO_ACCOUNT_ON_SOURCE` (machine identities only). An access request for this identity and these items cannot be submitted. 
+     */
+    accessRequestBlocked?: boolean | null;
     type?: DtoType;
     /**
      * The identity id for the requested-for identity. * `IDENTITY`: the human identity id. * `MACHINE_IDENTITY`: the machine identity id (not the correlated human identity). 

@@ -2,11 +2,13 @@
 .openapi-generator-ignore
 ArrayInner.md
 ArrayInner1.md
+CreatePotentialRoleProvisionRequestV1409Response.md
 EntityCreatedByDTO.md
 ErrorMessageDto.md
 ErrorResponseDto.md
 GetRoleMiningSessionsV1401Response.md
 GetRoleMiningSessionsV1429Response.md
+IAIErrorResponseDto.md
 IAIRoleMiningService.md
 IAIRoleMiningServicedeveloperSite_code_examples.yaml
 JsonPatchOperation.md
@@ -56,11 +58,13 @@ git_push.sh
 index.ts
 model/arrayInner.ts
 model/arrayInner1.ts
+model/createPotentialRoleProvisionRequestV1409Response.ts
 model/entityCreatedByDTO.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts
 model/getRoleMiningSessionsV1401Response.ts
 model/getRoleMiningSessionsV1429Response.ts
+model/iAIErrorResponseDto.ts
 model/jsonPatchOperation.ts
 model/jsonPatchOperationRoleMining.ts
 model/jsonPatchOperationRoleMiningValue.ts

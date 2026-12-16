@@ -14,8 +14,14 @@ import { SpConfigRule } from './spConfigRule';
  * Rules to be applied to the config object during the draft process.
  */
 export interface SpConfigRules { 
-    takeFromTargetRules?: Array<SpConfigRule>;
-    defaultRules?: Array<SpConfigRule>;
+    /**
+     * Rules that take the value of a path from the target object instead of the source object. Null when the object type has no such rules.
+     */
+    takeFromTargetRules?: Array<SpConfigRule> | null;
+    /**
+     * Rules that set a default value for a path in the object. Null when the object type has no default rules.
+     */
+    defaultRules?: Array<SpConfigRule> | null;
     /**
      * Indicates whether the object can be edited.
      */

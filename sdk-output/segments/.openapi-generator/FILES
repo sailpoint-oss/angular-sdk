@@ -10,7 +10,6 @@ LocaleOrigin.md
 OwnerReferenceSegments.md
 README.md
 Segment.md
-SegmentVisibilityCriteria.md
 SegmentsService.md
 SegmentsServicedeveloperSite_code_examples.yaml
 Value.md
@@ -35,7 +34,6 @@ model/localeOrigin.ts
 model/models.ts
 model/ownerReferenceSegments.ts
 model/segment.ts
-model/segmentVisibilityCriteria.ts
 model/value.ts
 model/visibilityCriteria.ts
 ng-package.json

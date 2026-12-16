@@ -19,7 +19,11 @@ import { Observable }                                        from 'rxjs';
 // @ts-ignore
 import { CreateExternalExecuteWorkflowV1200Response } from '../model/createExternalExecuteWorkflowV1200Response';
 // @ts-ignore
+import { CreateExternalExecuteWorkflowV1401Response } from '../model/createExternalExecuteWorkflowV1401Response';
+// @ts-ignore
 import { CreateExternalExecuteWorkflowV1Request } from '../model/createExternalExecuteWorkflowV1Request';
+// @ts-ignore
+import { CreateWorkflowV1400Response } from '../model/createWorkflowV1400Response';
 // @ts-ignore
 import { CreateWorkflowV1Request } from '../model/createWorkflowV1Request';
 // @ts-ignore
@@ -155,6 +159,8 @@ export interface ListWorkflowsV1RequestParams {
     limit?: number;
     /** Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. */
     offset?: number;
+    /** Whether to return the daily execution counters of each workflow (&#x60;dailyExecutionCount&#x60;, &#x60;dailyExecutionCountWarningThreshold&#x60; and &#x60;dailyExecutionCountLimitThreshold&#x60;). Any value other than &#x60;false&#x60; returns them. */
+    includeExecCount?: boolean;
 }
 
 export interface PatchWorkflowV1RequestParams {
@@ -1033,12 +1039,15 @@ export class WorkflowsService extends BaseService {
     public listWorkflowsV1(requestParameters?: ListWorkflowsV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         const limit = requestParameters?.limit;
         const offset = requestParameters?.offset;
+        const includeExecCount = requestParameters?.includeExecCount;
 
         let localVarQueryParameters = new HttpParams({encoder: this.encoder});
         localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
           <any>limit, 'limit');
         localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
           <any>offset, 'offset');
+        localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
+          <any>includeExecCount, 'includeExecCount');
 
         let localVarHeaders = this.defaultHeaders;
 

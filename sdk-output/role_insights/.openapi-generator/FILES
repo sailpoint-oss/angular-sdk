@@ -4,6 +4,7 @@ CreateRoleInsightRequestsV1401Response.md
 CreateRoleInsightRequestsV1429Response.md
 ErrorMessageDto.md
 ErrorResponseDto.md
+IAIErrorResponseDto.md
 LocaleOrigin.md
 README.md
 RoleInsight.md
@@ -30,6 +31,7 @@ model/createRoleInsightRequestsV1401Response.ts
 model/createRoleInsightRequestsV1429Response.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts
+model/iAIErrorResponseDto.ts
 model/localeOrigin.ts
 model/models.ts
 model/roleInsight.ts
