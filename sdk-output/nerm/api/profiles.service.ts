@@ -204,7 +204,7 @@ export class ProfilesNERMService extends BaseService {
 
     /**
      * Delete a single profile
-     * Delete a single profile
+     * Delete a single profile. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -262,7 +262,7 @@ export class ProfilesNERMService extends BaseService {
 
     /**
      * Delete multiple profiles
-     * Delete multiple profiles
+     * Delete multiple profiles. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
