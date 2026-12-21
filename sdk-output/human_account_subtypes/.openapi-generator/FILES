@@ -3,11 +3,13 @@
 ArrayInner.md
 ErrorMessageDto.md
 ErrorResponseDto.md
+FieldDetailsDto.md
 HumanAccountSubtype.md
 HumanAccountSubtypeConfig.md
 HumanAccountSubtypeConfigHumanAccountCreate.md
 HumanAccountSubtypeConfigHumanAccountCreateApprovalConfig.md
 HumanAccountSubtypeCreateRequest.md
+HumanAccountSubtypeProvisioningPolicy.md
 HumanAccountSubtypesService.md
 HumanAccountSubtypesServicedeveloperSite_code_examples.yaml
 JsonPatchOperation.md
@@ -29,11 +31,13 @@ index.ts
 model/arrayInner.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts
+model/fieldDetailsDto.ts
 model/humanAccountSubtype.ts
 model/humanAccountSubtypeConfig.ts
 model/humanAccountSubtypeConfigHumanAccountCreate.ts
 model/humanAccountSubtypeConfigHumanAccountCreateApprovalConfig.ts
 model/humanAccountSubtypeCreateRequest.ts
+model/humanAccountSubtypeProvisioningPolicy.ts
 model/jsonPatchOperation.ts
 model/jsonPatchOperationValue.ts
 model/listHumanAccountSubtypesV2401Response.ts

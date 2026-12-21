@@ -25,6 +25,8 @@ import { HumanAccountSubtypeConfig } from '../model/humanAccountSubtypeConfig';
 // @ts-ignore
 import { HumanAccountSubtypeCreateRequest } from '../model/humanAccountSubtypeCreateRequest';
 // @ts-ignore
+import { HumanAccountSubtypeProvisioningPolicy } from '../model/humanAccountSubtypeProvisioningPolicy';
+// @ts-ignore
 import { JsonPatchOperation } from '../model/jsonPatchOperation';
 // @ts-ignore
 import { ListHumanAccountSubtypesV2401Response } from '../model/listHumanAccountSubtypesV2401Response';
@@ -37,10 +39,25 @@ import { Configuration }                                     from '../configurat
 import { BaseService } from '../api.base.service';
 
 
+export interface CreateHumanAccountSubtypeProvisioningPolicyV2RequestParams {
+    /** ID of the human account subtype. */
+    subtypeId: string;
+    humanAccountSubtypeProvisioningPolicy: HumanAccountSubtypeProvisioningPolicy;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
 export interface CreateHumanAccountSubtypeV2RequestParams {
     /** ID of the source. */
     sourceId: string;
     humanAccountSubtypeCreateRequest: HumanAccountSubtypeCreateRequest;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface DeleteHumanAccountSubtypeProvisioningPolicyV2RequestParams {
+    /** ID of the human account subtype. */
+    subtypeId: string;
     /** Use this header to enable this experimental API. */
     xSailPointExperimental?: string;
 }
@@ -55,6 +72,13 @@ export interface DeleteHumanAccountSubtypeV2RequestParams {
 }
 
 export interface GetHumanAccountSubtypeConfigV2RequestParams {
+    /** ID of the human account subtype. */
+    subtypeId: string;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
+export interface GetHumanAccountSubtypeProvisioningPolicyV2RequestParams {
     /** ID of the human account subtype. */
     subtypeId: string;
     /** Use this header to enable this experimental API. */
@@ -94,6 +118,15 @@ export interface UpdateHumanAccountSubtypeConfigV2RequestParams {
     xSailPointExperimental?: string;
 }
 
+export interface UpdateHumanAccountSubtypeProvisioningPolicyV2RequestParams {
+    /** ID of the human account subtype. */
+    subtypeId: string;
+    /** JSON Patch operations on &#x60;/name&#x60;, &#x60;/description&#x60; or &#x60;/fields&#x60;, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902). */
+    jsonPatchOperation: Array<JsonPatchOperation>;
+    /** Use this header to enable this experimental API. */
+    xSailPointExperimental?: string;
+}
+
 export interface UpdateHumanAccountSubtypeV2RequestParams {
     /** ID of the source. */
     sourceId: string;
@@ -113,6 +146,79 @@ export class HumanAccountSubtypesService extends BaseService {
 
     constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string|string[], @Optional() configuration?: Configuration) {
         super(basePath, configuration);
+    }
+
+    /**
+     * Create human subtype provisioning policy
+     * Create the CREATE provisioning policy of a human account subtype. A subtype has at most one policy.  The body must not contain &#x60;id&#x60; or &#x60;subtypeId&#x60;, and &#x60;usageType&#x60; must be &#x60;CREATE&#x60; (**400** otherwise). A blank &#x60;name&#x60; defaults to the subtype\&#39;s display name.  Returns **409** when the subtype already has a policy, or when creating human accounts by subtype is not enabled for the tenant. Returns **404** when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs &#x60;idn:source-subtypes:update&#x60;. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createHumanAccountSubtypeProvisioningPolicyV2(requestParameters: CreateHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HumanAccountSubtypeProvisioningPolicy>;
+    public createHumanAccountSubtypeProvisioningPolicyV2(requestParameters: CreateHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<HumanAccountSubtypeProvisioningPolicy>>;
+    public createHumanAccountSubtypeProvisioningPolicyV2(requestParameters: CreateHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<HumanAccountSubtypeProvisioningPolicy>>;
+    public createHumanAccountSubtypeProvisioningPolicyV2(requestParameters: CreateHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const subtypeId = requestParameters?.subtypeId;
+        if (subtypeId === null || subtypeId === undefined) {
+            throw new Error('Required parameter subtypeId was null or undefined when calling createHumanAccountSubtypeProvisioningPolicyV2.');
+        }
+        const humanAccountSubtypeProvisioningPolicy = requestParameters?.humanAccountSubtypeProvisioningPolicy;
+        if (humanAccountSubtypeProvisioningPolicy === null || humanAccountSubtypeProvisioningPolicy === undefined) {
+            throw new Error('Required parameter humanAccountSubtypeProvisioningPolicy was null or undefined when calling createHumanAccountSubtypeProvisioningPolicyV2.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/accounts/v2/source-subtypes/${this.configuration.encodeParam({name: "subtypeId", value: subtypeId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/provisioning-policy`;
+        return this.httpClient.request<HumanAccountSubtypeProvisioningPolicy>('post', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                body: humanAccountSubtypeProvisioningPolicy,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
     }
 
     /**
@@ -178,6 +284,65 @@ export class HumanAccountSubtypesService extends BaseService {
             {
                 context: localVarHttpContext,
                 body: humanAccountSubtypeCreateRequest,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Delete human subtype provisioning policy
+     * Delete the CREATE provisioning policy of a human account subtype. New accounts of the subtype no longer get its attributes. This works whether or not creating human accounts by subtype is enabled for the tenant.  Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs &#x60;idn:source-subtypes:delete&#x60;. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public deleteHumanAccountSubtypeProvisioningPolicyV2(requestParameters: DeleteHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any>;
+    public deleteHumanAccountSubtypeProvisioningPolicyV2(requestParameters: DeleteHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<any>>;
+    public deleteHumanAccountSubtypeProvisioningPolicyV2(requestParameters: DeleteHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<any>>;
+    public deleteHumanAccountSubtypeProvisioningPolicyV2(requestParameters: DeleteHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const subtypeId = requestParameters?.subtypeId;
+        if (subtypeId === null || subtypeId === undefined) {
+            throw new Error('Required parameter subtypeId was null or undefined when calling deleteHumanAccountSubtypeProvisioningPolicyV2.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/accounts/v2/source-subtypes/${this.configuration.encodeParam({name: "subtypeId", value: subtypeId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/provisioning-policy`;
+        return this.httpClient.request<any>('delete', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,
@@ -298,6 +463,65 @@ export class HumanAccountSubtypesService extends BaseService {
 
         let localVarPath = `/accounts/v2/source-subtypes/${this.configuration.encodeParam({name: "subtypeId", value: subtypeId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/human-config`;
         return this.httpClient.request<HumanAccountSubtypeConfig>('get', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get human subtype provisioning policy
+     * Get the CREATE provisioning policy of a human account subtype. The policy lists the attributes a new account of the subtype gets.  Returns **404** when the subtype is unknown or is not a human account subtype, when it has no policy, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs &#x60;idn:source-subtypes:read&#x60;. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getHumanAccountSubtypeProvisioningPolicyV2(requestParameters: GetHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HumanAccountSubtypeProvisioningPolicy>;
+    public getHumanAccountSubtypeProvisioningPolicyV2(requestParameters: GetHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<HumanAccountSubtypeProvisioningPolicy>>;
+    public getHumanAccountSubtypeProvisioningPolicyV2(requestParameters: GetHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<HumanAccountSubtypeProvisioningPolicy>>;
+    public getHumanAccountSubtypeProvisioningPolicyV2(requestParameters: GetHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const subtypeId = requestParameters?.subtypeId;
+        if (subtypeId === null || subtypeId === undefined) {
+            throw new Error('Required parameter subtypeId was null or undefined when calling getHumanAccountSubtypeProvisioningPolicyV2.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/accounts/v2/source-subtypes/${this.configuration.encodeParam({name: "subtypeId", value: subtypeId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/provisioning-policy`;
+        return this.httpClient.request<HumanAccountSubtypeProvisioningPolicy>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,
@@ -507,6 +731,80 @@ export class HumanAccountSubtypesService extends BaseService {
 
         let localVarPath = `/accounts/v2/source-subtypes/${this.configuration.encodeParam({name: "subtypeId", value: subtypeId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/human-config`;
         return this.httpClient.request<HumanAccountSubtypeConfig>('patch', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                body: jsonPatchOperation,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Update human subtype provisioning policy
+     * Update the CREATE provisioning policy of a human account subtype with [JSON Patch](https://tools.ietf.org/html/rfc6902) operations. Only &#x60;/name&#x60;, &#x60;/description&#x60; and &#x60;/fields&#x60; (and paths under them) can be patched (**400** otherwise). The operations can be sent as &#x60;application/json-patch+json&#x60; or &#x60;application/json&#x60;.  Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant. Returns **409** when creating human accounts by subtype is not enabled for the tenant.  The caller needs &#x60;idn:source-subtypes:update&#x60;. 
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateHumanAccountSubtypeProvisioningPolicyV2(requestParameters: UpdateHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HumanAccountSubtypeProvisioningPolicy>;
+    public updateHumanAccountSubtypeProvisioningPolicyV2(requestParameters: UpdateHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<HumanAccountSubtypeProvisioningPolicy>>;
+    public updateHumanAccountSubtypeProvisioningPolicyV2(requestParameters: UpdateHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<HumanAccountSubtypeProvisioningPolicy>>;
+    public updateHumanAccountSubtypeProvisioningPolicyV2(requestParameters: UpdateHumanAccountSubtypeProvisioningPolicyV2RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const subtypeId = requestParameters?.subtypeId;
+        if (subtypeId === null || subtypeId === undefined) {
+            throw new Error('Required parameter subtypeId was null or undefined when calling updateHumanAccountSubtypeProvisioningPolicyV2.');
+        }
+        const jsonPatchOperation = requestParameters?.jsonPatchOperation;
+        if (jsonPatchOperation === null || jsonPatchOperation === undefined) {
+            throw new Error('Required parameter jsonPatchOperation was null or undefined when calling updateHumanAccountSubtypeProvisioningPolicyV2.');
+        }
+        const xSailPointExperimental = requestParameters?.xSailPointExperimental;
+
+        let localVarHeaders = this.defaultHeaders;
+        if (xSailPointExperimental !== undefined && xSailPointExperimental !== null) {
+            localVarHeaders = localVarHeaders.set('X-SailPoint-Experimental', String(xSailPointExperimental));
+        }
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json-patch+json',
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/accounts/v2/source-subtypes/${this.configuration.encodeParam({name: "subtypeId", value: subtypeId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/provisioning-policy`;
+        return this.httpClient.request<HumanAccountSubtypeProvisioningPolicy>('patch', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: jsonPatchOperation,

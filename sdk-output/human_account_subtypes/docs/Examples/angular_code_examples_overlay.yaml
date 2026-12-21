@@ -1,3 +1,68 @@
+- path: /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy
+  method: post
+  xCodeSample:
+    - lang: Angular
+      label: SDK_tools/sdk/angular/human_account_subtypes/methods/human-account-subtypes#create-human-account-subtype-provisioning-policy-v2
+      source: |
+        import { Component, inject } from '@angular/core';
+        import { HumanAccountSubtypesService } from '@sailpoint/angular-sdk/human_account_subtypes';
+        import { HumanAccountSubtypeProvisioningPolicy } from '@sailpoint/angular-sdk/human_account_subtypes';
+
+        @Component({ selector: 'app-example', template: '' })
+        export class ExampleComponent {
+          private readonly api = inject(HumanAccountSubtypesService);
+
+          createHumanAccountSubtypeProvisioningPolicyV2(): void {
+            const subtypeId: string = '38453251-6be2-5f8f-df93-5ce19e295838'; // string
+            const humanAccountSubtypeProvisioningPolicy: HumanAccountSubtypeProvisioningPolicy = {
+              "name" : "Create Contractor Account",
+              "description" : "Fields used when creating an account for this human account subtype",
+              "id" : "54f626b4-c9d8-4f7e-b768-046c20583abb",
+              "subtypeId" : "38453251-6be2-5f8f-df93-5ce19e295838",
+              "fields" : [ {
+                "isRequired" : false,
+                "transform" : {
+                  "type" : "rule",
+                  "attributes" : {
+                    "name" : "Create Unique LDAP Attribute"
+                  }
+                },
+                "isMultiValued" : false,
+                "name" : "userName",
+                "attributes" : {
+                  "template" : "firstname.lastname.uniqueCounter",
+                  "cloudMaxUniqueChecks" : "50",
+                  "cloudMaxSize" : "20",
+                  "cloudRequired" : "true"
+                },
+                "type" : "string"
+              }, {
+                "isRequired" : false,
+                "transform" : {
+                  "type" : "rule",
+                  "attributes" : {
+                    "name" : "Create Unique LDAP Attribute"
+                  }
+                },
+                "isMultiValued" : false,
+                "name" : "userName",
+                "attributes" : {
+                  "template" : "firstname.lastname.uniqueCounter",
+                  "cloudMaxUniqueChecks" : "50",
+                  "cloudMaxSize" : "20",
+                  "cloudRequired" : "true"
+                },
+                "type" : "string"
+              } ],
+              "usageType" : "CREATE"
+            }; // HumanAccountSubtypeProvisioningPolicy
+            const xSailPointExperimental: string = 'true'; // string
+            this.api.createHumanAccountSubtypeProvisioningPolicyV2({ subtypeId: subtypeId, humanAccountSubtypeProvisioningPolicy: humanAccountSubtypeProvisioningPolicy }).subscribe({
+              next: (result) => console.log(result),
+              error: (error) => console.error(error),
+            });
+          }
+        }
 - path: /accounts/v2/sources/{sourceId}/subtypes
   method: post
   xCodeSample:
@@ -22,6 +87,28 @@
             }; // HumanAccountSubtypeCreateRequest
             const xSailPointExperimental: string = 'true'; // string
             this.api.createHumanAccountSubtypeV2({ sourceId: sourceId, humanAccountSubtypeCreateRequest: humanAccountSubtypeCreateRequest }).subscribe({
+              next: (result) => console.log(result),
+              error: (error) => console.error(error),
+            });
+          }
+        }
+- path: /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy
+  method: delete
+  xCodeSample:
+    - lang: Angular
+      label: SDK_tools/sdk/angular/human_account_subtypes/methods/human-account-subtypes#delete-human-account-subtype-provisioning-policy-v2
+      source: |
+        import { Component, inject } from '@angular/core';
+        import { HumanAccountSubtypesService } from '@sailpoint/angular-sdk/human_account_subtypes';
+
+        @Component({ selector: 'app-example', template: '' })
+        export class ExampleComponent {
+          private readonly api = inject(HumanAccountSubtypesService);
+
+          deleteHumanAccountSubtypeProvisioningPolicyV2(): void {
+            const subtypeId: string = '38453251-6be2-5f8f-df93-5ce19e295838'; // string
+            const xSailPointExperimental: string = 'true'; // string
+            this.api.deleteHumanAccountSubtypeProvisioningPolicyV2({ subtypeId: subtypeId }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
             });
@@ -67,6 +154,28 @@
             const subtypeId: string = '38453251-6be2-5f8f-df93-5ce19e295838'; // string
             const xSailPointExperimental: string = 'true'; // string
             this.api.getHumanAccountSubtypeConfigV2({ subtypeId: subtypeId }).subscribe({
+              next: (result) => console.log(result),
+              error: (error) => console.error(error),
+            });
+          }
+        }
+- path: /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy
+  method: get
+  xCodeSample:
+    - lang: Angular
+      label: SDK_tools/sdk/angular/human_account_subtypes/methods/human-account-subtypes#get-human-account-subtype-provisioning-policy-v2
+      source: |
+        import { Component, inject } from '@angular/core';
+        import { HumanAccountSubtypesService } from '@sailpoint/angular-sdk/human_account_subtypes';
+
+        @Component({ selector: 'app-example', template: '' })
+        export class ExampleComponent {
+          private readonly api = inject(HumanAccountSubtypesService);
+
+          getHumanAccountSubtypeProvisioningPolicyV2(): void {
+            const subtypeId: string = '38453251-6be2-5f8f-df93-5ce19e295838'; // string
+            const xSailPointExperimental: string = 'true'; // string
+            this.api.getHumanAccountSubtypeProvisioningPolicyV2({ subtypeId: subtypeId }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
             });
@@ -144,6 +253,38 @@
             }; // Array<JsonPatchOperation>
             const xSailPointExperimental: string = 'true'; // string
             this.api.updateHumanAccountSubtypeConfigV2({ subtypeId: subtypeId, jsonPatchOperation: jsonPatchOperation }).subscribe({
+              next: (result) => console.log(result),
+              error: (error) => console.error(error),
+            });
+          }
+        }
+- path: /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy
+  method: patch
+  xCodeSample:
+    - lang: Angular
+      label: SDK_tools/sdk/angular/human_account_subtypes/methods/human-account-subtypes#update-human-account-subtype-provisioning-policy-v2
+      source: |
+        import { Component, inject } from '@angular/core';
+        import { HumanAccountSubtypesService } from '@sailpoint/angular-sdk/human_account_subtypes';
+        import { JsonPatchOperation } from '@sailpoint/angular-sdk/human_account_subtypes';
+
+        @Component({ selector: 'app-example', template: '' })
+        export class ExampleComponent {
+          private readonly api = inject(HumanAccountSubtypesService);
+
+          updateHumanAccountSubtypeProvisioningPolicyV2(): void {
+            const subtypeId: string = '38453251-6be2-5f8f-df93-5ce19e295838'; // string
+            const jsonPatchOperation: Array<JsonPatchOperation> = {
+              "op" : "replace",
+              "path" : "/description",
+              "value" : "New description"
+            }{
+              "op" : "replace",
+              "path" : "/description",
+              "value" : "New description"
+            }; // Array<JsonPatchOperation>
+            const xSailPointExperimental: string = 'true'; // string
+            this.api.updateHumanAccountSubtypeProvisioningPolicyV2({ subtypeId: subtypeId, jsonPatchOperation: jsonPatchOperation }).subscribe({
               next: (result) => console.log(result),
               error: (error) => console.error(error),
             });
