@@ -14,6 +14,9 @@ import { ConnectorRuleValidationResponseDetailsInner } from './connectorRuleVali
  * ConnectorRuleValidationResponse
  */
 export interface ConnectorRuleValidationResponse { 
+    /**
+     * `OK` when the code has no issues, `ERROR` when `details` lists issues to fix.
+     */
     state: ConnectorRuleValidationResponseStateEnum;
     details: Array<ConnectorRuleValidationResponseDetailsInner>;
 }

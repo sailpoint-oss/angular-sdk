@@ -852,7 +852,7 @@ export class IdentitiesService extends BaseService {
             }
         }
 
-        let localVarPath = `/identities/v1/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/verification/account/send`;
+        let localVarPath = `/identities/v1/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/verification/account/send`;
         return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,

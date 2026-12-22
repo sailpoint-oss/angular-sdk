@@ -3,6 +3,12 @@
 Argument.md
 ConnectorRuleCreateRequest.md
 ConnectorRuleCreateRequestSignature.md
+ConnectorRuleDraftApproval.md
+ConnectorRuleDraftComment.md
+ConnectorRuleDraftMetadata.md
+ConnectorRuleDraftMetadataApproval.md
+ConnectorRuleDraftResponse.md
+ConnectorRuleDraftSubmission.md
 ConnectorRuleManagementService.md
 ConnectorRuleManagementServicedeveloperSite_code_examples.yaml
 ConnectorRuleResponse.md
@@ -29,6 +35,12 @@ index.ts
 model/argument.ts
 model/connectorRuleCreateRequest.ts
 model/connectorRuleCreateRequestSignature.ts
+model/connectorRuleDraftApproval.ts
+model/connectorRuleDraftComment.ts
+model/connectorRuleDraftMetadata.ts
+model/connectorRuleDraftMetadataApproval.ts
+model/connectorRuleDraftResponse.ts
+model/connectorRuleDraftSubmission.ts
 model/connectorRuleResponse.ts
 model/connectorRuleUpdateRequest.ts
 model/connectorRuleValidationResponse.ts

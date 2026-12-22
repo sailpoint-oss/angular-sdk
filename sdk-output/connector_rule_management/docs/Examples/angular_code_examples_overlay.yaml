@@ -66,6 +66,27 @@
             });
           }
         }
+- path: /connector-rules/v1/{id}/draft
+  method: get
+  xCodeSample:
+    - lang: Angular
+      label: SDK_tools/sdk/angular/connector_rule_management/methods/connector-rule-management#get-connector-rule-draft-v1
+      source: |
+        import { Component, inject } from '@angular/core';
+        import { ConnectorRuleManagementService } from '@sailpoint/angular-sdk/connector_rule_management';
+
+        @Component({ selector: 'app-example', template: '' })
+        export class ExampleComponent {
+          private readonly api = inject(ConnectorRuleManagementService);
+
+          getConnectorRuleDraftV1(): void {
+            const id: string = '8c190e6787aa4ed9a90bd9d5344523fb'; // string
+            this.api.getConnectorRuleDraftV1({ id: id }).subscribe({
+              next: (result) => console.log(result),
+              error: (error) => console.error(error),
+            });
+          }
+        }
 - path: /connector-rules/v1
   method: get
   xCodeSample:

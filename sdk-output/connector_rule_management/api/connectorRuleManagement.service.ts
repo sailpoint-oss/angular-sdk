@@ -19,6 +19,10 @@ import { Observable }                                        from 'rxjs';
 // @ts-ignore
 import { ConnectorRuleCreateRequest } from '../model/connectorRuleCreateRequest';
 // @ts-ignore
+import { ConnectorRuleDraftResponse } from '../model/connectorRuleDraftResponse';
+// @ts-ignore
+import { ConnectorRuleDraftSubmission } from '../model/connectorRuleDraftSubmission';
+// @ts-ignore
 import { ConnectorRuleResponse } from '../model/connectorRuleResponse';
 // @ts-ignore
 import { ConnectorRuleUpdateRequest } from '../model/connectorRuleUpdateRequest';
@@ -46,6 +50,11 @@ export interface CreateConnectorRuleV1RequestParams {
 
 export interface DeleteConnectorRuleV1RequestParams {
     /** ID of the connector rule to delete. */
+    id: string;
+}
+
+export interface GetConnectorRuleDraftV1RequestParams {
+    /** ID of the connector rule, as returned when the change was submitted. */
     id: string;
 }
 
@@ -87,7 +96,7 @@ export class ConnectorRuleManagementService extends BaseService {
 
     /**
      * Create connector rule
-     * Create a connector rule from the available types.
+     * Create a connector rule from the available types.  When connector rule changes require approval, the rule is saved as a pending change and the response is &#x60;202 Accepted&#x60;. Until the change is approved, the rule is not listed and getting it by ID returns &#x60;404&#x60;. Use the returned &#x60;id&#x60; to get the pending change.  Returns &#x60;400&#x60; when the name is already used by a connector rule or by a pending change, or when connector rule changes are disabled for the tenant.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -152,7 +161,7 @@ export class ConnectorRuleManagementService extends BaseService {
 
     /**
      * Delete connector rule
-     * Delete the connector rule for the given ID.
+     * Delete the connector rule for the given ID. Returns &#x60;400&#x60; when the rule has a pending change, or when connector rule changes are disabled for the tenant.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -206,8 +215,63 @@ export class ConnectorRuleManagementService extends BaseService {
     }
 
     /**
+     * Get pending connector rule change
+     * Get the pending change to a connector rule, whether it is under review, waiting for approval, rejected by the review, or rejected, cancelled or expired in approval. When the approval ended without approving the change, the response includes how it ended and the approval\&#39;s comments. This works for a new rule as well as for an update to an existing rule. Returns &#x60;404&#x60; when the rule has no pending change.
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getConnectorRuleDraftV1(requestParameters: GetConnectorRuleDraftV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<ConnectorRuleDraftResponse>;
+    public getConnectorRuleDraftV1(requestParameters: GetConnectorRuleDraftV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<ConnectorRuleDraftResponse>>;
+    public getConnectorRuleDraftV1(requestParameters: GetConnectorRuleDraftV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<ConnectorRuleDraftResponse>>;
+    public getConnectorRuleDraftV1(requestParameters: GetConnectorRuleDraftV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        const id = requestParameters?.id;
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getConnectorRuleDraftV1.');
+        }
+
+        let localVarHeaders = this.defaultHeaders;
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/connector-rules/v1/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/draft`;
+        return this.httpClient.request<ConnectorRuleDraftResponse>('get', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                transferCache: localVarTransferCache,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * List connector rules
-     * List existing connector rules.
+     * List existing connector rules. New rules that are waiting for approval are not included.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -270,7 +334,7 @@ export class ConnectorRuleManagementService extends BaseService {
 
     /**
      * Get connector rule
-     * Get a connector rule by ID.
+     * Get a connector rule by ID. Returns &#x60;404&#x60; for a new rule that is waiting for approval. While an update is waiting for approval, this returns the active version of the rule.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -325,7 +389,7 @@ export class ConnectorRuleManagementService extends BaseService {
 
     /**
      * Update connector rule
-     * Update an existing connector rule with the one provided in the request body. These fields are immutable: &#x60;id&#x60;, &#x60;name&#x60;, &#x60;type&#x60;
+     * Update an existing connector rule with the one provided in the request body. These fields are immutable: &#x60;id&#x60;, &#x60;name&#x60;, &#x60;type&#x60;.  When connector rule changes require approval, the change is saved as a pending change and the response is &#x60;202 Accepted&#x60;. The active rule is not changed until the change is approved.  Returns &#x60;400&#x60; when the rule already has a pending change, or when connector rule changes are disabled for the tenant.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

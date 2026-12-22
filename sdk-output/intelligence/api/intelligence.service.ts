@@ -304,7 +304,7 @@ export class IntelligenceService extends BaseService {
 
     /**
      * List identity access item history
-     * Continuation endpoint for the parent response\&#39;s &#x60;accessHistory.accessItems.next&#x60; link. Returns one page of access-item history events for the supplied limit and offset values. Pass &#x60;count&#x3D;true&#x60; to receive &#x60;X-Total-Count&#x60; (including &#x60;0&#x60; on empty pages). Unsupported event types and per-record decode failures are dropped server-side. Requires tenant license idn:response-and-remediation.  Not applicable to non-human identities. 
+     * Continuation endpoint for the parent response\&#39;s &#x60;accessHistory.accessItems.next&#x60; link. Returns one page of access-item history events for the supplied limit and offset values. Pass &#x60;count&#x3D;true&#x60; to receive &#x60;x-total-count&#x60; (including &#x60;0&#x60; on empty pages). Unsupported event types and per-record decode failures are dropped server-side. Requires tenant license idn:response-and-remediation.  Not applicable to non-human identities. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -371,7 +371,7 @@ export class IntelligenceService extends BaseService {
 
     /**
      * List identity accounts
-     * Continuation endpoint for &#x60;accounts.next&#x60;. Pass &#x60;count&#x3D;true&#x60; for &#x60;X-Total-Count&#x60;.  - Human (default): omit &#x60;isNHI&#x60; or set it to &#x60;false&#x60;. Slice object (&#x60;items&#x60;). - Non-human identity (NHI): set &#x60;isNHI&#x3D;true&#x60; (required for NHI aggregate &#x60;accounts.next&#x60; links). Bare JSON array. 
+     * Continuation endpoint for &#x60;accounts.next&#x60;. Pass &#x60;count&#x3D;true&#x60; for &#x60;x-total-count&#x60;.  - Human (default): omit &#x60;isNHI&#x60; or set it to &#x60;false&#x60;. Slice object (&#x60;items&#x60;). - Non-human identity (NHI): set &#x60;isNHI&#x3D;true&#x60; (required for NHI aggregate &#x60;accounts.next&#x60; links). Bare JSON array. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -514,7 +514,7 @@ export class IntelligenceService extends BaseService {
 
     /**
      * List identity certification history
-     * Continuation endpoint for the parent response\&#39;s &#x60;accessHistory.certifications.next&#x60; link. Returns one page of certification history events for the supplied limit and offset values. Pass &#x60;count&#x3D;true&#x60; to receive &#x60;X-Total-Count&#x60; (including &#x60;0&#x60; on empty pages). Per-record decode failures are dropped server-side. Requires tenant license idn:response-and-remediation.  Not applicable to non-human identities. 
+     * Continuation endpoint for the parent response\&#39;s &#x60;accessHistory.certifications.next&#x60; link. Returns one page of certification history events for the supplied limit and offset values. Pass &#x60;count&#x3D;true&#x60; to receive &#x60;x-total-count&#x60; (including &#x60;0&#x60; on empty pages). Per-record decode failures are dropped server-side. Requires tenant license idn:response-and-remediation.  Not applicable to non-human identities. 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -648,7 +648,7 @@ export class IntelligenceService extends BaseService {
 
     /**
      * List owned NHI identities
-     * Continuation endpoint for a human parent\&#39;s &#x60;nonHumanIdentityOwnership.{category}.primaryOwned.next&#x60; or &#x60;nonHumanIdentityOwnership.{category}.secondaryOwned.next&#x60; link. Returns a bare JSON array of owned non-human identity summary rows for the given &#x60;category&#x60;, optional &#x60;ownershipRole&#x60;, &#x60;limit&#x60;, and &#x60;offset&#x60;. Wire items match the aggregate ownership item shape (&#x60;{ id, displayName, source? }&#x60;).  When &#x60;ownershipRole&#x60; is omitted, the request defaults to &#x60;primary&#x60;. Pass &#x60;count&#x3D;true&#x60; to receive &#x60;X-Total-Count&#x60; (including &#x60;0&#x60; on empty pages). The &#x60;filters&#x60; query parameter is not supported on this route (HTTP 400).  Requires tenant licenses &#x60;idn:response-and-remediation&#x60; and &#x60;idn:machine-identity-security&#x60;. Tenants without &#x60;idn:machine-identity-security&#x60; receive HTTP 403.  Not applicable to non-human identities (no ownership slice on the NHI envelope). 
+     * Continuation endpoint for a human parent\&#39;s &#x60;nonHumanIdentityOwnership.{category}.primaryOwned.next&#x60; or &#x60;nonHumanIdentityOwnership.{category}.secondaryOwned.next&#x60; link. Returns a bare JSON array of owned non-human identity summary rows for the given &#x60;category&#x60;, optional &#x60;ownershipRole&#x60;, &#x60;limit&#x60;, and &#x60;offset&#x60;. Wire items match the aggregate ownership item shape (&#x60;{ id, displayName, source? }&#x60;).  When &#x60;ownershipRole&#x60; is omitted, the request defaults to &#x60;primary&#x60;. Pass &#x60;count&#x3D;true&#x60; to receive &#x60;x-total-count&#x60; (including &#x60;0&#x60; on empty pages). The &#x60;filters&#x60; query parameter is not supported on this route (HTTP 400).  Requires tenant licenses &#x60;idn:response-and-remediation&#x60; and &#x60;idn:machine-identity-security&#x60;. Tenants without &#x60;idn:machine-identity-security&#x60; receive HTTP 403.  Not applicable to non-human identities (no ownership slice on the NHI envelope). 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
@@ -722,7 +722,7 @@ export class IntelligenceService extends BaseService {
 
     /**
      * List identity rare access
-     * Continuation endpoint for the parent response\&#39;s &#x60;outliers.rareAccess.next&#x60; link. Resolves the identity\&#39;s first outlier, then returns one page of rare access items for the supplied limit and offset values. Pass &#x60;count&#x3D;true&#x60; to receive &#x60;X-Total-Count&#x60; (including &#x60;0&#x60; on empty pages). An identity with no outlier returns an empty array with &#x60;X-Total-Count: 0&#x60; when &#x60;count&#x3D;true&#x60;. Requires tenant license idn:response-and-remediation and the IDA-outliers license.  Not applicable to non-human identities (no outliers slice on the NHI envelope). 
+     * Continuation endpoint for the parent response\&#39;s &#x60;outliers.rareAccess.next&#x60; link. Resolves the identity\&#39;s first outlier, then returns one page of rare access items for the supplied limit and offset values. Pass &#x60;count&#x3D;true&#x60; to receive &#x60;x-total-count&#x60; (including &#x60;0&#x60; on empty pages). An identity with no outlier returns an empty array with &#x60;x-total-count: 0&#x60; when &#x60;count&#x3D;true&#x60;. Requires tenant license idn:response-and-remediation and the IDA-outliers license.  Not applicable to non-human identities (no outliers slice on the NHI envelope). 
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
