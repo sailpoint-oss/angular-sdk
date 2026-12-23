@@ -1,7 +1,5 @@
 .gitignore
 .openapi-generator-ignore
-ArrayInner.md
-EntitlementConnection.md
 EntitlementConnectionSearchHit.md
 EntitlementConnectionSearchHitEntitlement.md
 EntitlementConnectionSearchHitEntitlementPrivilegeLevel.md
@@ -9,8 +7,6 @@ EntitlementConnectionsService.md
 EntitlementConnectionsServicedeveloperSite_code_examples.yaml
 ErrorMessageDto.md
 ErrorResponseDto.md
-JsonPatchOperation.md
-JsonPatchOperationValue.md
 ListEntitlementConnectionsV1401Response.md
 ListEntitlementConnectionsV1412Response.md
 ListEntitlementConnectionsV1429Response.md
@@ -26,15 +22,11 @@ docs/Models/Index.md
 encoder.ts
 git_push.sh
 index.ts
-model/arrayInner.ts
-model/entitlementConnection.ts
 model/entitlementConnectionSearchHit.ts
 model/entitlementConnectionSearchHitEntitlement.ts
 model/entitlementConnectionSearchHitEntitlementPrivilegeLevel.ts
 model/errorMessageDto.ts
 model/errorResponseDto.ts
-model/jsonPatchOperation.ts
-model/jsonPatchOperationValue.ts
 model/listEntitlementConnectionsV1401Response.ts
 model/listEntitlementConnectionsV1412Response.ts
 model/listEntitlementConnectionsV1429Response.ts

@@ -64,6 +64,10 @@ export interface LifecycleActionRequestDetails {
      * ID of the approval settings used for the request.
      */
     approvalSettingsId?: string;
+    /**
+     * ID of the workflow definition used when the request uses the WORKFLOW approval scheme.
+     */
+    workflowId?: string;
     provisioning?: LifecycleProvisioning;
 }
 

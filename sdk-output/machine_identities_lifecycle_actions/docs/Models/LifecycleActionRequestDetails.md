@@ -37,5 +37,6 @@ Name | Type | Description | Notes
 **requester** | **(optional)** `LifecycleRequesterReference` |  | [default to undefined]
 **approvalRequestId** | **(optional)** `string` | ID of the approval request created for this lifecycle request. | [default to undefined]
 **approvalSettingsId** | **(optional)** `string` | ID of the approval settings used for the request. | [default to undefined]
+**workflowId** | **(optional)** `string` | ID of the workflow definition used when the request uses the WORKFLOW approval scheme. | [default to undefined]
 **provisioning** | **(optional)** `LifecycleProvisioning` |  | [default to undefined]
 

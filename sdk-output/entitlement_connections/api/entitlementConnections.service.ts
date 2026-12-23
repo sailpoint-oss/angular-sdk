@@ -17,13 +17,9 @@ import { CustomHttpParameterCodec }                          from '../encoder';
 import { Observable }                                        from 'rxjs';
 
 // @ts-ignore
-import { EntitlementConnection } from '../model/entitlementConnection';
-// @ts-ignore
 import { EntitlementConnectionSearchHit } from '../model/entitlementConnectionSearchHit';
 // @ts-ignore
 import { ErrorResponseDto } from '../model/errorResponseDto';
-// @ts-ignore
-import { JsonPatchOperation } from '../model/jsonPatchOperation';
 // @ts-ignore
 import { ListEntitlementConnectionsV1401Response } from '../model/listEntitlementConnectionsV1401Response';
 // @ts-ignore
@@ -65,12 +61,6 @@ export interface ListEntitlementConnectionsV1RequestParams {
     filters?: string;
     /** Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **id, identity.id, identity.name, source.id, source.name, account.id, account.name, entitlement.id, entitlement.displayName, entitlement.attribute, entitlement.privilegeLevel.effective, type, state.value, standalone, jit.activation, jit.provision, jit.deactivation, jit.deprovision, jit.expiration**  Prefix a field with &#x60;-&#x60; for descending order.  */
     sorters?: string;
-}
-
-export interface PatchEntitlementConnectionByIdV1RequestParams {
-    /** Connection ID (UUID with or without hyphens). */
-    connectionId: string;
-    jsonPatchOperation: Array<JsonPatchOperation>;
 }
 
 
@@ -217,75 +207,6 @@ export class EntitlementConnectionsService extends BaseService {
             {
                 context: localVarHttpContext,
                 params: localVarQueryParameters,
-                responseType: <any>responseType_,
-                withCredentials: this.configuration.withCredentials,
-                headers: localVarHeaders,
-                observe: observe,
-                transferCache: localVarTransferCache,
-                reportProgress: reportProgress
-            }
-        );
-    }
-
-    /**
-     * Update entitlement connection
-     * Applies JSON Patch operations to an entitlement connection selected by &#x60;connectionId&#x60;. 
-     * @param requestParameters
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public patchEntitlementConnectionByIdV1(requestParameters: PatchEntitlementConnectionByIdV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<EntitlementConnection>;
-    public patchEntitlementConnectionByIdV1(requestParameters: PatchEntitlementConnectionByIdV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<EntitlementConnection>>;
-    public patchEntitlementConnectionByIdV1(requestParameters: PatchEntitlementConnectionByIdV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<EntitlementConnection>>;
-    public patchEntitlementConnectionByIdV1(requestParameters: PatchEntitlementConnectionByIdV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
-        const connectionId = requestParameters?.connectionId;
-        if (connectionId === null || connectionId === undefined) {
-            throw new Error('Required parameter connectionId was null or undefined when calling patchEntitlementConnectionByIdV1.');
-        }
-        const jsonPatchOperation = requestParameters?.jsonPatchOperation;
-        if (jsonPatchOperation === null || jsonPatchOperation === undefined) {
-            throw new Error('Required parameter jsonPatchOperation was null or undefined when calling patchEntitlementConnectionByIdV1.');
-        }
-
-        let localVarHeaders = this.defaultHeaders;
-
-        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
-            'application/json'
-        ]);
-        if (localVarHttpHeaderAcceptSelected !== undefined) {
-            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
-        }
-
-        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
-
-        const localVarTransferCache: boolean = options?.transferCache ?? true;
-
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-            'application/json-patch+json'
-        ];
-        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
-        if (httpContentTypeSelected !== undefined) {
-            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
-        }
-
-        let responseType_: 'text' | 'json' | 'blob' = 'json';
-        if (localVarHttpHeaderAcceptSelected) {
-            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
-                responseType_ = 'text';
-            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
-                responseType_ = 'json';
-            } else {
-                responseType_ = 'blob';
-            }
-        }
-
-        let localVarPath = `/entitlement-connections/v1/${this.configuration.encodeParam({name: "connectionId", value: connectionId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
-        return this.httpClient.request<EntitlementConnection>('patch', `${this.configuration.basePath}${localVarPath}`,
-            {
-                context: localVarHttpContext,
-                body: jsonPatchOperation,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,

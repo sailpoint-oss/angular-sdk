@@ -19,7 +19,6 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**list-entitlement-connections-for-current-identity-v1**](#list-entitlement-connections-for-current-identity-v1) | **GET** `/entitlement-connections/v1/current-identity` | List my entitlement connections
 [**list-entitlement-connections-v1**](#list-entitlement-connections-v1) | **GET** `/entitlement-connections/v1` | List entitlement connections
-[**patch-entitlement-connection-by-id-v1**](#patch-entitlement-connection-by-id-v1) | **PATCH** `/entitlement-connections/v1/{connectionId}` | Update entitlement connection
 
 
 ## list-entitlement-connections-for-current-identity-v1
@@ -131,56 +130,6 @@ export class ExampleComponent {
     const filters: string = ; // Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **identity.id**: *eq, in*  **identity.name**: *eq, in, co*  **source.id**: *eq, in*  **source.name**: *eq, in, co*  **account.id**: *eq, in*  **account.name**: *eq, in, co*  **entitlement.id**: *eq, in*  **entitlement.attribute**: *eq, in, co*  **entitlement.value**: *eq, in, co*  **entitlement.privilegeLevel.effective**: *eq, in, co*  **type**: *eq, in*  **state.value**: *eq, in, co*  **standalone**: *eq, in*  **jit.activation**: *gt, lt, ge, le*  **jit.provision**: *gt, lt, ge, le*  **jit.deactivation**: *gt, lt, ge, le*  **jit.deprovision**: *gt, lt, ge, le*  **jit.expiration**: *gt, lt, ge, le*  (optional)
     const sorters: string = ; // Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **id, identity.id, identity.name, source.id, source.name, account.id, account.name, entitlement.id, entitlement.displayName, entitlement.attribute, entitlement.privilegeLevel.effective, type, state.value, standalone, jit.activation, jit.provision, jit.deactivation, jit.deprovision, jit.expiration**  Prefix a field with &#x60;-&#x60; for descending order.  (optional)
     this.api.listEntitlementConnectionsV1({  }).subscribe({
-      next: (result) => console.log(result),
-      error: (error) => console.error(error),
-    });
-  }
-}
-```
-
-[[Back to top]](#)
-
-## patch-entitlement-connection-by-id-v1
-Update entitlement connection
-Applies JSON Patch operations to an entitlement connection selected by `connectionId`.
-
-
-[API Spec](https://developer.sailpoint.com/docs/api/patch-entitlement-connection-by-id-v-1)
-
-### Parameters
-
-The service takes one object that holds every parameter. Its type is `PatchEntitlementConnectionByIdV1RequestParams`.
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**connectionId** | `string` | Connection ID (UUID with or without hyphens). |  [default to undefined]
-**jsonPatchOperation** | `Array<JsonPatchOperation>` |  | 
-
-### Return type
-
-`Observable<EntitlementConnection>`
-
-### HTTP request headers
-
-- **Content-Type**: application/json-patch+json
-- **Accept**: application/json
-
-### Example
-
-```typescript
-import { Component, inject } from '@angular/core';
-import { EntitlementConnectionsService } from '@sailpoint/angular-sdk/entitlement_connections';
-import { JsonPatchOperation } from '@sailpoint/angular-sdk/entitlement_connections';
-
-@Component({ selector: 'app-example', template: '' })
-export class ExampleComponent {
-  private readonly api = inject(EntitlementConnectionsService);
-
-  patchEntitlementConnectionByIdV1(): void {
-    const connectionId: string = ; // Connection ID (UUID with or without hyphens).
-    const jsonPatchOperation: Array<JsonPatchOperation> = ; // 
-    this.api.patchEntitlementConnectionByIdV1({ connectionId: connectionId, jsonPatchOperation: jsonPatchOperation }).subscribe({
       next: (result) => console.log(result),
       error: (error) => console.error(error),
     });

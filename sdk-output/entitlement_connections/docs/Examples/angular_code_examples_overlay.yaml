@@ -50,30 +50,3 @@
             });
           }
         }
-- path: /entitlement-connections/v1/{connectionId}
-  method: patch
-  xCodeSample:
-    - lang: Angular
-      label: SDK_tools/sdk/angular/entitlement_connections/methods/entitlement-connections#patch-entitlement-connection-by-id-v1
-      source: |
-        import { Component, inject } from '@angular/core';
-        import { EntitlementConnectionsService } from '@sailpoint/angular-sdk/entitlement_connections';
-        import { JsonPatchOperation } from '@sailpoint/angular-sdk/entitlement_connections';
-
-        @Component({ selector: 'app-example', template: '' })
-        export class ExampleComponent {
-          private readonly api = inject(EntitlementConnectionsService);
-
-          patchEntitlementConnectionByIdV1(): void {
-            const connectionId: string = '6c692d9972f8400ca4560a68f62c4c5f'; // string
-            const jsonPatchOperation: Array<JsonPatchOperation> = {
-              "op" : "replace",
-              "path" : "/description",
-              "value" : "New description"
-            }; // Array<JsonPatchOperation>
-            this.api.patchEntitlementConnectionByIdV1({ connectionId: connectionId, jsonPatchOperation: jsonPatchOperation }).subscribe({
-              next: (result) => console.log(result),
-              error: (error) => console.error(error),
-            });
-          }
-        }
