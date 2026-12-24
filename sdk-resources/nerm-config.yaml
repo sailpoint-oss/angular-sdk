@@ -1,6 +1,6 @@
 npmName: "@sailpoint/angular-sdk"
 npmRepository: sailpoint.com
-npmVersion: 0.0.75
+npmVersion: 0.0.76
 ngVersion: 22
 providedIn: root
 packageName: nerm
